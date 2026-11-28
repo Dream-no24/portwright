@@ -11,7 +11,7 @@ seg() { # name input target_seconds caption
   [ -s "$in" ] || { echo "missing $in"; return; }
   d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$in"); f=$(python3 -c "print(max(1.0, $d/$t))")
   python3 -c "import sys; sys.exit(0 if $f>1.3 else 1)" && badge=",drawtext=fontfile=$F:text='x$(python3 -c "print(round($f))")':x=w-tw-20:y=20:fontsize=34:fontcolor=yellow:box=1:boxcolor=black@0.6"
-  ffmpeg -y -loglevel error -i "$in" -t $(python3 -c "print($t*$f)") -vf "setpts=PTS/$f,scale=$W:$((H-96)):force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih-96)/2:color=0x111111,fps=30,drawtext=fontfile=$F:textfile=$c:x=(w-tw)/2:y=h-66:fontsize=34:fontcolor=white$badge" -an -c:v libx264 -preset veryfast -crf 26 $OUT/seg_$n.mp4
+  ffmpeg -y -loglevel error -i "$in" -t $(python3 -c "print($t*$f)") -vf "setpts=PTS/$f,scale=$W:$((H-96)):force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih-96)/2:color=0x111111,fps=30,drawtext=fontfile=$F:textfile=$c:x=(w-tw)/2:y=h-66:fontsize=32:fontcolor=white$badge" -an -c:v libx264 -preset veryfast -crf 26 $OUT/seg_$n.mp4
 }
 # scene 1: three issue screenshots, 5 s each
 for i in cpptrace_235 libzmq_4150 paho_1558; do ffmpeg -y -loglevel error -loop 1 -t 5 -i $A/scene1_$i.png -vf "scale=$W:$H,fps=30" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p $OUT/s1_$i.mp4; done
@@ -19,10 +19,10 @@ printf "file '%s'\n" $OUT/s1_cpptrace_235.mp4 $OUT/s1_libzmq_4150.mp4 $OUT/s1_pa
 ffmpeg -y -loglevel error -f concat -safe 0 -i $OUT/s1.txt -c copy $OUT/s1.mp4
 seg 1 $OUT/s1.mp4 15 "Developers keep asking: does it build on QNX?"
 seg 2 $OUT/s2.mp4 15 "An unmodified library fails on QNX 8.0"
-seg 3 $OUT/s3.mp4 35 "portwright: build, match each error to a documented QNX rule, patch, rebuild"
-seg 4 $OUT/s4.mp4 25 "Boot QNX 8.0 in QEMU and run cpptrace's own tests: 155/155 pass"
+seg 3 $OUT/s3.mp4 35 "Each error matched to a documented QNX rule, patched, rebuilt"
+seg 4 $OUT/s4.mp4 25 "QNX 8.0 in QEMU runs cpptrace's own tests: 155/155 pass"
 seg 5 $OUT/s5.mp4 15 "Hand-written port: 14 files. portwright: 9 files, no human edits"
-seg 6 $OUT/s6.mp4 25 "No rule fits? Any LLM proposes; a fix is kept only if the QNX build improves"
+seg 6 $OUT/s6.mp4 25 "No rule fits? An LLM proposes; kept only if the build improves"
 seg 7 $OUT/s7.mp4 18 "spdlog: no new rules, no human edits, builds in 3 iterations"
 seg 8 $OUT/s8.mp4 20 "Reviewable patches, rules with QNX doc links, upstream PR drafts"
 ls $OUT/seg_*.mp4 | sort -V | sed "s/^/file '/; s/$/'/" > $OUT/all.txt
