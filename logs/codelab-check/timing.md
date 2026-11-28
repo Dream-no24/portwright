@@ -19,3 +19,4 @@
 | 4a-hello-build | 0 | rc=0 |
 | 4b-make-vm | 32 | rc=0 |
 | 4c-hello-run | 47 | rc=0 |
+| 5-spdlog | 576 | rc=0 |
