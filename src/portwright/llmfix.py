@@ -20,6 +20,7 @@ from pathlib import Path
 
 PRESETS = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", "gemini-3.6-flash"),
+    "gemini-lite": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", "gemini-3.5-flash"),
     "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "openai/gpt-oss-120b"),
     "nvidia": ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", "z-ai/glm-5.3-flash"),
     "github": ("https://models.github.ai/inference", "GITHUB_TOKEN", "openai/gpt-4.1-mini"),
@@ -50,13 +51,14 @@ def _chat(provider: str, messages: list[dict]) -> tuple[str, str]:
     else:
         url, key_env, model = PRESETS[provider]
         key = os.environ.get(key_env, "")
-        model = os.environ.get(f"PORTWRIGHT_MODEL_{provider.upper()}", model)
+        model = os.environ.get(f"PORTWRIGHT_MODEL_{provider.upper().replace('-', '_')}", model)
         if not key:
             raise RuntimeError(f"{key_env} not set")
     body = json.dumps({"model": model, "messages": messages, "temperature": 0.1}).encode()
     req = urllib.request.Request(url.rstrip("/") + "/chat/completions", data=body,
-                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=180) as r:
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                          "User-Agent": "portwright/0.1 (+https://github.com/Dream-no24/portwright)"})
+    with urllib.request.urlopen(req, timeout=int(os.environ.get("PORTWRIGHT_LLM_TIMEOUT", "120"))) as r:
         data = json.loads(r.read())
     return data["choices"][0]["message"]["content"], f"{provider}:{model}"
 
@@ -91,7 +93,7 @@ def _parse(text: str) -> dict:
 
 def propose_and_apply(root: Path, diags, history: list[str] | None = None) -> dict | None:
     """Ask the provider chain for a fix and apply its edits. Returns a record (with file backups for revert) or None."""
-    chain = [p.strip() for p in os.environ.get("PORTWRIGHT_LLM", "gemini,groq").split(",") if p.strip()]
+    chain = [p.strip() for p in os.environ.get("PORTWRIGHT_LLM", "gemini,groq,gemini-lite").split(",") if p.strip()]
     ctx = _context(root, diags)
     if not ctx:
         return None
