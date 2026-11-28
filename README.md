@@ -1,71 +1,66 @@
 # portwright
 
-An AI porting agent that takes a Linux/POSIX C/C++ open-source project and ports it to **QNX SDP 8.0**.
+**Port Linux C/C++ open source to QNX OS 8.0 automatically — and prove it with the project's own tests on QNX.**
 
-## What & Why
+portwright cross-builds an unmodified upstream checkout with QNX SDP 8.0, reads the compiler output, maps every
+error to a documented Linux→QNX difference, patches, rebuilds, and finally boots QNX 8.0 in QEMU to run the
+project's test suite. When no rule fits, a large language model (any OpenAI-compatible endpoint) proposes a fix;
+the fix is kept only if the next QNX build gets better, and accepted fixes become new rules.
 
-Porting C/C++ libraries and tools from Linux to QNX Neutrino RTOS (SDP 8.0) repeatedly hits the same POSIX/Linux-ism friction points: missing `-lsocket`, absent Linux-only headers (`<sys/epoll.h>`, `<sys/prctl.h>`, `<execinfo.h>`), `/proc/self/maps` vs `/proc/self/as`, C++ standard library namespace mismatches, and cross-compilation toolchain plumbing.
+Why: developers keep opening "does it build on QNX?" issues (e.g. cpptrace #235, libzmq #4150, paho.mqtt.c #1558),
+and the QNX open-source ecosystem grows one hand-made port at a time.
 
-`portwright` automates this workflow end-to-end while keeping humans in control:
+## Results (QNX SDP 8.0.0 build 141, x86_64, QEMU)
 
-1. **Detect build system** (`CMake`, `Meson`, `autotools`, or plain `Make`).
-2. **Cross-build for QNX SDP 8.0** in a Linux `x86_64` host environment with `qnxsdp-env.sh` sourced, `qcc`/`q++` compilers, `x86_64` and `aarch64le` CMake toolchains (`CMAKE_SYSTEM_NAME=QNX`).
-3. **Parse compiler and linker logs** into structured diagnostics (`gcc`/`qcc`/`q++`, `ld`, `CMake`, `Meson`, `Make`).
-4. **Classify diagnostics** against a curated YAML knowledge base ([`rules/qnx80.yaml`](rules/qnx80.yaml)) linking each issue to an explanation, fix recipe, and official QNX 8.0 documentation URL.
-5. **Propose & apply minimal patches** guarded by `#ifdef __QNX__` / `if(QNX)` via a pluggable LLM interface (`gemini` via `GEMINI_API_KEY`, or `none` mode applying deterministic rule recipes) inside an isolated **git worktree**, then rebuild in a bounded loop.
-6. **Verify on QNX 8.0 QEMU (`x86_64`)** via `mkqnximage --type=qemu --arch=x86_64`, headless `qemu-system-x86_64`, `scp`/`ssh` test execution, and **JUnit XML** output.
-7. **Emit port artifacts**: a [`qnx-ports/build-files`](https://github.com/qnx-ports/build-files)-style port directory (`ports/<name>/Makefile`, `common.mk`), a numbered patch series, an evidence-backed `PORT_REPORT.md`, and an `UPSTREAM_PR.md` draft. `portwright` **never** pushes upstream automatically.
+RESULTS_TABLE_PLACEHOLDER
 
-## Environment & Verification Claims
+Every number links to a log in `logs/`. Details: `targets/ports/*/PORT_STATUS.md`, `docs/CPPTRACE_HUMAN_VS_AUTO.md`,
+`docs/LLM_FALLBACK_RESULT.md`.
 
-- **Target OS**: QNX Neutrino RTOS / QNX SDP **8.0**
-- **Target QEMU Architecture**: `x86_64` (cross-build also supports `aarch64le`)
-- **Toolchain**: `qcc` / `q++` (TODO-verify: confirm exact GCC major version — e.g. GCC 12 — in your installed QNX SDP 8.0 `qcc -V` output)
-- **Unverified QNX Claims**: Because QNX SDP 8.0 is proprietary and not redistributed in this repository, any SDP-specific flags, headers, or `qnx-ports/build-files` conventions not yet verified against a live SDP 8.0 host are explicitly marked `TODO-verify` in source comments, toolchains, and [`rules/qnx80.yaml`](rules/qnx80.yaml).
+## How it works
 
-## Quickstart
-
-### 1. Local Python setup (runs tests and offline planning without QNX SDP)
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest
+```
+unmodified checkout ──► qcc/q++ build ──► parse diagnostics ──► match rules (rules/qnx80.yaml, each with a QNX doc link)
+        ▲                                                          │ no rule? ──► LLM proposes edits (gemini / groq / ... )
+        │                                                          ▼
+        └──────────── rebuild; keep edit only if errors drop ◄── apply recipe
+                                   │ build OK
+                                   ▼
+               static scan for runtime hazards (/proc/self/exe, /proc/self/maps)
+                                   ▼
+          boot QNX 8.0 in QEMU (mkqnximage) ──► run the project's tests ──► patch + report + upstream PR draft
 ```
 
-### 2. Inspect a target project (no SDP required)
+QNX-specific knowledge lives in `rules/qnx80.yaml`; rules marked `verified: true` were checked against a real
+SDP 8.0 install or on target. LLM-learned rules go to `rules/learned.yaml` as `verified: false` until reviewed.
 
-```bash
-.venv/bin/portwright plan \
-  --project /path/to/cpptrace \
-  --port-yaml targets/ports/cpptrace/port.yaml \
-  --arch x86_64
-```
+## Quick start (no QNX hardware, no Linux PC needed)
 
-### 3. Cross-build & iterate in Docker with QNX SDP 8.0 mounted
+1. Get the free QNX Everywhere license (non-commercial) and deploy it to yourself in the myQNX License Manager.
+2. Open this repository in GitHub Codespaces (Ubuntu 24.04 x86_64, 2 cores is enough). The dev container installs QEMU.
+3. Install the SDP headlessly (≈3.6 GB, ≈7 min):
+   `QNX_USER=<myQNX email> bash scripts/setup-sdp.sh` (prompts for the password; activate the key it prints if asked:
+   `~/qnx/qnxsoftwarecenter/qnxsoftwarecenter_clt -myqnx.user=... -myqnx.password=... -activateLicenseKey <key>`).
+4. Build the QEMU test image: `bash scripts/make-vm.sh`
+5. Port something: `bash scripts/autoport.sh spdlog https://github.com/gabime/spdlog.git v1.x "-DSPDLOG_BUILD_TESTS=ON" "tests/spdlog-utests"`
+6. Optional LLM fallback: set `GEMINI_API_KEY` and/or `GROQ_API_KEY` (free tiers) as Codespaces secrets;
+   choose models with `PORTWRIGHT_LLM=gemini,groq` or point `PORTWRIGHT_LLM=custom` at any OpenAI-compatible URL.
 
-QNX SDP 8.0 is **never baked into the Docker image**; mount your licensed host directory at `/opt/qnx800`:
+Build/run facts: QNX 8.0.0 (SDP 8.0 build 141), target x86_64 under QEMU 8.2 (`-cpu max`, TCG, no KVM),
+toolchain qcc/q++ `-Vgcc_ntox86_64` (GCC front end, LLVM libc++). aarch64le cross-build also verified for cpptrace.
 
-```bash
-docker build -f docker/Dockerfile -t portwright:latest .
-docker run --rm -it \
-  -v "$HOME/qnx800:/opt/qnx800:ro" \
-  -v "$PWD:/workspace" \
-  -e GEMINI_API_KEY \
-  portwright:latest \
-  bash -c "source /opt/qnx800/qnxsdp-env.sh && portwright run-all --project /path/to/cpptrace --port-yaml targets/ports/cpptrace/port.yaml --provider gemini"
-```
+## Repository map
 
-To run without an LLM API key (deterministic rule recipes only):
-
-```bash
-portwright fix --project /path/to/project --provider none --max-iterations 3
-```
-
-## Example Target: `cpptrace`
-
-[`targets/ports/cpptrace/port.yaml`](targets/ports/cpptrace/port.yaml) tracks porting [`jeremy-rifkin/cpptrace`](https://github.com/jeremy-rifkin/cpptrace) (see [issue #235](https://github.com/jeremy-rifkin/cpptrace/issues/235)).
+| Path | What |
+|---|---|
+| `src/portwright/autoport.py` | build → classify → patch loop, static hazard scan, reports |
+| `src/portwright/llmfix.py` | model-agnostic LLM fallback with build-gated acceptance |
+| `rules/qnx80.yaml` | Linux→QNX 8.0 differences with regexes, fix recipes and QNX doc links |
+| `scripts/qemu-run.py` | boots QNX 8.0 headless, runs commands on the serial console, per-command timeouts |
+| `targets/ports/*` | patches, status and upstream PR drafts per library |
+| `logs/` | raw evidence for every claim above |
+| `docs/CODELAB.md` | step-by-step tutorial |
 
 ## License
 
-Licensed under the [Apache License 2.0](LICENSE).
+Apache-2.0. Upstream projects keep their own licenses; this repo stores only patches.
