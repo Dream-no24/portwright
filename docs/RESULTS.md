@@ -9,7 +9,7 @@
 | cpptrace (1.5k) — upstream asks for QNX (#235) | **0** | 3 | 6 rules + 2 static hazard fixes | **155 / 155 pass** | logs/auto-cpptrace/AUTOPORT_REPORT.md, qemu-tests3.log |
 | libzmq (11k) — open QNX build issue (#4150) | **0** (LLM path, learned rules disabled) | 3 | Gemini 3.6 Flash + gpt-oss-120b (free tiers), each fix build-gated | 106 pass · 9 skipped (exit 77) · 3 fail | logs/auto-libzmq-llm2/ |
 | libzmq, rule path | 0 in the final run (2 rules were added after reading its first failure) | 2 | rules | **109 pass** · 9 skipped · 2 fail | logs/auto-libzmq/ |
-| spdlog (26k) | **0**, no new rules | 3 | 2 rules learned earlier on libzmq + 1 seed rule | example OK; **216 / 216 test cases pass when run individually**; whole-suite run crashes (open) | logs/auto-spdlog/, logs/debug/spdlog-crash.log, logs/investigate/ |
+| spdlog (26k) | **0**, no new rules | 3 | 2 rules learned earlier on libzmq + 1 seed rule | example OK; **216 / 216 test cases pass when run individually**; whole-suite run crashes (open) | logs/auto-spdlog-2026-11-28-original/ (autoport + tests), logs/debug/spdlog-crash.log, logs/investigate/ |
 
 Headline: **3 of 3 libraries reached a QNX 8.0 build with zero human code edits**; on target, cpptrace passes 155/155,
 libzmq passes 109 of 111 non-skipped test programs (rule path), spdlog passes all 216 cases individually.

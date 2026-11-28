@@ -1,0 +1,18 @@
+      1 test_tcp_client.cpp:(.text+0x73): undefined reference to `socket'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x56b): undefined reference to `getsockopt'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x4e4): undefined reference to `connect'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x391): undefined reference to `socket'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x31c): undefined reference to `getsockname'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x259): undefined reference to `listen'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x1ab): undefined reference to `bind'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: example.cpp:(.text+0x32e2): undefined reference to `__inet_aton'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: example.cpp:(.text+0x32b3): undefined reference to `setsockopt'
+      1 FAILED: tests/spdlog-utests 
+      1 FAILED: example/example 
+      1 example.cpp:(.text._ZN6spdlog5sinks8udp_sinkINSt3__25mutexEE8sink_it_ERKNS_7details7log_msgE[_ZN6spdlog5sinks8udp_sinkINSt3__25mutexEE8sink_it_ERKNS_7details7log_msgE]+0x7c): undefined reference to `sendto'
+      1 example.cpp:(.text+0x327b): undefined reference to `socket'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x31c): undefined reference to `getsockname'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x391): undefined reference to `socket'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x4e4): undefined reference to `connect'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test_tcp_client.cpp:(.text+0x56b): undefined reference to `getsockopt'
+ninja: build stopped: cannot make progress due to previous errors.

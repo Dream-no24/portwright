@@ -17,3 +17,5 @@ On QEMU (x86_64, TCG):
   memory fault (exit 139). Cause not yet found (order-dependent; to investigate before claiming a full pass).
 
 Investigation (logs/investigate/qemu2.log): `[rotating_logger]` tests alone pass (9 cases); the full run and the run excluding rotating tests both fault, at different tests each time (rotating, stdout_mt, stderr_mt). Not a single failing test → order/accumulation dependent. Time-boxed; left open.
+
+Evidence: logs/auto-spdlog-2026-11-28-original/ (restored from commit aa9959b; the later codelab check re-ran autoport into logs/auto-spdlog/ with the example only, same 3 iterations).

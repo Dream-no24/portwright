@@ -1,0 +1,35 @@
+      1 /home/vscode/work/spdlog-auto/tests/test_timezone.cpp:70:13: error: 'unsetenv' was not declared in this scope; did you mean 'getenv'?
+      1 /home/vscode/work/spdlog-auto/tests/test_timezone.cpp:68:13: error: 'setenv' was not declared in this scope; did you mean 'getenv'?
+      1 /home/vscode/work/spdlog-auto/tests/test_timezone.cpp:52:9: error: 'setenv' was not declared in this scope; did you mean 'getenv'?
+      1 /home/vscode/work/spdlog-auto/tests/test_tcp_client.cpp:56:24: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/tests/test_tcp_client.cpp:16:24: error: '::close' has not been declared; did you mean 'fclose'?
+      1 /home/vscode/work/spdlog-auto/tests/test_cfg.cpp:187:5: error: 'setenv' was not declared in this scope; did you mean 'getenv'?
+      1 /home/vscode/work/spdlog-auto/tests/test_cfg.cpp:18:5: error: 'setenv' was not declared in this scope; did you mean 'getenv'?
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/udp_client.h:35:15: error: '::close' has not been declared; did you mean 'fclose'?
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:97:15: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:88:15: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:79:15: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:75:15: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:68:15: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:64:28: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:35:15: error: '::close' has not been declared; did you mean 'fclose'?
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:149:15: error: '::close' has not been declared; did you mean 'fclose'?
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:143:15: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/tcp_client.h:100:11: error: '::fcntl' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/os-inl.h:557:14: error: '::fsync' has not been declared; did you mean 'spdlog::details::os::fsync'?
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/os-inl.h:403:14: error: '::isatty' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/os-inl.h:362:43: error: '::getpid' has not been declared
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/os-inl.h:236:11: error: '::fstat' has not been declared; did you mean 'stat'?
+      1 /home/vscode/work/spdlog-auto/include/spdlog/details/os-inl.h:190:45: error: no matching function for call to 'stat::stat(const std::__2::basic_string<char>::value_type*, stat*)'
+      1 /home/vscode/work/spdlog-auto/build/_deps/catch2-src/src/catch2/internal/catch_console_colour.cpp:194:38: error: 'isatty' was not declared in this scope
+      1 FAILED: tests/CMakeFiles/spdlog-utests.dir/test_timezone.cpp.o 
+      1 FAILED: tests/CMakeFiles/spdlog-utests.dir/test_tcp_client.cpp.o 
+      1 FAILED: tests/CMakeFiles/spdlog-utests.dir/test_cfg.cpp.o 
+      1 FAILED: example/CMakeFiles/example.dir/example.cpp.o 
+      1 FAILED: _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_console_colour.cpp.o 
+      1 FAILED: CMakeFiles/spdlog.dir/src/spdlog.cpp.o 
+[144/150] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2WithMain.dir/catch2/internal/catch_main.cpp.o
+cc: warning - lang-c++ is deprecated
+[145/150] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_string.cpp.o
+cc: warning - lang-c++ is deprecated
+ninja: build stopped: cannot make progress due to previous errors.
