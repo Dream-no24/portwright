@@ -1,0 +1,71 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAF60+7EF0AF60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+
+QNX v1.2d Boot Loader: [10;35H ..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+sleep 20; ls -ld /tmp; mkdir -p /data/var/tmp/real && cd /data/var/tmp/real && for f in spdlog-utests test_reconnect_ivl; do curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/$f; chmod +x $f; done; pwd; echo __PW_DONE_""0__ rc=$?
+lrwxrwxrwx  1 root root 13 2026-11-28 19:43 /tmp -> /data/var/tmp
+/data/var/tmp/real
+__PW_DONE_0__ rc=0
+# cd /data/var/tmp/real && ./test_reconnect_ivl 2>&1 | tail -5; echo __PW_DONE_""1__ rc=$?
+/home/vscode/work/libzmq-auto/tests/test_reconnect_ivl.cpp:81:test_reconnect_ivl_tcp_ipv6:PASS
+
+-----------------------
+3 Tests 1 Failures 0 Ignored 
+FAIL
+__PW_DONE_1__ rc=0
+# cd /tmp && cp /data/var/tmp/real/test_reconnect_ivl . && ./test_reconnect_ivl 2>&1 | tail -3; echo __PW_DONE_""2__ rc=$?
+-----------------------
+3 Tests 1 Failures 0 Ignored 
+FAIL
+__PW_DONE_2__ rc=0
+# cd /data/var/tmp/real && ./spdlog-utests '[rotating_logger]' > a.txt 2>&1; echo rot_only rc=$?; tail -3 a.txt; echo __PW_DONE_""3__ rc=$?
+rot_only rc=0
+===============================================================================
+All tests passed (34 assertions in 9 test cases)
+
+__PW_DONE_3__ rc=0
+# cd /data/var/tmp/real && rm -rf logs; ./spdlog-utests > b.txt 2>&1; echo all_realdir rc=$?; tail -3 b.txt; echo __PW_DONE_""4__ rc=$?
+all_realdir rc=139
+Randomness seeded to: 3492645792
+[2026-11-28 21:15:49.757] [test] [debug] Test stdout_mt
+Memory fault (core dumped) 
+__PW_DONE_4__ rc=0
+# cd /data/var/tmp/real && ./spdlog-utests '~[rotating_logger]' > c.txt 2>&1; echo all_but_rotating rc=$?; tail -3 c.txt; echo __PW_DONE_""5__ rc=$?
+all_but_rotating rc=139
+[2026-11-28 21:15:53.521] [test] [error] Test stderr_mt
+[2026-11-28 21:15:53.521] [test] [critical] Test stderr_mt
+Memory fault (core dumped) 
+__PW_DONE_5__ rc=0
+# echo end; echo __PW_DONE_""6__ rc=$?
+end
+__PW_DONE_6__ rc=0
