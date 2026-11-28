@@ -35,29 +35,31 @@ rules:
 
   - id: qnx-proc-self-maps
     category: procfs
-    verified: false  # TODO-verify: Confirm exact DCMD_PROC_MAPINFO / /proc/self/as usage on QNX 8.0
+    verified: true  # 2026-11-29: SDP 8.0.0 build 141 on QEMU x86_64, `head /proc/self/pmap`
     regex: "(/proc/self/maps|open\\s*\\(\\s*\"/proc/self/maps\"|fopen\\s*\\(\\s*\"/proc/self/maps\")"
     explanation: >-
       Linux exposes process memory mappings as text in /proc/self/maps, which does not
-      exist on QNX Neutrino. QNX exposes process address-space info via /proc/self/as
-      and devctl() commands such as DCMD_PROC_MAPINFO (TODO-verify exact structs on SDP 8.0).
+      exist on QNX Neutrino. QNX 8.0 exposes /proc/<pid>/pmap and /proc/<pid>/mappings as
+      CSV text with a header line (pmap: vaddr,size,flags,prot,maxprot,...,object_name;
+      prot bits 1=read 2=write 4=exec, observed on target). devctl(DCMD_PROC_MAPINFO) on
+      /proc/<pid>/as is the binary alternative.
     fix_recipe: >-
-      Wrap /proc/self/maps readers in `#ifdef __QNX__` and query /proc/self/as with
-      devctl(fd, DCMD_PROC_MAPINFO, ...) or dl_iterate_phdr() for loaded shared objects.
-    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.cookbook/topic/s3_procfs_Memory_map.html"
+      Under `#if defined(__QNX__)` read /proc/self/pmap, skip the header, parse the first four
+      comma-separated hex fields (vaddr, size, flags, prot) and map prot bits to PROT_*.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_proc_filesystem.html"
 
   - id: qnx-libcxx-abi-namespace
     category: toolchain-cxx
-    verified: false  # TODO-verify: Confirm QNX 8.0 default C++ stdlib (libc++ std::__1 / std::__2 vs libstdc++)
+    verified: true  # 2026-11-29: q++ errors show std::__2::, <cxxabi.h> is at usr/include/c++/v1
     regex: "(std::__2::|std::__1::|undefined reference to `std::__(?:1|2)::)"
     explanation: >-
-      C++ symbol mismatch between LLVM libc++ inline namespaces (std::__1 / std::__2)
-      and GNU libstdc++ (or mismatched q++ -V / -Y_gpp flags across object files and
-      static libraries). TODO-verify exact default C++ library ABI in QNX SDP 8.0.
+      QNX SDP 8.0 q++ uses LLVM libc++ with the std::__2 inline namespace (GCC front end +
+      libc++). Mixing objects built against libstdc++ or another libc++ ABI fails to link.
+      Code that only enables libc++-specific paths under __clang__ may need to check
+      _LIBCPP_VERSION instead.
     fix_recipe: >-
-      Ensure all translation units and dependencies compile with the exact same q++
-      C++ standard library flag (e.g. consistent -Vgcc_ntox86_64_cxx or -Y_gpp; TODO-verify
-      exact SDP 8.0 flag) and rebuild third-party static libraries cleanly.
+      Build every dependency with the same QNX toolchain (CMAKE_CXX_COMPILER=q++,
+      CMAKE_CXX_COMPILER_TARGET=gcc_ntox86_64) and rebuild third-party static libraries cleanly.
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html"
 
   - id: qnx-no-sys-prctl
@@ -118,16 +120,17 @@ rules:
 
   - id: qnx-backtrace-libbacktrace
     category: diagnostics
-    verified: false  # TODO-verify: Confirm QNX 8.0 libbacktrace header (<backtrace.h>) and link flag (-lbacktrace)
+    verified: true  # 2026-11-29: execinfo.h absent in SDP 8.0; libbacktrace bt_* listed as discontinued (replacement: libunwind)
     regex: "(execinfo\\.h: No such file or directory|fatal error: 'execinfo\\.h' file not found|undefined reference to `backtrace(?:_symbols)?')"
     explanation: >-
-      glibc's <execinfo.h> (`backtrace()`, `backtrace_symbols()`) is not present in
-      QNX libc. QNX provides stack unwinding via libbacktrace (-lbacktrace, <backtrace.h>;
-      TODO-verify exact API and header location in QNX SDP 8.0).
+      glibc's <execinfo.h> (backtrace(), backtrace_symbols()) does not exist in QNX libc.
+      QNX's own libbacktrace (bt_get_backtrace() ...) is discontinued in SDP 8.0 and
+      replaced by libunwind. The portable choice is libgcc's _Unwind_Backtrace from
+      <unwind.h> (see rule qnx-unwind-gnu-source).
     fix_recipe: >-
-      Guard `#include <execinfo.h>` with `#ifndef __QNX__`; on QNX link `-lbacktrace`
-      and use `<backtrace.h>` (`bt_get_backtrace()` / `bt_sprnf_addrs()`) or libunwind.
-    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/b/bt_get_backtrace.html"
+      Guard `#include <execinfo.h>` with `#ifndef __QNX__`; on QNX walk the stack with
+      _Unwind_Backtrace (define _GNU_SOURCE before <unwind.h>).
+    doc_url: "https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.discontinuation_notice/topic/API.html"
 
   - id: qnx-dl-pthread-in-libc
     category: linker
@@ -177,3 +180,55 @@ rules:
       Guard `<sys/syscall.h>` and `syscall(SYS_gettid)` with `#ifndef __QNX__` and use
       `gettid()` (if provided in QNX `<unistd.h>`, TODO-verify) or `pthread_self()`.
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/g/gettid.html"
+
+  - id: qnx-unwind-gnu-source
+    category: headers
+    verified: true  # 2026-11-29: SDP 8.0 usr/include/unwind.h wraps _Unwind_Backtrace in #ifdef _GNU_SOURCE; fixed cpptrace build
+    regex: "('_Unwind_Backtrace' was not declared in this scope|implicit declaration of function '_Unwind_Backtrace')"
+    explanation: >-
+      QNX SDP 8.0's <unwind.h> only declares _Unwind_Backtrace and _Unwind_Trace_Fn when
+      _GNU_SOURCE is defined, so code (and CMake feature checks) that works on glibc fails.
+    fix_recipe: >-
+      Before including <unwind.h>: `#if defined(__QNX__) && !defined(_GNU_SOURCE)` /
+      `#define _GNU_SOURCE` / `#endif`. Apply the same to configure-time probe sources.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/l/libunwind-nto.html"
+
+  - id: qnx-link-h-location
+    category: headers
+    verified: true  # 2026-11-29: SDP 8.0 has usr/include/sys/link.h (dl_iterate_phdr), no <link.h>
+    regex: "(link\\.h: No such file or directory|fatal error: 'link\\.h' file not found)"
+    explanation: >-
+      On QNX 8.0, dl_iterate_phdr() and struct dl_phdr_info are declared in <sys/link.h>;
+      there is no top-level <link.h> as on glibc.
+    fix_recipe: "Use `#if defined(__QNX__)` `#include <sys/link.h>` `#else` `#include <link.h>` `#endif`."
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/dl_iterate_phdr.html"
+
+  - id: qnx-elf-h-location
+    category: headers
+    verified: true  # 2026-11-29: SDP 8.0 has usr/include/sys/elf.h, no top-level <elf.h>
+    regex: "(elf\\.h: No such file or directory|fatal error: 'elf\\.h' file not found)"
+    explanation: "QNX 8.0 ships ELF definitions in <sys/elf.h> (plus sys/elftypes.h, sys/elf_nto.h); <elf.h> is missing."
+    fix_recipe: "Use `#if defined(__QNX__)` `#include <sys/elf.h>` `#else` `#include <elf.h>` `#endif`."
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html"
+
+  - id: qnx-proc-self-exe
+    category: procfs
+    verified: true  # 2026-11-29: `cat /proc/self/exefile` on QNX 8.0 QEMU prints the executable path
+    regex: "(readlink\\s*\\(\\s*\"/proc/self/exe\")"
+    explanation: >-
+      QNX has no /proc/self/exe symlink. /proc/<pid>/exefile is a regular file whose
+      content is the executable path, so readlink() fails and the code must read() it.
+    fix_recipe: "Under `#if defined(__QNX__)` fopen(\"/proc/self/exefile\") and fread the path instead of readlink(\"/proc/self/exe\")."
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_proc_filesystem.html"
+
+  - id: qnx-unexpected-platform
+    category: preprocessor
+    verified: true  # 2026-11-29: cpptrace platform.hpp `#error "Unexpected platform"` (37 occurrences) on q++
+    regex: "(#error \"Unexpected platform\"|#error \"Unsupported (?:platform|OS)\")"
+    explanation: >-
+      Many projects whitelist __linux__/__APPLE__/_WIN32. QNX defines __QNX__ (and __QNXNTO__);
+      it is ELF + POSIX, so most Linux code paths apply once Linux-only APIs are handled.
+    fix_recipe: >-
+      Add an `#elif defined(__QNX__)` branch defining a platform flag (e.g. IS_QNX), then enable
+      ELF/dl code paths with `IS_LINUX || IS_QNX` and special-case /proc differences.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html"

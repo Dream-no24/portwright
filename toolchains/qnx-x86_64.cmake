@@ -13,8 +13,8 @@ endif()
 set(CMAKE_SYSTEM_NAME QNX)
 set(CMAKE_SYSTEM_PROCESSOR x86_64)
 
-# TODO-verify: Confirm exact QNX SDP 8.0 -V compiler target variant for qcc/q++
-# (e.g. gcc_ntox86_64 vs gcc_ntox86_64_cxx / gcc_ntox86_64_gpp) against installed SDP 8.0.
+# Verified 2026-11-29 (SDP 8.0.0 build 141): gcc_ntox86_64 for both qcc and q++ builds cpptrace + tests;
+# q++ links LLVM libc++ (std::__2) by default.
 set(QNX_COMPILER_TARGET "gcc_ntox86_64")
 
 set(CMAKE_C_COMPILER "$ENV{QNX_HOST}/usr/bin/qcc")
@@ -34,6 +34,6 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 
 # Expose _QNX_SOURCE for POSIX+QNX extensions when requested by upstream ports.
-# TODO-verify: Verify whether -D_QNX_SOURCE should be opt-in per port or global in SDP 8.0.
+# _QNX_SOURCE / _GNU_SOURCE are NOT set globally: ports opt in per file (cpptrace only needed _GNU_SOURCE for <unwind.h>).
 # qcc target is passed via CMAKE_<LANG>_COMPILER_TARGET (CMake QCC support)
 
