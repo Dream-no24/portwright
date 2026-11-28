@@ -232,3 +232,17 @@ rules:
       Add an `#elif defined(__QNX__)` branch defining a platform flag (e.g. IS_QNX), then enable
       ELF/dl code paths with `IS_LINUX || IS_QNX` and special-case /proc differences.
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html"
+
+  - id: qnx-feature-test-macros
+    category: headers
+    verified: false  # found 2026-11-29 on libzmq (134 errors); fix confirmed only after the autoport rebuild
+    regex: "('(?:::)?(?:close|unlink|rmdir|mkstemp|strdup|usleep|alarm|setenv|unsetenv|fileno|fdopen|pthread_mutexattr_settype|__inet_pton|gethostname|getpagesize)' (?:was not|has not been) declared|'PTHREAD_MUTEX_RECURSIVE' was not declared|'sockaddr_in6' does not name a type|'IPV6_[A-Z_]+' was not declared|'IN6_IS_ADDR_[A-Z_]+' was not declared)"
+    explanation: >-
+      With a strict -std=c++NN / -std=cNN (no GNU extensions) or an explicit _POSIX_C_SOURCE, QNX 8.0
+      headers hide POSIX/XSI and BSD declarations (close, mkstemp, PTHREAD_MUTEX_RECURSIVE, sockaddr_in6 ...)
+      that glibc still exposes. QNX's switch for the full API is _QNX_SOURCE.
+    fix_recipe: >-
+      Define _QNX_SOURCE for QNX builds, e.g. in the top-level CMakeLists.txt:
+      `if(CMAKE_SYSTEM_NAME STREQUAL "QNX") add_compile_definitions(_QNX_SOURCE) endif()`.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/devel_Conformance.html"
+

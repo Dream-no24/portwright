@@ -216,6 +216,21 @@ class Patcher:
             return t[:m.end()] + block + t[m.end():]
         return self._rw(top, fix, "qnx-missing-lsocket", "link libsocket on QNX (top-level CMakeLists)")
 
+    def qnx_source(self, _d=None) -> bool:
+        top = self.root / "CMakeLists.txt"
+        if not top.exists():
+            return False
+        def fix(t: str) -> str:
+            if "portwright: qnx-feature-test-macros" in t:
+                return t
+            m = re.search(r"^[ \t]*project[ \t]*\([^)]*\)[^\n]*\n", t, re.M | re.I)
+            if not m:
+                return t
+            block = ("# portwright: qnx-feature-test-macros - expose the full POSIX/QNX API under strict -std modes\n"
+                     "if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  add_compile_definitions(_QNX_SOURCE)\nendif()\n")
+            return t[:m.end()] + block + t[m.end():]
+        return self._rw(top, fix, "qnx-feature-test-macros", "define _QNX_SOURCE on QNX (top-level CMakeLists)")
+
     # --- static runtime-hazard recipes --------------------------------------
     def proc_self_exe(self) -> bool:
         changed = False
@@ -258,6 +273,7 @@ RECIPES = {
     "qnx-link-h-location": "link_h",
     "qnx-elf-h-location": "elf_h",
     "qnx-missing-lsocket": "link_socket",
+    "qnx-feature-test-macros": "qnx_source",
 }
 
 
