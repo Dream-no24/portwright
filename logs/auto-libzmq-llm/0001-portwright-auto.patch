@@ -1,0 +1,82 @@
+diff --git a/src/ip_resolver.hpp b/src/ip_resolver.hpp
+index c6f28fba..feafee63 100644
+--- a/src/ip_resolver.hpp
++++ b/src/ip_resolver.hpp
+@@ -4,9 +4,13 @@
+ #define __ZMQ_IP_RESOLVER_HPP_INCLUDED__
+ 
+ #if !defined ZMQ_HAVE_WINDOWS
++#if defined(__QNX__) && !defined(_QNX_SOURCE)
++#define _QNX_SOURCE
++#endif
+ #include <sys/socket.h>
+ #include <netinet/in.h>
+ #include <netdb.h>
++#include <sys/types.h>
+ #endif
+ 
+ #include "address.hpp"
+diff --git a/src/mutex.hpp b/src/mutex.hpp
+index f0c7efaa..ee5f25aa 100644
+--- a/src/mutex.hpp
++++ b/src/mutex.hpp
+@@ -75,6 +75,9 @@ class mutex_t
+ 
+ #else
+ 
++#if defined(__QNX__) && !defined(_QNX_SOURCE)
++#define _QNX_SOURCE
++#endif
+ #include <pthread.h>
+ 
+ namespace zmq
+@@ -87,7 +90,13 @@ class mutex_t
+         int rc = pthread_mutexattr_init (&_attr);
+         posix_assert (rc);
+ 
+-        rc = pthread_mutexattr_settype (&_attr, PTHREAD_MUTEX_RECURSIVE);
++        rc = pthread_mutexattr_settype (&_attr,
++#if defined(PTHREAD_MUTEX_RECURSIVE)
++    PTHREAD_MUTEX_RECURSIVE
++#else
++    PTHREAD_MUTEX_RECURSIVE_NP
++#endif
++    );
+         posix_assert (rc);
+ 
+         rc = pthread_mutex_init (&_mutex, &_attr);
+diff --git a/src/ws_engine.cpp b/src/ws_engine.cpp
+index 55590cdc..a01902ad 100644
+--- a/src/ws_engine.cpp
++++ b/src/ws_engine.cpp
+@@ -30,6 +30,12 @@
+ 
+ #include "compat.hpp"
+ #include "tcp.hpp"
++#if defined(__QNX__) && !defined(_QNX_SOURCE)
++#define _QNX_SOURCE
++#endif
++#if defined(__QNX__)
++#include <strings.h>
++#endif
+ #include "ws_engine.hpp"
+ #include "session_base.hpp"
+ #include "err.hpp"
+@@ -429,7 +435,7 @@ bool zmq::ws_engine_t::server_handshake ()
+                           strcasecmp ("websocket", _header_value) == 0;
+                     else if (strcasecmp ("connection", _header_name) == 0) {
+                         char *rest = NULL;
+-                        char *element = strtok_r (_header_value, ",", &rest);
++                        char *element = strtok (_header_value, ",");
+                         while (element != NULL) {
+                             while (*element == ' ')
+                                 element++;
+@@ -449,7 +455,7 @@ bool zmq::ws_engine_t::server_handshake ()
+                         // if _websocket_protocol is already set we skip the check
+                         if (_websocket_protocol[0] == '\0') {
+                             char *rest = NULL;
+-                            char *p = strtok_r (_header_value, ",", &rest);
++                            char *p = strtok (_header_value, ",");
+                             while (p != NULL) {
+                                 if (*p == ' ')
+                                     p++;
