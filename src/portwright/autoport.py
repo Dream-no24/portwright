@@ -1,0 +1,333 @@
+"""portwright autoport: build -> classify -> patch -> rebuild loop for QNX SDP 8.0.
+
+Starts from an unmodified upstream tree. Every edit is produced by a recipe tied to a
+rule in rules/qnx80.yaml (error-driven) or to a static "runtime hazard" scan (code that
+compiles on QNX but misbehaves at run time, e.g. /proc/self/exe). Remaining errors with no
+recipe are handed to an optional LLM provider (PORTWRIGHT_LLM=gemini + GEMINI_API_KEY);
+without it they are reported as unresolved. Nothing is pushed anywhere.
+
+Usage:
+  python -m portwright.autoport --src DIR --build "cmake ... && cmake --build ..." \
+      --out OUTDIR [--max-iter 6]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from portwright.diagnostics import parse_diagnostics
+from portwright.rules import RuleKnowledgeBase
+
+SRC_EXT = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".ipp", ".inl"}
+SKIP_DIRS = {".git", "build", "_deps", "third_party", "thirdparty", "vendor", "external"}
+
+GNU_SOURCE_GUARD = (
+    "#if defined(__QNX__) && !defined(_GNU_SOURCE)\n"
+    "// QNX SDP 8.0 <unwind.h> declares _Unwind_Backtrace only under _GNU_SOURCE (portwright: qnx-unwind-gnu-source)\n"
+    "#define _GNU_SOURCE\n"
+    "#endif\n"
+)
+
+SELF_EXE_HELPER = """#if defined(__QNX__)
+// portwright (qnx-proc-self-exe): QNX has no /proc/self/exe symlink; /proc/self/exefile holds the path as text
+#include <stdio.h>
+#include <sys/types.h>
+static inline ssize_t portwright_readlink_self_exe(char* buf, size_t n) {
+    FILE* f = fopen("/proc/self/exefile", "r");
+    if(!f) return -1;
+    size_t r = fread(buf, 1, n, f);
+    fclose(f);
+    while(r > 0 && (buf[r - 1] == '\\n' || buf[r - 1] == '\\0')) r--;
+    return r > 0 ? (ssize_t)r : -1;
+}
+#else
+#define portwright_readlink_self_exe(b, n) readlink("/proc/self/exe", (b), (n))
+#endif
+"""
+
+PROC_MAPS_HELPER = """#if defined(__QNX__)
+// portwright (qnx-proc-self-maps): QNX has no /proc/self/maps; build a Linux-format copy from /proc/self/pmap (CSV)
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+static inline const char* portwright_proc_self_maps(void) {
+    static char path[64];
+    snprintf(path, sizeof(path), "/tmp/portwright-maps-%d", (int)getpid());
+    FILE* in = fopen("/proc/self/pmap", "r");
+    FILE* out = fopen(path, "w");
+    if(!in || !out) { if(in) fclose(in); if(out) fclose(out); return "/proc/self/pmap"; }
+    char line[1024];
+    if(fgets(line, sizeof(line), in)) { /* header */ }
+    while(fgets(line, sizeof(line), in)) {
+        unsigned long long f[4] = {0, 0, 0, 0};
+        char* p = line;
+        for(int i = 0; i < 4 && p; i++) { f[i] = strtoull(p, NULL, 16); p = strchr(p, ','); if(p) p++; }
+        char* name = strrchr(line, ',');
+        name = name ? name + 1 : (char*)"";
+        name[strcspn(name, "\\r\\n")] = 0;
+        fprintf(out, "%llx-%llx %c%c%cp 00000000 00:00 0 %s\\n", f[0], f[0] + f[1],
+                (f[3] & 1) ? 'r' : '-', (f[3] & 2) ? 'w' : '-', (f[3] & 4) ? 'x' : '-', name);
+    }
+    fclose(in); fclose(out);
+    return path;
+}
+#else
+#define portwright_proc_self_maps() "/proc/self/maps"
+#endif
+"""
+
+
+@dataclass
+class Edit:
+    rule: str
+    file: str
+    what: str
+
+
+@dataclass
+class Iteration:
+    n: int
+    rc: int
+    seconds: float
+    errors: int
+    rules: list[str] = field(default_factory=list)
+    edits: list[dict] = field(default_factory=list)
+    unresolved: list[str] = field(default_factory=list)
+
+
+def source_files(root: Path):
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for fn in filenames:
+            if Path(fn).suffix in SRC_EXT:
+                yield Path(dirpath) / fn
+
+
+def _insert_after_last_include_before(text: str, pos: int, block: str) -> str:
+    head = text[:pos]
+    m = None
+    for m in re.finditer(r"^[ \t]*#[ \t]*include[^\n]*\n", head, flags=re.M):
+        pass
+    at = m.end() if m else 0
+    return text[:at] + block + text[at:]
+
+
+class Patcher:
+    def __init__(self, root: Path):
+        self.root = root
+        self.edits: list[Edit] = []
+
+    def _rw(self, path: Path, fn, rule: str, what: str) -> bool:
+        old = path.read_text(errors="replace")
+        new = fn(old)
+        if new != old:
+            path.write_text(new)
+            self.edits.append(Edit(rule, str(path.relative_to(self.root)), what))
+            return True
+        return False
+
+    def _resolve(self, f: str | None) -> Path | None:
+        if not f:
+            return None
+        p = Path(f)
+        if not p.is_absolute():
+            p = self.root / p
+        try:
+            p = p.resolve()
+            p.relative_to(self.root.resolve())
+        except (ValueError, OSError):
+            return None
+        return p if p.exists() else None
+
+    # --- error-driven recipes -------------------------------------------------
+    def unexpected_platform(self, diag) -> bool:
+        path = self._resolve(diag.file)
+        if not path:
+            return False
+
+        def fix(t: str) -> str:
+            pat = re.compile(r"^([ \t]*#[ \t]*(?:el)?if[ \t]+defined[ \t]*\(?[ \t]*__linux(?:__)?[ \t]*\)?)([^\n]*)$", re.M)
+            def sub(m):
+                if "__QNX__" in m.group(0):
+                    return m.group(0)
+                return m.group(1) + " || defined(__QNX__)" + m.group(2)
+            return pat.sub(sub, t, count=1)
+        return self._rw(path, fix, "qnx-unexpected-platform", "treat __QNX__ like __linux (ELF + POSIX) in the platform switch")
+
+    def unwind_gnu_source(self, _diag=None) -> bool:
+        changed = False
+        for p in list(source_files(self.root)):
+            def fix(t: str) -> str:
+                if "<unwind.h>" not in t or "portwright: qnx-unwind-gnu-source" in t:
+                    return t
+                i = t.index("#include <unwind.h>") if "#include <unwind.h>" in t else None
+                if i is None:
+                    return t
+                # put the guard at the top of the file so it precedes every system header
+                first = re.search(r"^[ \t]*#[ \t]*(include|if|ifdef|ifndef|define)", t, re.M)
+                at = first.start() if first else 0
+                if t[at:].startswith("#ifndef") or t[at:].startswith("#ifdef"):
+                    nl = t.find("\n", at)
+                    # keep include guards / feature #ifdef first, insert right after
+                    at = nl + 1
+                    if t[at:].startswith("#define"):
+                        at = t.find("\n", at) + 1
+                return t[:at] + GNU_SOURCE_GUARD + t[at:]
+            changed |= self._rw(p, fix, "qnx-unwind-gnu-source", "define _GNU_SOURCE before <unwind.h> on QNX")
+        return changed
+
+    def _header_swap(self, header: str, qnx_header: str, rule: str) -> bool:
+        changed = False
+        for p in list(source_files(self.root)):
+            def fix(t: str) -> str:
+                pat = re.compile(r"^([ \t]*)#[ \t]*include[ \t]*<" + re.escape(header) + r">([^\n]*)$", re.M)
+                if f"<{qnx_header}>" in t:
+                    return t
+                return pat.sub(lambda m: f"{m.group(1)}#if defined(__QNX__)\n{m.group(1)}#include <{qnx_header}>\n"
+                               f"{m.group(1)}#else\n{m.group(1)}#include <{header}>{m.group(2)}\n{m.group(1)}#endif", t)
+            changed |= self._rw(p, fix, rule, f"use <{qnx_header}> on QNX instead of <{header}>")
+        return changed
+
+    def link_h(self, _d=None) -> bool:
+        return self._header_swap("link.h", "sys/link.h", "qnx-link-h-location")
+
+    def elf_h(self, _d=None) -> bool:
+        return self._header_swap("elf.h", "sys/elf.h", "qnx-elf-h-location")
+
+    # --- static runtime-hazard recipes --------------------------------------
+    def proc_self_exe(self) -> bool:
+        changed = False
+        call = re.compile(r'readlink\s*\(\s*"/proc/self/exe"\s*,')
+        for p in list(source_files(self.root)):
+            def fix(t: str) -> str:
+                m = call.search(t)
+                if not m or "portwright_readlink_self_exe(char" in t:
+                    return t
+                t = call.sub("portwright_readlink_self_exe(", t)
+                m = re.search(r"portwright_readlink_self_exe\(", t)
+                return _insert_after_last_include_before(t, m.start(), SELF_EXE_HELPER)
+            changed |= self._rw(p, fix, "qnx-proc-self-exe", "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX")
+        return changed
+
+    def proc_self_maps(self) -> bool:
+        changed = False
+        lit = re.compile(r'"/proc/self/maps"')
+        for p in list(source_files(self.root)):
+            def fix(t: str) -> str:
+                if not lit.search(t) or "portwright_proc_self_maps(void)" in t:
+                    return t
+                # only rewrite code, not comments: skip lines starting with //
+                out = []
+                for line in t.split("\n"):
+                    s = line.lstrip()
+                    out.append(line if s.startswith("//") or s.startswith("*") else lit.sub("portwright_proc_self_maps()", line))
+                t2 = "\n".join(out)
+                if t2 == t:
+                    return t
+                m = t2.find("portwright_proc_self_maps()")
+                return _insert_after_last_include_before(t2, m, PROC_MAPS_HELPER)
+            changed |= self._rw(p, fix, "qnx-proc-self-maps", "generate Linux-format maps from /proc/self/pmap on QNX")
+        return changed
+
+
+RECIPES = {
+    "qnx-unexpected-platform": "unexpected_platform",
+    "qnx-unwind-gnu-source": "unwind_gnu_source",
+    "qnx-link-h-location": "link_h",
+    "qnx-elf-h-location": "elf_h",
+}
+
+
+def run_build(cmd: str, cwd: Path, log: Path) -> tuple[int, str, float]:
+    t0 = time.time()
+    p = subprocess.run(["bash", "-lc", cmd], cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    log.write_text(p.stdout)
+    return p.returncode, p.stdout, time.time() - t0
+
+
+def llm_propose(errors: list[str], root: Path) -> str | None:
+    """Optional LLM fallback. Returns a unified diff or None. Disabled unless configured."""
+    if os.environ.get("PORTWRIGHT_LLM") != "gemini" or not os.environ.get("GEMINI_API_KEY"):
+        return None
+    try:
+        from portwright import llm  # provider shipped with portwright
+        return llm.propose_patch(errors=errors, root=str(root))  # type: ignore[attr-defined]
+    except Exception:
+        return None
+
+
+def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
+    out.mkdir(parents=True, exist_ok=True)
+    kb = RuleKnowledgeBase.from_yaml()
+    pt = Patcher(src)
+    its: list[Iteration] = []
+    static_done = False
+    for n in range(1, max_iter + 1):
+        rc, text, secs = run_build(build, src, out / f"build-{n}.log")
+        diags = [d for d in parse_diagnostics(text) if d.severity in ("error", "fatal")]
+        rep = kb.classify(diags)
+        it = Iteration(n, rc, round(secs, 1), len(diags), sorted(set(rep.matched_rule_ids)))
+        before = len(pt.edits)
+        if rc == 0 and static_done:
+            its.append(it)
+            break
+        handled = set()
+        for cd in getattr(rep, "classified", getattr(rep, "items", [])):
+            for rule in cd.matched_rules:
+                fn = RECIPES.get(rule.id)
+                key = (rule.id, cd.diagnostic.file if rule.id == "qnx-unexpected-platform" else "")
+                if fn and key not in handled:
+                    handled.add(key)
+                    getattr(pt, fn)(cd.diagnostic)
+        if not static_done:
+            pt.proc_self_exe()
+            pt.proc_self_maps()
+            static_done = True
+        it.edits = [e.__dict__ for e in pt.edits[before:]]
+        if len(pt.edits) == before and rc != 0:
+            it.unresolved = sorted({d.message for d in diags})[:20]
+            diff = llm_propose(it.unresolved, src)
+            if diff:
+                (out / f"llm-{n}.patch").write_text(diff)
+                subprocess.run(["git", "apply", str(out / f"llm-{n}.patch")], cwd=src)
+            its.append(it)
+            if not diff:
+                break
+            continue
+        its.append(it)
+    patch = subprocess.run(["git", "diff"], cwd=src, stdout=subprocess.PIPE, text=True).stdout
+    (out / "0001-portwright-auto.patch").write_text(patch)
+    stat = subprocess.run(["git", "diff", "--shortstat"], cwd=src, stdout=subprocess.PIPE, text=True).stdout.strip()
+    result = {"final_rc": its[-1].rc if its else None, "iterations": [i.__dict__ for i in its], "diffstat": stat,
+              "edits": [e.__dict__ for e in pt.edits]}
+    (out / "autoport.json").write_text(json.dumps(result, indent=2))
+    lines = ["# portwright autoport report", "", f"- final build rc: {result['final_rc']}", f"- patch: {stat}", "",
+             "| iter | build rc | errors | rules matched | edits |", "|---|---|---|---|---|"]
+    for i in its:
+        lines.append(f"| {i.n} | {i.rc} | {i.errors} | {', '.join(i.rules) or '-'} | {len(i.edits)} |")
+    lines += ["", "## Edits", ""] + [f"- `{e.file}` — {e.what} ({e.rule})" for e in pt.edits]
+    (out / "AUTOPORT_REPORT.md").write_text("\n".join(lines) + "\n")
+    return result
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--src", required=True)
+    ap.add_argument("--build", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--max-iter", type=int, default=6)
+    a = ap.parse_args()
+    r = autoport(Path(a.src).resolve(), a.build, Path(a.out).resolve(), a.max_iter)
+    print(json.dumps({k: r[k] for k in ("final_rc", "diffstat")}))
+    return 0 if r["final_rc"] == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

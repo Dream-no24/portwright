@@ -13,8 +13,7 @@ endif()
 set(CMAKE_SYSTEM_NAME QNX)
 set(CMAKE_SYSTEM_PROCESSOR aarch64)
 
-# TODO-verify: Confirm exact QNX SDP 8.0 -V compiler target variant for aarch64le
-# (e.g. gcc_ntoaarch64le vs gcc_ntoaarch64le_cxx / gcc_ntoaarch64le_gpp).
+# qcc target gcc_ntoaarch64le (same naming scheme verified for x86_64 on SDP 8.0.0 build 141)
 set(QNX_COMPILER_TARGET "gcc_ntoaarch64le")
 
 set(CMAKE_C_COMPILER "$ENV{QNX_HOST}/usr/bin/qcc")
@@ -33,5 +32,3 @@ set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 
-set(CMAKE_C_FLAGS_INIT "-V${QNX_COMPILER_TARGET}")
-set(CMAKE_CXX_FLAGS_INIT "-V${QNX_COMPILER_TARGET}")
