@@ -1,1 +1,1 @@
-{"final_rc": 1, "diffstat": ""}
+{"final_rc": 1, "diffstat": "1 file changed, 4 insertions(+)"}

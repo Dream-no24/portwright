@@ -6,32 +6,36 @@
       "rc": 1,
       "seconds": 73.6,
       "errors": 134,
+      "rules": [
+        "qnx-feature-test-macros"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-feature-test-macros",
+          "file": "CMakeLists.txt",
+          "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 90.7,
+      "errors": 1,
       "rules": [],
       "edits": [],
       "unresolved": [
-        "'::close' has not been declared; did you mean 'fclose'?",
-        "'::rmdir' has not been declared",
-        "'::unlink' has not been declared; did you mean 'inline'?",
-        "'IN6_IS_ADDR_MULTICAST' was not declared in this scope",
-        "'IPV6_JOIN_GROUP' was not declared in this scope; did you mean 'MCAST_JOIN_GROUP'?",
-        "'IPV6_MULTICAST_IF' was not declared in this scope; did you mean 'IP_MULTICAST_IF'?",
-        "'IPV6_MULTICAST_LOOP' was not declared in this scope; did you mean 'IP_MULTICAST_LOOP'?",
-        "'IPV6_V6ONLY' was not declared in this scope",
-        "'PTHREAD_MUTEX_RECURSIVE' was not declared in this scope; did you mean 'PTHREAD_MUTEX_ROBUST'?",
-        "'__inet_pton' was not declared in this scope; did you mean '__inet_aton'?",
-        "'alarm' was not declared in this scope",
-        "'chdir' was not declared in this scope",
-        "'close' was not declared in this scope; did you mean 'fclose'?",
-        "'const union zmq::ip_addr_t' has no member named 'ipv6'; did you mean 'ipv4'?",
-        "'fcntl' was not declared in this scope",
-        "'getcwd' was not declared in this scope; did you mean 'getwc'?",
-        "'getpid' was not declared in this scope",
-        "'in6addr_any' was not declared in this scope; did you mean 'in_addr_t'?",
-        "'ip6_addr' was not declared in this scope; did you mean 'in6_addr'?",
-        "'ip6_addr' was not declared in this scope; did you mean 'in_addr'?"
+        "'size_t strlcpy(char*, const char*, size_t)' was declared 'extern' and later 'static'"
       ]
     }
   ],
-  "diffstat": "",
-  "edits": []
+  "diffstat": "1 file changed, 4 insertions(+)",
+  "edits": [
+    {
+      "rule": "qnx-feature-test-macros",
+      "file": "CMakeLists.txt",
+      "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+    }
+  ]
 }
