@@ -2,7 +2,7 @@
 
 **You will:** install QNX SDP 8.0 headlessly in a cloud Linux box, boot QNX 8.0 in QEMU, port a real library
 (spdlog) and run its tests on QNX. Then you will see *why* each change was needed.
-**Time:** about 45 minutes (most of it waiting for downloads). **Cost:** free (QNX Everywhere non-commercial license,
+**Time:** about 30 minutes; verified end to end on a fresh 2-core codespace on 2026-11-29 (SDP install 7 min incl. one license-key activation, QEMU image 32 s, hello on QNX 47 s, spdlog autoport + run 10 min). **Cost:** free (QNX Everywhere non-commercial license,
 GitHub Codespaces free hours). Works from any laptop with a browser, including Apple Silicon Macs, which the SDP host
 tools do not support natively.
 
