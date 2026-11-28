@@ -14,8 +14,11 @@ echo "== configure"; date
 cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/toolchains/qnx-x86_64.cmake" -DCMAKE_BUILD_TYPE=Debug \
   -DBUILD_TESTING=ON -DCPPTRACE_BUILD_TESTING=ON -DCPPTRACE_UNWIND_WITH_UNWIND=ON -DCPPTRACE_GET_SYMBOLS_WITH_LIBDWARF=ON \
   -DCPPTRACE_DEMANGLE_WITH_CXXABI=ON ${EXTRA_CMAKE:-} 2>&1 | tail -60
-echo "== build"; cmake --build build -j2 -k 0 2>&1 | grep -E "error|Error|warning: implicit|undefined reference|FAILED|^\[[0-9]+/[0-9]+\] Linking" | head -150
-echo "== result"; ls -la build/unittest build/integration build/demo 2>&1; date
+echo "== unwind check"; grep -B2 -A25 "has_unwind" build/CMakeFiles/CMakeConfigureLog.yaml 2>/dev/null | grep -E "error|Error|stdout|unwind" | head -20
+echo "== build"; cmake --build build -j2 -k 0 > build/full-build.log 2>&1; echo build_rc=$?
+grep -E "error:|Error |undefined reference|FAILED:" build/full-build.log | sort | uniq -c | sort -rn | head -80
+echo "== build tail"; tail -40 build/full-build.log
+echo "== result"; find build -maxdepth 3 -type f -perm -u+x -newer CMakeLists.txt ! -name "*.so*" ! -name "*.sh" | head -20; date
 } >> "$LOG" 2>&1
 grep -c "error:" "$LOG" | sed 's/^/error_lines=/' >> "$LOG"
 cd "$REPO" && git add logs && git commit -qm "log: cpptrace build $RUN" && git push -q && echo "pushed $LOG"
