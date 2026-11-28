@@ -1,0 +1,155 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 139.7,
+      "errors": 15,
+      "rules": [
+        "qnx-libcxx-abi-namespace",
+        "qnx-unexpected-platform",
+        "qnx-unwind-gnu-source"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-unexpected-platform",
+          "file": "src/platform/platform.hpp",
+          "what": "treat __QNX__ like __linux (ELF + POSIX) in the platform switch"
+        },
+        {
+          "rule": "qnx-unwind-gnu-source",
+          "file": "cmake/has_unwind.cpp",
+          "what": "define _GNU_SOURCE before <unwind.h> on QNX"
+        },
+        {
+          "rule": "qnx-unwind-gnu-source",
+          "file": "src/unwind/unwind_with_unwind.cpp",
+          "what": "define _GNU_SOURCE before <unwind.h> on QNX"
+        },
+        {
+          "rule": "qnx-proc-self-exe",
+          "file": "src/binary/object.cpp",
+          "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+        },
+        {
+          "rule": "qnx-proc-self-exe",
+          "file": "src/binary/safe_dl.cpp",
+          "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+        },
+        {
+          "rule": "qnx-proc-self-exe",
+          "file": "src/platform/program_name.hpp",
+          "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+        },
+        {
+          "rule": "qnx-proc-self-maps",
+          "file": "src/platform/memory_mapping.cpp",
+          "what": "generate Linux-format maps from /proc/self/pmap on QNX"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 165.0,
+      "errors": 2,
+      "rules": [
+        "qnx-elf-h-location",
+        "qnx-link-h-location"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-elf-h-location",
+          "file": "src/binary/elf.cpp",
+          "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+        },
+        {
+          "rule": "qnx-link-h-location",
+          "file": "cmake/has_dladdr1.cpp",
+          "what": "use <sys/link.h> on QNX instead of <link.h>"
+        },
+        {
+          "rule": "qnx-link-h-location",
+          "file": "src/binary/object.cpp",
+          "what": "use <sys/link.h> on QNX instead of <link.h>"
+        },
+        {
+          "rule": "qnx-link-h-location",
+          "file": "src/binary/safe_dl.cpp",
+          "what": "use <sys/link.h> on QNX instead of <link.h>"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 0,
+      "seconds": 169.4,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "9 files changed, 104 insertions(+), 5 deletions(-)",
+  "edits": [
+    {
+      "rule": "qnx-unexpected-platform",
+      "file": "src/platform/platform.hpp",
+      "what": "treat __QNX__ like __linux (ELF + POSIX) in the platform switch"
+    },
+    {
+      "rule": "qnx-unwind-gnu-source",
+      "file": "cmake/has_unwind.cpp",
+      "what": "define _GNU_SOURCE before <unwind.h> on QNX"
+    },
+    {
+      "rule": "qnx-unwind-gnu-source",
+      "file": "src/unwind/unwind_with_unwind.cpp",
+      "what": "define _GNU_SOURCE before <unwind.h> on QNX"
+    },
+    {
+      "rule": "qnx-proc-self-exe",
+      "file": "src/binary/object.cpp",
+      "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+    },
+    {
+      "rule": "qnx-proc-self-exe",
+      "file": "src/binary/safe_dl.cpp",
+      "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+    },
+    {
+      "rule": "qnx-proc-self-exe",
+      "file": "src/platform/program_name.hpp",
+      "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+    },
+    {
+      "rule": "qnx-proc-self-maps",
+      "file": "src/platform/memory_mapping.cpp",
+      "what": "generate Linux-format maps from /proc/self/pmap on QNX"
+    },
+    {
+      "rule": "qnx-elf-h-location",
+      "file": "src/binary/elf.cpp",
+      "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+    },
+    {
+      "rule": "qnx-link-h-location",
+      "file": "cmake/has_dladdr1.cpp",
+      "what": "use <sys/link.h> on QNX instead of <link.h>"
+    },
+    {
+      "rule": "qnx-link-h-location",
+      "file": "src/binary/object.cpp",
+      "what": "use <sys/link.h> on QNX instead of <link.h>"
+    },
+    {
+      "rule": "qnx-link-h-location",
+      "file": "src/binary/safe_dl.cpp",
+      "what": "use <sys/link.h> on QNX instead of <link.h>"
+    }
+  ],
+  "llm": []
+}

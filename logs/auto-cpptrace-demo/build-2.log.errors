@@ -1,0 +1,9 @@
+      1 /home/vscode/work/cpptrace-demo-auto/src/binary/object.cpp:18:12: fatal error: link.h: No such file or directory
+      1 /home/vscode/work/cpptrace-demo-auto/src/binary/elf.cpp:20:10: fatal error: elf.h: No such file or directory
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/binary/object.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/binary/elf.cpp.o 
+[166/177] Linking CXX static library lib/libgtest.a
+[167/177] Linking CXX static library lib/libgtest_main.a
+[168/177] Linking CXX static library lib/libgmock.a
+[169/177] Linking CXX static library lib/libgmock_main.a
+ninja: build stopped: cannot make progress due to previous errors.
