@@ -12,6 +12,9 @@ and the QNX open-source ecosystem grows one hand-made port at a time.
 
 ## Results (QNX SDP 8.0.0 build 141, x86_64, QEMU)
 
+> Pass/fail counts below come from each ported library's own test suite (our software running on QNX 8.0).
+> They are not performance or functional evaluations of QNX software; no timing values or OS comparisons are published.
+
 | Library (stars) | Human edits to reach a QNX build | Iterations | How | Tests on QNX 8.0 | Evidence |
 |---|---|---|---|---|---|
 | cpptrace (1.5k) — upstream asks for QNX (#235) | **0** | 3 | 6 rules + 2 static hazard fixes | **155 / 155 pass** | logs/auto-cpptrace/AUTOPORT_REPORT.md, qemu-tests3.log |

@@ -34,10 +34,10 @@ python3 scripts/qemu-run.py --image ~/vm/output/disk-qemu --serve . --log hello.
 grep Hello hello.log
 ```
 Things that surprised us, so they won't surprise you:
-- Without KVM (Codespaces has none) QEMU needs `-cpu max` (or `-cpu Haswell`); the default CPU model hangs at boot.
+- Codespaces has no KVM, so `qemu-run.py` starts QEMU in software emulation with `-cpu max`.
 - `mkqnximage --run` wants bridge networking; `qemu-run.py` uses user-mode networking instead (host = 10.0.2.2).
-- The image's sshd crashes under emulation in our setup, so files travel by `curl` from a host HTTP server.
-- `/tmp` on the image is a symlink into `/data/var/tmp`; tools that canonicalise paths may see the long name.
+- Files travel by `curl` from a small HTTP server on the host, so no SSH setup is needed.
+- `/tmp` on the generated image points into `/data/var/tmp`; paths printed by programs may show the long form.
 
 ## 5. Port spdlog automatically (10 min)
 ```bash
