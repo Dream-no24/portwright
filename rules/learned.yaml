@@ -1,0 +1,28 @@
+rules:
+- id: qnx-strict-std-qnx-source
+  regex: ('(sockaddr_in6|PTHREAD_MUTEX_RECURSIVE|pthread_mutexattr_settype|strcasecmp|strtok_r)'
+    (was not declared|does not name a type)|has no member named 'ipv6')
+  explanation: QNX system headers hide POSIX and BSD extension symbols when strict
+    compiler standards are active unless _QNX_SOURCE is defined.
+  fix_recipe: Add -D_QNX_SOURCE globally in CMake using `if(CMAKE_SYSTEM_NAME STREQUAL
+    "QNX") add_definitions(-D_QNX_SOURCE) endif()`.
+  verified: false
+  source: llm
+  learned_from: libzmq-llm2-auto
+  note: accepted because the next QNX build had fewer errors; confirm with on-target
+    tests before trusting
+- id: qnx-strlcpy-conflict
+  regex: was declared 'extern' and later 'static'
+  explanation: QNX's libc already declares `strlcpy` (via <string.h> or <bsd/string.h>),
+    so providing another static definition collides with the external prototype. The
+    Linux build hides the system version because it is not present, but on QNX it
+    is, causing the compile error.
+  fix_recipe: Guard the custom implementation of `strlcpy` with a QNX check (e.g.,
+    `#if !defined(__QNX__)`) or rely on the system-provided function on QNX. This
+    keeps the Linux behaviour (where the function is missing) unchanged while avoiding
+    the duplicate definition on QNX.
+  verified: false
+  source: llm
+  learned_from: libzmq-llm2-auto
+  note: accepted because the next QNX build had fewer errors; confirm with on-target
+    tests before trusting

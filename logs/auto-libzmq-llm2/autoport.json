@@ -1,0 +1,121 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 72.4,
+      "errors": 134,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'::close' has not been declared; did you mean 'fclose'?",
+        "'::rmdir' has not been declared",
+        "'::unlink' has not been declared; did you mean 'inline'?",
+        "'IN6_IS_ADDR_MULTICAST' was not declared in this scope",
+        "'IPV6_JOIN_GROUP' was not declared in this scope; did you mean 'MCAST_JOIN_GROUP'?",
+        "'IPV6_MULTICAST_IF' was not declared in this scope; did you mean 'IP_MULTICAST_IF'?",
+        "'IPV6_MULTICAST_LOOP' was not declared in this scope; did you mean 'IP_MULTICAST_LOOP'?",
+        "'IPV6_V6ONLY' was not declared in this scope",
+        "'PTHREAD_MUTEX_RECURSIVE' was not declared in this scope; did you mean 'PTHREAD_MUTEX_ROBUST'?",
+        "'__inet_pton' was not declared in this scope; did you mean '__inet_aton'?",
+        "'alarm' was not declared in this scope",
+        "'chdir' was not declared in this scope",
+        "'close' was not declared in this scope; did you mean 'fclose'?",
+        "'const union zmq::ip_addr_t' has no member named 'ipv6'; did you mean 'ipv4'?",
+        "'fcntl' was not declared in this scope",
+        "'getcwd' was not declared in this scope; did you mean 'getwc'?",
+        "'getpid' was not declared in this scope",
+        "'in6addr_any' was not declared in this scope; did you mean 'in_addr_t'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in6_addr'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in_addr'?"
+      ]
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 89.3,
+      "errors": 1,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/compat.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/compat.hpp",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'size_t strlcpy(char*, const char*, size_t)' was declared 'extern' and later 'static'"
+      ]
+    },
+    {
+      "n": 3,
+      "rc": 0,
+      "seconds": 98.1,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "2 files changed, 6 insertions(+)",
+  "edits": [],
+  "llm": [
+    {
+      "model": "gemini:gemini-3.6-flash",
+      "diagnosis": "Strict compiler standards hide POSIX and networking symbols (such as 'sockaddr_in6', 'PTHREAD_MUTEX_RECURSIVE', 'pthread_mutexattr_settype', 'strcasecmp', and 'strtok_r') on QNX Neutrino unless '_QNX_SOURCE' is defined. Adding '-D_QNX_SOURCE' globally in CMake fixes the issue across all translation units.",
+      "edits": [
+        {
+          "file": "CMakeLists.txt",
+          "find": "project(ZeroMQ)",
+          "replace": "project(ZeroMQ)\n\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  add_definitions(-D_QNX_SOURCE)\nendif()"
+        }
+      ],
+      "rule": {
+        "id": "qnx-strict-std-qnx-source",
+        "regex": "('(sockaddr_in6|PTHREAD_MUTEX_RECURSIVE|pthread_mutexattr_settype|strcasecmp|strtok_r)' (was not declared|does not name a type)|has no member named 'ipv6')",
+        "explanation": "QNX system headers hide POSIX and BSD extension symbols when strict compiler standards are active unless _QNX_SOURCE is defined.",
+        "fix_recipe": "Add -D_QNX_SOURCE globally in CMake using `if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\") add_definitions(-D_QNX_SOURCE) endif()`."
+      },
+      "provider_errors": [],
+      "accepted": true
+    },
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "On QNX the system headers already provide an extern declaration for `strlcpy`, so the custom static inline definition in compat.hpp conflicts, producing the \"declared 'extern' and later 'static'\" error.",
+      "edits": [
+        {
+          "file": "src/compat.hpp",
+          "find": "#else\nstatic inline size_t\nstrlcpy (char *dest_, const char *src_, const size_t dest_size_)",
+          "replace": "#else\n#if !defined(__QNX__)\nstatic inline size_t\nstrlcpy (char *dest_, const char *src_, const size_t dest_size_)"
+        },
+        {
+          "file": "src/compat.hpp",
+          "find": "    return dest_size_ - remain;\n}\n#endif",
+          "replace": "    return dest_size_ - remain;\n}\n#endif\n#endif"
+        }
+      ],
+      "rule": {
+        "id": "qnx-strlcpy-conflict",
+        "regex": "was declared 'extern' and later 'static'",
+        "explanation": "QNX's libc already declares `strlcpy` (via <string.h> or <bsd/string.h>), so providing another static definition collides with the external prototype. The Linux build hides the system version because it is not present, but on QNX it is, causing the compile error.",
+        "fix_recipe": "Guard the custom implementation of `strlcpy` with a QNX check (e.g., `#if !defined(__QNX__)`) or rely on the system-provided function on QNX. This keeps the Linux behaviour (where the function is missing) unchanged while avoiding the duplicate definition on QNX."
+      },
+      "provider_errors": [
+        "gemini: HTTP Error 503: Service Unavailable"
+      ],
+      "accepted": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ab459c7a..9fe74538 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -8,6 +8,10 @@ endif()
+ 
+ project(ZeroMQ)
+ 
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  add_definitions(-D_QNX_SOURCE)
++endif()
++
+ include(CheckIncludeFiles)
+ include(CheckCCompilerFlag)
+ include(CheckCXXCompilerFlag)
+diff --git a/src/compat.hpp b/src/compat.hpp
+index f9093774..9a283294 100644
+--- a/src/compat.hpp
++++ b/src/compat.hpp
+@@ -14,6 +14,7 @@
+ #ifdef ZMQ_HAVE_LIBBSD
+ #include <bsd/string.h>
+ #else
++#if !defined(__QNX__)
+ static inline size_t
+ strlcpy (char *dest_, const char *src_, const size_t dest_size_)
+ {
+@@ -25,6 +26,7 @@ strlcpy (char *dest_, const char *src_, const size_t dest_size_)
+ }
+ #endif
+ #endif
++#endif
+ template <size_t size>
+ static inline int strcpy_s (char (&dest_)[size], const char *const src_)
+ {

@@ -1,0 +1,45 @@
+     92 /home/vscode/work/libzmq-llm2-auto/src/mutex.hpp:90:49: error: 'PTHREAD_MUTEX_RECURSIVE' was not declared in this scope; did you mean 'PTHREAD_MUTEX_ROBUST'?
+     92 /home/vscode/work/libzmq-llm2-auto/src/mutex.hpp:90:14: error: 'pthread_mutexattr_settype' was not declared in this scope; did you mean 'pthread_mutexattr_destroy'?
+     74 /home/vscode/work/libzmq-llm2-auto/src/ip_resolver.hpp:20:5: error: 'sockaddr_in6' does not name a type; did you mean 'sockaddr_in'?
+      2 /home/vscode/work/libzmq-llm2-auto/unittests/../unittests/unittest_resolver_common.hpp:42:28: error: 'ip6_addr' was not declared in this scope; did you mean 'in6_addr'?
+      2 /home/vscode/work/libzmq-llm2-auto/unittests/../unittests/unittest_resolver_common.hpp:37:15: error: 'sockaddr_in6' does not name a type; did you mean 'sockaddr_in'?
+      2 /home/vscode/work/libzmq-llm2-auto/unittests/../unittests/unittest_resolver_common.hpp:36:25: error: aggregate 'validate_address(int, const zmq::ip_addr_t*, const char*, uint16_t, uint16_t, const char*)::in6_addr expected_addr' has incomplete type and cannot be defined
+      1 /home/vscode/work/libzmq-llm2-auto/unittests/unittest_poller.cpp:13:21: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_zmq_ppoll_fd.cpp:51:5: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_zmq_poll_fd.cpp:50:5: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil_unity.cpp:301:5: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil_unity.cpp:299:14: error: 'mkstemp' was not declared in this scope
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:535:36: error: invalid use of incomplete type 'struct bind_socket_resolve_port(const char*, const char*, char*, int, int)::sockaddr_in6'
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:513:9: error: 'unlink' was not declared in this scope; did you mean 'inline'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:505:9: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:503:18: error: 'mkstemp' was not declared in this scope
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:358:12: error: '__inet_pton' was not declared in this scope; did you mean '__inet_aton'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:282:9: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:272:44: error: 'IPV6_V6ONLY' was not declared in this scope
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:252:5: error: '__inet_pton' was not declared in this scope; did you mean '__inet_aton'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:248:25: error: aggregate 'is_ipv6_available()::sockaddr_in6 test_addr' has incomplete type and cannot be defined
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:238:5: error: 'usleep' was not declared in this scope; did you mean 'msleep'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:222:5: error: 'alarm' was not declared in this scope
+      1 /home/vscode/work/libzmq-llm2-auto/tests/testutil.cpp:138:12: error: 'strdup' was not declared in this scope; did you mean 'strcmp'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_use_fd.cpp:167:32: error: 'unlink' was not declared in this scope; did you mean 'inline'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_use_fd.cpp:159:32: error: 'unlink' was not declared in this scope; did you mean 'inline'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_use_fd.cpp:152:32: error: 'unlink' was not declared in this scope; did you mean 'inline'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_system.cpp:74:9: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_stream_exceeds_buffer.cpp:25:36: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_spec_router.cpp:27:21: error: 'strdup' was not declared in this scope; did you mean 'strcmp'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_spec_pushpull.cpp:80:21: error: 'strdup' was not declared in this scope; did you mean 'strcmp'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_socks.cpp:352:5: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_socks.cpp:346:13: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_socks.cpp:339:17: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_socks.cpp:330:29: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_socks.cpp:326:29: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_security_plain.cpp:171:5: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_security_null.cpp:158:5: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_security_gssapi.cpp:359:5: error: 'setenv' was not declared in this scope; did you mean 'getenv'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_security_gssapi.cpp:353:5: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      1 /home/vscode/work/libzmq-llm2-auto/tests/test_radio_dish.cpp:429:9: error: 'close' was not declared in this scope; did you mean 'fclose'?
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |              pthread_mutexattr_destroy
+At global scope:
+cc1plus: note: unrecognized command-line option '-Wno-tautological-constant-compare' may have been intended to silence earlier diagnostics
+ninja: build stopped: cannot make progress due to previous errors.

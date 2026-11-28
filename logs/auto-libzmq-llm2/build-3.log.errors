@@ -1,0 +1,5 @@
+cc: warning - lang-c++ is deprecated
+[365/366] Building CXX object unittests/CMakeFiles/unittest_curve_encoding.dir/unittest_curve_encoding.cpp.o
+cc: warning - lang-c++ is deprecated
+[366/366] Linking CXX executable bin/unittest_curve_encoding
+cc: warning - lang-c++ is deprecated
