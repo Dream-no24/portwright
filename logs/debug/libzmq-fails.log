@@ -1,0 +1,68 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAF60+7EF0AF60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+
+QNX v1.2d Boot Loader: [10;35H ..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+sleep 20; mkdir -p /tmp/d && cd /tmp/d && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/test_reconnect_ivl -O http://10.0.2.2:8000/test_system; chmod +x test_*; echo __PW_DONE_""0__ rc=$?
+__PW_DONE_0__ rc=0
+# ./test_reconnect_ivl 2>&1 | tail -15; echo __PW_DONE_""1__ rc=$?
+WARNING: Forced closure of 2 sockets, this is an implementation error unless the test case failed
+/home/vscode/work/libzmq-auto/tests/test_reconnect_ivl.cpp:19:test_reconnect_ivl_ipc:FAIL: zmq_unbind (sb_, my_endpoint_) failed, errno = 2 (No such file or directory)
+/home/vscode/work/libzmq-auto/tests/test_reconnect_ivl.cpp:80:test_reconnect_ivl_tcp_ipv4:PASS
+/home/vscode/work/libzmq-auto/tests/test_reconnect_ivl.cpp:81:test_reconnect_ivl_tcp_ipv6:PASS
+
+-----------------------
+3 Tests 1 Failures 0 Ignored 
+FAIL
+__PW_DONE_1__ rc=0
+# ./test_system 2>&1 | tail -15; echo __PW_DONE_""2__ rc=$?
+/home/vscode/work/libzmq-auto/tests/test_system.cpp:87:test_localhost:PASS
+W: Only able to create 995 sockets on this box
+/home/vscode/work/libzmq-auto/tests/test_system.cpp:69:test_max_sockets:FAIL: I: Tune your system to increase maximum allowed file handles\nI: Run 'ulimit -n 1200' in bash\n
+
+-----------------------
+2 Tests 1 Failures 0 Ignored 
+FAIL
+__PW_DONE_2__ rc=0
+# ulimit -a; echo __PW_DONE_""3__ rc=$?
+time(cpu-seconds)    unlimited
+file(blocks)         unlimited
+coredump(blocks)     unlimited
+data(kbytes)         unlimited
+stack(kbytes)        unlimited
+lockedmem(kbytes)    unlimited
+memory(kbytes)       unlimited
+nofiles(descriptors) 1000
+processes            unlimited
+vmemory(kbytes)      unlimited
+__PW_DONE_3__ rc=0
+# 
