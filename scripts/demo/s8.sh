@@ -1,0 +1,5 @@
+source "$(dirname "$0")/lib.sh"
+title "Results: reviewable patches, rules with QNX doc links, upstream PR drafts"
+run "cd $REPO && sed -n '/| Library/,/^$/p' docs/RESULTS.md | cut -c1-150"
+run "grep -c '^  - id:' rules/qnx80.yaml; grep -c 'verified: true' rules/qnx80.yaml"
+run "head -12 targets/ports/cpptrace/UPSTREAM_PR_DRAFT.md"

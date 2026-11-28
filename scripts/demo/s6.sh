@@ -1,0 +1,6 @@
+source "$(dirname "$0")/lib.sh"
+title "No rule fits? Ask any model - keep the fix only if the QNX build improves"
+run "cd $REPO && sed -n '1,12p' logs/auto-libzmq-llm2/AUTOPORT_REPORT.md"
+run "grep -A2 'LLM fallback' -m1 logs/auto-libzmq-llm2/AUTOPORT_REPORT.md; grep -E '^- model' logs/auto-libzmq-llm2/AUTOPORT_REPORT.md | cut -c1-150"
+run "cat logs/auto-libzmq-llm2/0001-portwright-auto.patch | head -24"
+run "grep -E '^- id' rules/learned.yaml"
