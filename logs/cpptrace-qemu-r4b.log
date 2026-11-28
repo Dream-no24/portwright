@@ -1,0 +1,166 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAF60+7EF0AF60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+
+QNX v1.2d Boot Loader: [10;35H ..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# Path=0 - Intel 82371SB---> Mounting file systems
+
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+sleep 20; ifconfig vtnet0 | grep inet; cd /tmp && for f in unittest demo integration; do curl -s --retry 10 --retry-connrefused --retry-delay 3 -o $f http://10.0.2.2:8000/$f; chmod +x $f; done; ls -la unittest demo; echo __PW_DONE_0__ rc=$?
+	inet6 fe80::5054:ff:fe12:3456%vtnet0 prefixlen 64 scopeid 0x5
+	inet6 fec0::a9dc:63aa:a09b:d783 prefixlen 64 autoconf
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+-rwxr-xr-x  1 root root 13679440 2026-11-28 19:15 demo
+-rwxr-xr-x  1 root root 24250296 2026-11-28 19:15 unittest
+__PW_DONE_0__ rc=0
+# ./unittest 2>&1 | tail -80; echo __PW_DONE_1__ rc=$?
+[ RUN      ] NullableTest.Assignment
+[       OK ] NullableTest.Assignment
+[ RUN      ] NullableTest.Reset
+[       OK ] NullableTest.Reset
+[ RUN      ] NullableTest.ValueOr
+[       OK ] NullableTest.ValueOr
+[ RUN      ] NullableTest.Comparison
+[       OK ] NullableTest.Comparison
+[ RUN      ] NullableTest.Swap
+[       OK ] NullableTest.Swap
+[----------] 7 tests from NullableTest
+
+[----------] 29 tests from PruneSymbolTests
+[ RUN      ] PruneSymbolTests.Basic
+[       OK ] PruneSymbolTests.Basic
+[ RUN      ] PruneSymbolTests.Namespaces
+[       OK ] PruneSymbolTests.Namespaces
+[ RUN      ] PruneSymbolTests.BasicTemplates
+[       OK ] PruneSymbolTests.BasicTemplates
+[ RUN      ] PruneSymbolTests.MemberFunctions
+[       OK ] PruneSymbolTests.MemberFunctions
+[ RUN      ] PruneSymbolTests.TemplatedMemberFunctions
+[       OK ] PruneSymbolTests.TemplatedMemberFunctions
+[ RUN      ] PruneSymbolTests.Decltype
+[       OK ] PruneSymbolTests.Decltype
+[ RUN      ] PruneSymbolTests.Operators
+[       OK ] PruneSymbolTests.Operators
+[ RUN      ] PruneSymbolTests.TemplatedOperators
+[       OK ] PruneSymbolTests.TemplatedOperators
+[ RUN      ] PruneSymbolTests.OperatorNewDeleteCoAwait
+[       OK ] PruneSymbolTests.OperatorNewDeleteCoAwait
+[ RUN      ] PruneSymbolTests.NTTPs
+[       OK ] PruneSymbolTests.NTTPs
+[ RUN      ] PruneSymbolTests.OperatorNTTPs
+[       OK ] PruneSymbolTests.OperatorNTTPs
+[ RUN      ] PruneSymbolTests.BasicLambdas
+[       OK ] PruneSymbolTests.BasicLambdas
+[ RUN      ] PruneSymbolTests.TemplatedLambdas
+[       OK ] PruneSymbolTests.TemplatedLambdas
+[ RUN      ] PruneSymbolTests.NestedLambdas
+[       OK ] PruneSymbolTests.NestedLambdas
+[ RUN      ] PruneSymbolTests.LambdaTemplateArgs
+[       OK ] PruneSymbolTests.LambdaTemplateArgs
+[ RUN      ] PruneSymbolTests.LambdasInTemplates
+[       OK ] PruneSymbolTests.LambdasInTemplates
+[ RUN      ] PruneSymbolTests.LocalTypes
+[       OK ] PruneSymbolTests.LocalTypes
+[ RUN      ] PruneSymbolTests.QualifiersAndAttributes
+[       OK ] PruneSymbolTests.QualifiersAndAttributes
+[ RUN      ] PruneSymbolTests.ConversionOperator
+[       OK ] PruneSymbolTests.ConversionOperator
+[ RUN      ] PruneSymbolTests.DeducedConversionOperator
+[       OK ] PruneSymbolTests.DeducedConversionOperator
+[ RUN      ] PruneSymbolTests.FunctionPointers
+[       OK ] PruneSymbolTests.FunctionPointers
+[ RUN      ] PruneSymbolTests.UnnamedTypes
+[       OK ] PruneSymbolTests.UnnamedTypes
+[ RUN      ] PruneSymbolTests.TemplateHeavySymbols
+[       OK ] PruneSymbolTests.TemplateHeavySymbols
+[ RUN      ] PruneSymbolTests.StorageClasses
+[       OK ] PruneSymbolTests.StorageClasses
+[ RUN      ] PruneSymbolTests.Noexcept
+[       OK ] PruneSymbolTests.Noexcept
+[ RUN      ] PruneSymbolTests.MiscNesting
+[       OK ] PruneSymbolTests.MiscNesting
+[ RUN      ] PruneSymbolTests.Misc
+[       OK ] PruneSymbolTests.Misc
+[ RUN      ] PruneSymbolTests.Extra
+[       OK ] PruneSymbolTests.Extra
+[ RUN      ] PruneSymbolTests.RegressionTests
+[       OK ] PruneSymbolTests.RegressionTests
+[----------] 29 tests from PruneSymbolTests
+
+[----------] Global test environment tear-down
+[==========] 155 tests from 24 test suites ran.
+[  PASSED  ] 154 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] FormatterTest.Snippets
+
+ 1 FAILED TEST
+__PW_DONE_1__ rc=0
+# ./demo 2>&1 | head -40; echo __PW_DONE_2__ rc=$?
+Throwing an exception from:
+Stack trace (most recent call first):
+#0  0x000000208018afca in fail() at /home/vscode/work/cpptrace/test/demo.cpp:11:29
+#1  0x000000208018b063 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:17:13
+#2  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#3  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#4  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#5  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#6  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#7  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#8  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#9  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#10 0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#11 0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#12 0x000000208018c0a7 in void foo<int>(int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#13 0x000000208018c08c in void foo<int, int>(int, int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#14 0x000000208018c069 in void foo<int, int, int>(int, int, int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#15 0x000000208018c040 in void foo<int, int, int, int>(int, int, int, int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#16 0x000000208018bfb4 in void foo<int, int, int, int, int>(int, int, int, int, int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#17 0x000000208018bee7 in void foo<int, int, int, int, int, int>(int, int, int, int, int, int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#18 0x000000208018bcf5 in void foo<int, int, int, int, int, int, int>(int, int, int, int, int, int, int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#19 0x000000208018b8ed in void foo<int, int, int, int, int, int, int, int>(int, int, int, int, int, int, int, int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#20 0x000000208018b4d5 in void foo<int, int, int, int, int, int, int, int, int>(int, int, int, int, int, int, int, int, int, int) at /home/vscode/work/cpptrace/test/demo.cpp:25:8
+#21 0x000000208018b0b2 in function_two(int, float) at /home/vscode/work/cpptrace/test/demo.cpp:29:8
+#22 0x000000208018b0d8 in function_one(int) at /home/vscode/work/cpptrace/test/demo.cpp:33:17
+#23 0x000000208018b102 in main at /home/vscode/work/cpptrace/test/demo.cpp:41:21
+#24 0x000000208018af15 in _start at /builds/workspace/qnxos_be-800/code/lib/c/startup/x86_64/crt1.S:90:0
+Exception caught: foobar
+Stack trace (most recent call first):
+#0  0x000000208018b01d in fail() at /home/vscode/work/cpptrace/test/demo.cpp:12:38
+#1  0x000000208018b063 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:17:13
+#2  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#3  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#4  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#5  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#6  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#7  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#8  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#9  0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+#10 0x000000208018b072 in foo(int) at /home/vscode/work/cpptrace/test/demo.cpp:19:12
+__PW_DONE_2__ rc=0
+# ./integration 2>&1 | head -40; echo __PW_DONE_3__ rc=$?
