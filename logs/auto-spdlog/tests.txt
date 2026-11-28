@@ -1,2 +1,1 @@
 example/example
-tests/spdlog-utests

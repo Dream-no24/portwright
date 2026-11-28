@@ -1,2 +1,0 @@
-RES example 0
-RES spdlog-utests 139

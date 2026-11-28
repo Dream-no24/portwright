@@ -1,0 +1,20 @@
+[1/3] downloading QNX Software Center (Linux host, ~100 MB)
+Verifying archive integrity... All good.
+Uncompressing QNX Software Center 2.0.4     0%     4%     8%    12%    16%    20%    24%    28%    32%    36%    40%    44%    48%    52%    56%    60%    64%    68%    72%    76%    80%    84%    88%    92%    96%  100%  
+Installing QNX Software Center into /home/vscode/qnx/qnxsoftwarecenter
+User configuration is stored in /home/vscode/.qnx
+[2/3] installing QNX SDP 8.0 baseline into /home/vscode/qnx800
+License Directory: /home/vscode/.qnx/license/
+Info: Mirroring repositories: remote server https://www.qnx.com/swcenter
+Info: Generating metadata for dropins-repo.
+Info: Generation completed with success [0 seconds].
+Info: Generating metadata for seeds-q2-repo-user-www_qnx_com_80_swcenter.
+Info: Generation completed with success [6 seconds].
+Info: Generating metadata for qnx800-q2-repo-user-www_qnx_com_80_swcenter.
+Info: Generation completed with success [4 seconds].
+Info: Loadng repositories
+Info: Loading repository file:/home/vscode/.qnx/swupdate/server-cache/seeds-q2-repo-user-www_qnx_com_80_swcenter/
+Info: Loading repository file:/home/vscode/.qnx/swupdate/server-cache/qnx800-q2-repo-user-www_qnx_com_80_swcenter/
+Info: Loading repository file:/home/vscode/.qnx/swupdate/dropins-repo
+Removing installation folder /home/vscode/qnx800 with profile id null
+Error: Cannot find matching license key: License key check failed: XXXX-XXXX-XXXX-XXXX-XXXX: License key is not activated. Use -activateLicenseKey to add and activate a license key

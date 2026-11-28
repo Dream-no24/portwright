@@ -1,0 +1,20 @@
+[2/3] installing QNX SDP 8.0 baseline into /home/vscode/qnx800
+License Directory: /home/vscode/.qnx/license/
+Info: Mirroring repositories: remote server https://www.qnx.com/swcenter
+Info: Generating metadata for dropins-repo.
+Info: Generation completed with success [0 seconds].
+Info: Generating metadata for seeds-q2-repo-user-www_qnx_com_80_swcenter.
+Info: Generation completed with success [6 seconds].
+Info: Generating metadata for qnx800-q2-repo-user-www_qnx_com_80_swcenter.
+Info: Generation completed with success [4 seconds].
+Info: Removing software from: /home/vscode/qnx800
+Info: Loadng repositories
+Info: Loading repository file:/home/vscode/.qnx/swupdate/server-cache/seeds-q2-repo-user-www_qnx_com_80_swcenter/
+Info: Loading repository file:/home/vscode/.qnx/swupdate/server-cache/qnx800-q2-repo-user-www_qnx_com_80_swcenter/
+Info: Loading repository file:/home/vscode/.qnx/swupdate/dropins-repo/
+Info: Initializing new installation folder /home/vscode/qnx800 with profile id com.qnx.qnx800_1 [qnx.baseline=qnx800,qnx.debug=true,qnx.exp=false,qnx.dev=false,qnx.autopatch=true,qnx.licenseType=p0_tX,qnx.target.x86_64=true,qnx.target.aarch64le=true]
+Info: Calling p2 director: -installIU com.qnx.qnx800/8.0.0.00141T202311271501L -tag InitialState -installIU com.qnx.qnx800/8.0.0.00141T202311271501L -repository file:/home/vscode/.qnx/swupdate/server-cache/seeds-q2-repo-user-www_qnx_com_80_swcenter/ -repository file:/home/vscode/.qnx/swupdate/dropins-repo/ -repository file:/home/vscode/.qnx/swupdate/server-cache/qnx800-q2-repo-user-www_qnx_com_80_swcenter/ -profile com.qnx.qnx800_1
+Installing com.qnx.qnx800 8.0.0.00141T202311271501L.
+Info: Operation completed in 317223 ms.
+[3/3] done. Next: source /home/vscode/qnx800/qnxsdp-env.sh && qcc -V
+3.6G	/home/vscode/qnx800

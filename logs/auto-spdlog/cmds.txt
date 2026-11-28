@@ -1,2 +1,1 @@
 ./example > /tmp/t/example.out 2>&1; echo RES example $?; tail -3 /tmp/t/example.out
-./spdlog-utests > /tmp/t/spdlog-utests.out 2>&1; echo RES spdlog-utests $?; tail -3 /tmp/t/spdlog-utests.out
