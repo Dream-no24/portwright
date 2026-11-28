@@ -220,14 +220,17 @@ class Patcher:
         top = self.root / "CMakeLists.txt"
         if not top.exists():
             return False
+        probe = "  list(APPEND CMAKE_REQUIRED_DEFINITIONS -D_QNX_SOURCE)  # configure-time symbol checks must see the same API\n"
         def fix(t: str) -> str:
             if "portwright: qnx-feature-test-macros" in t:
+                if "CMAKE_REQUIRED_DEFINITIONS -D_QNX_SOURCE" not in t:
+                    t = t.replace("  add_compile_definitions(_QNX_SOURCE)\n", "  add_compile_definitions(_QNX_SOURCE)\n" + probe, 1)
                 return t
             m = re.search(r"^[ \t]*project[ \t]*\([^)]*\)[^\n]*\n", t, re.M | re.I)
             if not m:
                 return t
             block = ("# portwright: qnx-feature-test-macros - expose the full POSIX/QNX API under strict -std modes\n"
-                     "if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  add_compile_definitions(_QNX_SOURCE)\nendif()\n")
+                     "if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  add_compile_definitions(_QNX_SOURCE)\n" + probe + "endif()\n")
             return t[:m.end()] + block + t[m.end():]
         return self._rw(top, fix, "qnx-feature-test-macros", "define _QNX_SOURCE on QNX (top-level CMakeLists)")
 
@@ -274,6 +277,7 @@ RECIPES = {
     "qnx-elf-h-location": "elf_h",
     "qnx-missing-lsocket": "link_socket",
     "qnx-feature-test-macros": "qnx_source",
+    "qnx-probe-feature-macros": "qnx_source",
 }
 
 

@@ -246,3 +246,16 @@ rules:
       `if(CMAKE_SYSTEM_NAME STREQUAL "QNX") add_compile_definitions(_QNX_SOURCE) endif()`.
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/devel_Conformance.html"
 
+  - id: qnx-probe-feature-macros
+    category: build-config
+    verified: false  # found 2026-11-29 on libzmq after _QNX_SOURCE was added: strlcpy probe ran without it
+    regex: "(was declared 'extern' and later 'static')"
+    explanation: >-
+      A configure-time check (check_symbol_exists / CheckCXXSymbolExists) compiled without the feature macro
+      the real build uses, so it reported a libc function (e.g. strlcpy) as missing; the project's fallback
+      `static` definition then clashes with the QNX libc declaration.
+    fix_recipe: >-
+      Pass the same macro to the probes: `list(APPEND CMAKE_REQUIRED_DEFINITIONS -D_QNX_SOURCE)` next to
+      `add_compile_definitions(_QNX_SOURCE)`, before the checks run.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/devel_Conformance.html"
+
