@@ -13,7 +13,7 @@ def main():
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=a.serve)
     srv = http.server.ThreadingHTTPServer(('0.0.0.0', 8000), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
     q = subprocess.Popen(['qemu-system-x86_64', '-cpu', 'max', '-smp', '2', '-m', '2G', '-drive', f'file={a.image},format=raw,if=ide',
-        '-netdev', 'user,id=n0', '-device', 'virtio-net-pci,netdev=n0', '-nographic', '-monitor', 'none'],
+        '-snapshot', '-netdev', 'user,id=n0', '-device', 'virtio-net-pci,netdev=n0', '-nographic', '-monitor', 'none'],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     out = open(a.log, 'wb'); buf = b''
     def read_until(token, tmo):
