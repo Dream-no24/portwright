@@ -1,10 +1,10 @@
 {
-  "final_rc": 1,
+  "final_rc": 0,
   "iterations": [
     {
       "n": 1,
       "rc": 1,
-      "seconds": 73.6,
+      "seconds": 73.5,
       "errors": 134,
       "rules": [
         "qnx-feature-test-macros"
@@ -20,17 +20,15 @@
     },
     {
       "n": 2,
-      "rc": 1,
-      "seconds": 90.7,
-      "errors": 1,
+      "rc": 0,
+      "seconds": 99.4,
+      "errors": 0,
       "rules": [],
       "edits": [],
-      "unresolved": [
-        "'size_t strlcpy(char*, const char*, size_t)' was declared 'extern' and later 'static'"
-      ]
+      "unresolved": []
     }
   ],
-  "diffstat": "1 file changed, 4 insertions(+)",
+  "diffstat": "1 file changed, 5 insertions(+)",
   "edits": [
     {
       "rule": "qnx-feature-test-macros",

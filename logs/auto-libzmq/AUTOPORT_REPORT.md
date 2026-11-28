@@ -1,12 +1,12 @@
 # portwright autoport report
 
-- final build rc: 1
-- patch: 1 file changed, 4 insertions(+)
+- final build rc: 0
+- patch: 1 file changed, 5 insertions(+)
 
 | iter | build rc | errors | rules matched | edits |
 |---|---|---|---|---|
 | 1 | 1 | 134 | qnx-feature-test-macros | 1 |
-| 2 | 1 | 1 | - | 0 |
+| 2 | 0 | 0 | - | 0 |
 
 ## Edits
 

@@ -1,9 +1,5 @@
-      3 /home/vscode/work/libzmq-auto/src/compat.hpp:18:1: error: 'size_t strlcpy(char*, const char*, size_t)' was declared 'extern' and later 'static' [-fpermissive]
-      1 FAILED: CMakeFiles/objects.dir/src/ws_engine.cpp.o 
-      1 FAILED: CMakeFiles/objects.dir/src/msg.cpp.o 
-      1 FAILED: CMakeFiles/objects.dir/src/ipc_address.cpp.o 
-[238/366] Building CXX object unittests/CMakeFiles/unittest_radix_tree.dir/unittest_radix_tree.cpp.o
 cc: warning - lang-c++ is deprecated
-[239/366] Building CXX object unittests/CMakeFiles/unittest_curve_encoding.dir/unittest_curve_encoding.cpp.o
+[369/370] Building CXX object unittests/CMakeFiles/unittest_curve_encoding.dir/unittest_curve_encoding.cpp.o
 cc: warning - lang-c++ is deprecated
-ninja: build stopped: cannot make progress due to previous errors.
+[370/370] Linking CXX executable bin/unittest_curve_encoding
+cc: warning - lang-c++ is deprecated
