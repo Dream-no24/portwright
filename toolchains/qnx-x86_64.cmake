@@ -35,5 +35,5 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 
 # Expose _QNX_SOURCE for POSIX+QNX extensions when requested by upstream ports.
 # TODO-verify: Verify whether -D_QNX_SOURCE should be opt-in per port or global in SDP 8.0.
-set(CMAKE_C_FLAGS_INIT "-V${QNX_COMPILER_TARGET}")
-set(CMAKE_CXX_FLAGS_INIT "-V${QNX_COMPILER_TARGET}")
+# qcc target is passed via CMAKE_<LANG>_COMPILER_TARGET (CMake QCC support)
+
