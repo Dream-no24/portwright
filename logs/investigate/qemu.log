@@ -1,0 +1,85 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAF60+7EF0AF60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+
+QNX v1.2d Boot Loader: [10;35H ..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+sleep 20; mkdir -p /tmp/i && cd /tmp/i && for f in zmq_ipc_probe spdlog-utests hwm_rules hwm_llm test_reconnect_ivl; do curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/$f; chmod +x $f; done; ls; echo __PW_DONE_""0__ rc=$?
+hwm_llm  hwm_rules  spdlog-utests  test_reconnect_ivl  zmq_ipc_probe
+__PW_DONE_0__ rc=0
+# ./zmq_ipc_probe; echo __PW_DONE_""1__ rc=$?
+bind ipc://*                      rc=0 errno=0(-) last=ipc:///data/var/tmp/i/tmpVmCCA5/socket file_exists=1
+  unbind(last) rc=0 errno=0(-)
+bind ipc:///tmp/pw-probe.ipc      rc=0 errno=0(-) last=ipc:///data/var/tmp/pw-probe.ipc file_exists=1
+  unbind(last) rc=0 errno=0(-)
+bind ipc://@pw-abstract           rc=0 errno=0(-) last=ipc://@pw-abstract file_exists=0
+  unbind(last) rc=0 errno=0(-)
+__PW_DONE_1__ rc=0
+# for i in 1 2 3; do ./hwm_rules > r.txt 2>&1; echo hwm_rules run$i rc=$?; grep -E 'FAIL|Tests' r.txt | head -3; ./hwm_llm > l.txt 2>&1; echo hwm_llm run$i rc=$?; grep -E 'FAIL|Tests' l.txt | head -3; done; echo __PW_DONE_""2__ rc=$?
+hwm_rules run1 rc=0
+10 Tests 0 Failures 0 Ignored 
+hwm_llm run1 rc=0
+10 Tests 0 Failures 0 Ignored 
+hwm_rules run2 rc=0
+10 Tests 0 Failures 0 Ignored 
+hwm_llm run2 rc=0
+10 Tests 0 Failures 0 Ignored 
+hwm_rules run3 rc=0
+10 Tests 0 Failures 0 Ignored 
+hwm_llm run3 rc=0
+10 Tests 0 Failures 0 Ignored 
+__PW_DONE_2__ rc=0
+# ./spdlog-utests -d yes > s.txt 2>&1; echo spdlog_all rc=$?; tail -6 s.txt; echo __PW_DONE_""3__ rc=$?
+spdlog_all rc=139
+0.000 s: create_invalid_dir
+0.000 s: pass logger pointer
+0.000 s: Tear down
+0.004 s: mdc formatter test-1
+0.161 s: rotating_file_logger_no_premature_rotation_after_manual_rotate
+Memory fault (core dumped) 
+__PW_DONE_3__ rc=0
+# ./spdlog-utests --order rand --rng-seed 7 -d yes > s2.txt 2>&1; echo spdlog_rand rc=$?; tail -4 s2.txt; echo __PW_DONE_""4__ rc=$?
+spdlog_rand rc=139
+0.002 s: paddinng_truncate
+0.106 s: every_n log
+0.100 s: rotating_file_logger1
+Memory fault (core dumped) 
+__PW_DONE_4__ rc=0
+# ./spdlog-utests '~[daily_logger]' > s3.txt 2>&1; echo spdlog_nodaily rc=$?; tail -3 s3.txt; echo __PW_DONE_""5__ rc=$?
+spdlog_nodaily rc=139
+Filters: ~[daily_logger]
+Randomness seeded to: 975875362
+Memory fault (core dumped) 
+__PW_DONE_5__ rc=0
+# echo end; echo __PW_DONE_""6__ rc=$?
+end
+__PW_DONE_6__ rc=0
+# 
