@@ -4,7 +4,7 @@
     {
       "n": 1,
       "rc": 1,
-      "seconds": 139.7,
+      "seconds": 140.0,
       "errors": 15,
       "rules": [
         "qnx-libcxx-abi-namespace",
@@ -53,7 +53,7 @@
     {
       "n": 2,
       "rc": 1,
-      "seconds": 165.0,
+      "seconds": 163.5,
       "errors": 2,
       "rules": [
         "qnx-elf-h-location",
@@ -86,7 +86,7 @@
     {
       "n": 3,
       "rc": 0,
-      "seconds": 169.4,
+      "seconds": 168.1,
       "errors": 0,
       "rules": [],
       "edits": [],
