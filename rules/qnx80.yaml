@@ -1,0 +1,179 @@
+# QNX SDP 8.0 Porting Knowledge Base
+# Each rule encodes a known Linux/POSIX vs QNX Neutrino 8.0 difference.
+# Rules marked with TODO-verify in comments or verified: false should be checked
+# against a live QNX SDP 8.0 installation before upstreaming.
+
+version: "8.0"
+rules:
+  - id: qnx-missing-lsocket
+    category: linker
+    verified: true
+    regex: "(undefined reference to `(?:socket|connect|bind|listen|accept|accept4|sendto|recvfrom|sendmsg|recvmsg|setsockopt|getsockopt|getaddrinfo|freeaddrinfo|gai_strerror|getnameinfo|inet_ntop|inet_pton|socketpair|shutdown)'|cannot find -lsocket)"
+    explanation: >-
+      On QNX Neutrino, BSD/POSIX socket APIs are provided by libsocket rather than
+      libc, so linking fails unless -lsocket is passed explicitly.
+    fix_recipe: >-
+      Link targets that use socket APIs against `socket` under QNX, e.g. in CMake:
+      `if(QNX) target_link_libraries(<target> PRIVATE socket) endif()` or add `-lsocket` to LDFLAGS.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/socket.html"
+    auto_patch:
+      kind: cmake_link_library
+      library: socket
+
+  - id: qnx-no-epoll
+    category: headers-io
+    verified: false  # TODO-verify: Check whether QNX 8.0 io-sock or ports provide a libepoll shim
+    regex: "(sys/epoll\\.h: No such file or directory|fatal error: 'sys/epoll\\.h' file not found|undefined reference to `epoll_(?:create|create1|ctl|wait|pwait)')"
+    explanation: >-
+      Linux epoll (<sys/epoll.h>) is not a native QNX Neutrino kernel interface.
+      TODO-verify: Check whether QNX 8.0 io-sock or community ports provide a libepoll
+      compatibility library, or whether upstream must fall back to POSIX poll()/select().
+    fix_recipe: >-
+      Guard <sys/epoll.h> with `#ifndef __QNX__` and select a POSIX poll()/select()
+      backend (or QNX ionotify() / TODO-verify libepoll shim if available in target sysroot).
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/poll.html"
+
+  - id: qnx-proc-self-maps
+    category: procfs
+    verified: false  # TODO-verify: Confirm exact DCMD_PROC_MAPINFO / /proc/self/as usage on QNX 8.0
+    regex: "(/proc/self/maps|open\\s*\\(\\s*\"/proc/self/maps\"|fopen\\s*\\(\\s*\"/proc/self/maps\")"
+    explanation: >-
+      Linux exposes process memory mappings as text in /proc/self/maps, which does not
+      exist on QNX Neutrino. QNX exposes process address-space info via /proc/self/as
+      and devctl() commands such as DCMD_PROC_MAPINFO (TODO-verify exact structs on SDP 8.0).
+    fix_recipe: >-
+      Wrap /proc/self/maps readers in `#ifdef __QNX__` and query /proc/self/as with
+      devctl(fd, DCMD_PROC_MAPINFO, ...) or dl_iterate_phdr() for loaded shared objects.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.cookbook/topic/s3_procfs_Memory_map.html"
+
+  - id: qnx-libcxx-abi-namespace
+    category: toolchain-cxx
+    verified: false  # TODO-verify: Confirm QNX 8.0 default C++ stdlib (libc++ std::__1 / std::__2 vs libstdc++)
+    regex: "(std::__2::|std::__1::|undefined reference to `std::__(?:1|2)::)"
+    explanation: >-
+      C++ symbol mismatch between LLVM libc++ inline namespaces (std::__1 / std::__2)
+      and GNU libstdc++ (or mismatched q++ -V / -Y_gpp flags across object files and
+      static libraries). TODO-verify exact default C++ library ABI in QNX SDP 8.0.
+    fix_recipe: >-
+      Ensure all translation units and dependencies compile with the exact same q++
+      C++ standard library flag (e.g. consistent -Vgcc_ntox86_64_cxx or -Y_gpp; TODO-verify
+      exact SDP 8.0 flag) and rebuild third-party static libraries cleanly.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html"
+
+  - id: qnx-no-sys-prctl
+    category: headers-process
+    verified: true
+    regex: "(sys/prctl\\.h: No such file or directory|fatal error: 'sys/prctl\\.h' file not found|implicit declaration of function 'prctl'|'prctl' was not declared in this scope|PR_SET_NAME)"
+    explanation: >-
+      <sys/prctl.h> and prctl() are Linux-specific and do not exist on QNX Neutrino.
+    fix_recipe: >-
+      Guard `#include <sys/prctl.h>` and prctl() calls with `#ifndef __QNX__`. For
+      thread naming (PR_SET_NAME), use pthread_setname_np() under `#ifdef __QNX__`.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_setname_np.html"
+    auto_patch:
+      kind: guard_header
+      header: "sys/prctl.h"
+
+  - id: qnx-map-anonymous
+    category: mmap
+    verified: false  # TODO-verify: Verify whether MAP_ANONYMOUS requires _QNX_SOURCE in QNX 8.0 <sys/mman.h>
+    regex: "('MAP_ANONYMOUS' undeclared|'MAP_ANONYMOUS' was not declared in this scope)"
+    explanation: >-
+      MAP_ANONYMOUS is supported in QNX <sys/mman.h> when appropriate feature test macros
+      are enabled, whereas MAP_ANON is the historic BSD/QNX name. TODO-verify exact
+      feature-macro gating in QNX SDP 8.0 sys/mman.h.
+    fix_recipe: >-
+      Define `-D_QNX_SOURCE` for QNX builds or add a minimal `#if defined(__QNX__) && !defined(MAP_ANONYMOUS)`
+      fallback mapping `MAP_ANONYMOUS` to `MAP_ANON`.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mmap.html"
+    auto_patch:
+      kind: cmake_compile_definition
+      definition: "_QNX_SOURCE"
+
+  - id: qnx-no-so-peercred
+    category: sockets
+    verified: false  # TODO-verify: Confirm LOCAL_PEEREID / getpeereid support in QNX 8.0 io-sock
+    regex: "('SO_PEERCRED' undeclared|'SO_PEERCRED' was not declared in this scope|invalid application of 'sizeof' to incomplete type 'struct ucred')"
+    explanation: >-
+      Linux SO_PEERCRED and `struct ucred` on AF_UNIX sockets are not available on QNX.
+      TODO-verify whether QNX 8.0 io-sock supports LOCAL_PEEREID / getpeereid() for
+      peer credentials on UNIX domain sockets.
+    fix_recipe: >-
+      Guard SO_PEERCRED / `struct ucred` with `#ifndef __QNX__` and use getpeereid()
+      or LOCAL_PEEREID under `#ifdef __QNX__` (verify on target io-sock stack).
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/g/getsockopt.html"
+
+  - id: qnx-pthread-setname-np
+    category: threads
+    verified: false  # TODO-verify: Confirm exact QNX 8.0 pthread_setname_np length limit and signature
+    regex: "(too few arguments to function 'pthread_setname_np'|no matching function for call to 'pthread_setname_np'|pthread_setname_np.*_NTO_THREAD_NAME_MAX)"
+    explanation: >-
+      QNX pthread_setname_np(pthread_t thread, const char *name) accepts two arguments
+      (like Linux glibc) and enforces _NTO_THREAD_NAME_MAX (TODO-verify exact limit in
+      QNX 8.0, historically 100 bytes vs 16 on Linux), whereas macOS/BSD variants differ.
+    fix_recipe: >-
+      Use `#ifdef __QNX__` to call `pthread_setname_np(pthread_self(), name)` while
+      truncating `name` within `_NTO_THREAD_NAME_MAX - 1` if needed.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_setname_np.html"
+
+  - id: qnx-backtrace-libbacktrace
+    category: diagnostics
+    verified: false  # TODO-verify: Confirm QNX 8.0 libbacktrace header (<backtrace.h>) and link flag (-lbacktrace)
+    regex: "(execinfo\\.h: No such file or directory|fatal error: 'execinfo\\.h' file not found|undefined reference to `backtrace(?:_symbols)?')"
+    explanation: >-
+      glibc's <execinfo.h> (`backtrace()`, `backtrace_symbols()`) is not present in
+      QNX libc. QNX provides stack unwinding via libbacktrace (-lbacktrace, <backtrace.h>;
+      TODO-verify exact API and header location in QNX SDP 8.0).
+    fix_recipe: >-
+      Guard `#include <execinfo.h>` with `#ifndef __QNX__`; on QNX link `-lbacktrace`
+      and use `<backtrace.h>` (`bt_get_backtrace()` / `bt_sprnf_addrs()`) or libunwind.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/b/bt_get_backtrace.html"
+
+  - id: qnx-dl-pthread-in-libc
+    category: linker
+    verified: false  # TODO-verify: Confirm whether QNX 8.0 provides stub libdl/libpthread or requires omitting -ldl/-lpthread
+    regex: "(cannot find -ldl|cannot find -lpthread)"
+    explanation: >-
+      On QNX Neutrino, POSIX threads (pthread_*) and dynamic linking (dlopen/dlsym/dladdr)
+      are built directly into libc, so passing `-ldl` or `-lpthread` may fail on
+      toolchains without compatibility stubs (TODO-verify QNX 8.0 linker stubs).
+    fix_recipe: >-
+      Condition `-ldl` and `-lpthread` on `NOT QNX` in CMake/Makefile (`if(NOT QNX)`
+      or `CMAKE_DL_LIBS` / `Threads::Threads`).
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/dlopen.html"
+
+  - id: qnx-no-eventfd-timerfd
+    category: headers-io
+    verified: true
+    regex: "(sys/(?:eventfd|signalfd|timerfd)\\.h: No such file or directory|fatal error: 'sys/(?:eventfd|signalfd|timerfd)\\.h' file not found)"
+    explanation: >-
+      Linux-specific descriptor notification headers (<sys/eventfd.h>, <sys/signalfd.h>,
+      <sys/timerfd.h>) are not present on QNX Neutrino.
+    fix_recipe: >-
+      Replace eventfd with a self-pipe (`pipe()`), timerfd with POSIX `timer_create()`,
+      and signalfd with `sigwaitinfo()` / `sigaction()` under `#ifdef __QNX__`.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html"
+
+  - id: qnx-progname-gnu-source
+    category: libc-extensions
+    verified: false  # TODO-verify: Confirm getprogname() / __progname availability in QNX 8.0 libc
+    regex: "('program_invocation_short_name' undeclared|'program_invocation_name' undeclared|'program_invocation_(?:short_)?name' was not declared)"
+    explanation: >-
+      `program_invocation_short_name` and `program_invocation_name` are GNU libc
+      extensions unavailable in QNX libc.
+    fix_recipe: >-
+      Under `#ifdef __QNX__`, use `getprogname()` (from `<stdlib.h>`, TODO-verify) or
+      `extern char *__progname;` instead of `program_invocation_short_name`.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/g/getprogname.html"
+
+  - id: qnx-no-sys-syscall
+    category: headers-kernel
+    verified: true
+    regex: "(sys/syscall\\.h: No such file or directory|fatal error: 'sys/syscall\\.h' file not found|'SYS_gettid' undeclared|'__NR_gettid' undeclared)"
+    explanation: >-
+      QNX Neutrino is a microkernel OS and does not expose Linux <sys/syscall.h> or
+      Linux syscall numbers such as SYS_gettid.
+    fix_recipe: >-
+      Guard `<sys/syscall.h>` and `syscall(SYS_gettid)` with `#ifndef __QNX__` and use
+      `gettid()` (if provided in QNX `<unistd.h>`, TODO-verify) or `pthread_self()`.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/g/gettid.html"

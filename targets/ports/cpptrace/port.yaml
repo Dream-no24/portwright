@@ -1,0 +1,33 @@
+# Port target descriptor for cpptrace
+name: cpptrace
+version: "0.7.3"  # TODO-verify: Pin exact upstream tag/commit tested against QNX SDP 8.0
+upstream:
+  repo: https://github.com/jeremy-rifkin/cpptrace
+  issue: https://github.com/jeremy-rifkin/cpptrace/issues/235
+  license: MIT
+
+build:
+  system: cmake
+  architectures:
+    - x86_64
+    - aarch64le
+  cmake_args:
+    - "-DCPPTRACE_BUILD_TESTING=ON"
+    - "-DCPPTRACE_GET_SYMBOLS_WITH_LIBDWARF=OFF"  # TODO-verify: Enable once libdwarf/zstd ports are staged
+    - "-DCPPTRACE_UNWIND_WITH_LIBUNWIND=OFF"     # TODO-verify: Evaluate QNX libbacktrace vs _Unwind_Backtrace
+
+qnx:
+  sdp_version: "8.0"
+  # TODO-verify: Validate whether cpptrace needs _QNX_SOURCE for dladdr() / Dl_info on SDP 8.0
+  defines:
+    - "_QNX_SOURCE"
+  expected_rules:
+    - qnx-backtrace-libbacktrace
+    - qnx-dl-pthread-in-libc
+    - qnx-proc-self-maps
+
+test:
+  qemu_arch: x86_64
+  binaries:
+    - build/test/unittest
+  ctest: true

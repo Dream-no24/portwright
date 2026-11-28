@@ -1,0 +1,30 @@
+{
+  "name": "portwright (QNX SDP 8.0 Porting Environment)",
+  "build": {
+    "dockerfile": "../docker/Dockerfile",
+    "context": ".."
+  },
+  "runArgs": [
+    "--platform=linux/amd64"
+  ],
+  "mounts": [
+    "source=${localEnv:HOME}/qnx800,target=/opt/qnx800,type=bind,readonly,consistency=cached"
+  ],
+  "containerEnv": {
+    "QNX_SDP_ROOT": "/opt/qnx800"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-vscode.cmake-tools",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/portwright-venv/bin/python",
+        "python.testing.pytestEnabled": true
+      }
+    }
+  },
+  "postCreateCommand": "if [ -f /opt/qnx800/qnxsdp-env.sh ]; then echo 'QNX SDP 8.0 detected at /opt/qnx800'; else echo 'QNX SDP 8.0 not mounted at /opt/qnx800; unit tests and offline planning still work.'; fi"
+}
