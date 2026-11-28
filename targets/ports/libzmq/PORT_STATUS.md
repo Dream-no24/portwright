@@ -11,7 +11,11 @@
 | New rule learned from that failure | qnx-feature-test-macros (_QNX_SOURCE) → 134 errors → 1 |
 | Second new rule | qnx-probe-feature-macros (configure probes must also see _QNX_SOURCE; strlcpy clash) |
 | Final autoport run (from scratch) | **build OK in 2 iterations, 1 file, +5 lines** |
-| Tests on QEMU | 119 test binaries run: **108 pass**, 9 exit 77 (= skipped: fuzzers without corpus), **2 fail** (test_reconnect_ivl, test_system — not investigated yet) |
+| Tests on QEMU | 120 test binaries: **109 pass**, 9 exit 77 (= skipped: fuzzers without corpus), 2 fail |
+| test_system | environment, not a port bug: QEMU image allows 1000 file descriptors; passes with `ulimit -n 1200` |
+| test_reconnect_ivl | real QNX difference, open: the IPC case fails `zmq_unbind` with ENOENT (TCP v4/v6 cases pass) |
 
 Honest note: libzmq was not ported with zero human input. Two rules were added to the knowledge base after reading
 libzmq's first failure log; the final run then started again from an unmodified checkout and needed no manual edits.
+
+(The earlier count of 119 was a harness bug: the last command's result marker was matched by the console echo. Fixed in qemu-run.py.)
