@@ -1,0 +1,69 @@
+== configure
+Sat Nov 28 07:04:15 PM UTC 2026
+-- Performing Test HAS_CXX_EXCEPTION_TYPE
+-- Performing Test HAS_CXX_EXCEPTION_TYPE - Success
+-- Performing Test HAS_DL_FIND_OBJECT
+-- Performing Test HAS_DL_FIND_OBJECT - Failed
+-- Performing Test HAS_DLADDR1
+-- Performing Test HAS_DLADDR1 - Failed
+-- The ASM compiler identification is QCC
+-- Found assembler: /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc
+-- ZSTD VERSION: 1.5.7
+-- CMAKE_INSTALL_PREFIX: /usr/local
+-- CMAKE_INSTALL_LIBDIR: lib
+-- ZSTD_LEGACY_SUPPORT not defined!
+-- ZSTD_MULTITHREAD_SUPPORT is enabled
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Building dwarfgen    ... OFF
+-- Building dwarfexample... OFF
+-- Building api tests   ... 
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for sys/mman.h
+-- Looking for sys/mman.h - found
+-- Looking for sys/stat.h
+-- Looking for sys/stat.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for stdafx.h
+-- Looking for stdafx.h - not found
+-- Looking for fcntl.h
+-- Looking for fcntl.h - found
+-- Performing Test HAVE_UINTPTR_T
+-- Performing Test HAVE_UINTPTR_T - Success
+-- Performing Test HAVE_INTPTR_T
+-- Performing Test HAVE_INTPTR_T - Success
+-- Performing Test HAVE_FULL_MMAP
+-- Performing Test HAVE_FULL_MMAP - Success
+-- HAVE_UINTPTR_T 1: uintptr_t defined in stdint.h... YES
+-- uintptr_t value considered NO 
+-- HAVE_INTPTR_T 1: intptr_t defined in stdint.h... YES
+-- intptr_t value considered NO 
+-- ENABLE_DECOMPRESSION : ON
+-- Found ZLIB: /home/vscode/qnx800/target/qnx/x86_64/usr/lib/libz.so (found version "1.2.13")  
+-- Found libzstd           : TRUE
+-- Found zlib              : TRUE
+-- Build with zlib and zstd: TRUE
+-- CMAKE_SIZEOF_VOID_P ... : 8
+-- Compiler warning options... NO
+-- Install prefix ... /usr/local
+CMake Warning at CMakeLists.txt:462 (message):
+  Cpptrace: CPPTRACE_UNWIND_WITH_UNWIND specified but libgcc unwind doesn't
+  seem to be available.
+
+
+-- Found Python: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (15.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/vscode/work/cpptrace/build
+== build
+== result
+ls: cannot access 'build/unittest': No such file or directory
+ls: cannot access 'build/integration': No such file or directory
+ls: cannot access 'build/demo': No such file or directory
+Sat Nov 28 07:04:33 PM UTC 2026
+error_lines=0
