@@ -1,0 +1,16 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ab459c7a..2180258b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -7,6 +7,11 @@ else()
+ endif()
+ 
+ project(ZeroMQ)
++# portwright: qnx-feature-test-macros - expose the full POSIX/QNX API under strict -std modes
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  add_compile_definitions(_QNX_SOURCE)
++  list(APPEND CMAKE_REQUIRED_DEFINITIONS -D_QNX_SOURCE)  # configure-time symbol checks must see the same API
++endif()
+ 
+ include(CheckIncludeFiles)
+ include(CheckCCompilerFlag)
