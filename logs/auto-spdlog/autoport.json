@@ -4,7 +4,7 @@
     {
       "n": 1,
       "rc": 1,
-      "seconds": 169.9,
+      "seconds": 175.5,
       "errors": 24,
       "rules": [
         "qnx-feature-test-macros",
@@ -22,7 +22,7 @@
     {
       "n": 2,
       "rc": 1,
-      "seconds": 181.8,
+      "seconds": 180.5,
       "errors": 11,
       "rules": [
         "qnx-missing-lsocket"
@@ -39,7 +39,7 @@
     {
       "n": 3,
       "rc": 0,
-      "seconds": 183.4,
+      "seconds": 179.8,
       "errors": 0,
       "rules": [],
       "edits": [],

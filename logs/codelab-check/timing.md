@@ -14,3 +14,8 @@
 | 4b-make-vm | 1 | rc=1 |
 | 4c-hello-run | 3 | rc=1 |
 | 5-spdlog | 545 | rc=0 |
+| (rerun after script fix) | | |
+| 3d-check | 0 | rc=0 |
+| 4a-hello-build | 0 | rc=0 |
+| 4b-make-vm | 32 | rc=0 |
+| 4c-hello-run | 47 | rc=0 |
