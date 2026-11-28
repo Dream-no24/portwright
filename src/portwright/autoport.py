@@ -292,6 +292,9 @@ def run_build(cmd: str, cwd: Path, log: Path) -> tuple[int, str, float]:
 def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     kb = RuleKnowledgeBase.from_yaml()
+    off = {x.strip() for x in os.environ.get("PORTWRIGHT_DISABLE_RULES", "").split(",") if x.strip()}
+    if off:  # ablation: pretend these rules were never learned
+        kb = RuleKnowledgeBase(kb.version, [r for r in kb.rules if r.id not in off])
     pt = Patcher(src)
     its: list[Iteration] = []
     static_done = False
