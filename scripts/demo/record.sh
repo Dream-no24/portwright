@@ -7,7 +7,7 @@ REPO="$(cd "$(dirname "$0")/../.." && pwd)"; OUT=$HOME/demo-out; mkdir -p $OUT
 command -v asciinema >/dev/null || pip install -q asciinema
 command -v agg >/dev/null || { curl -sL -o /tmp/agg https://github.com/asciinema/agg/releases/latest/download/agg-x86_64-unknown-linux-gnu && chmod +x /tmp/agg && sudo mv /tmp/agg /usr/local/bin/agg; }
 command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null
-SCENES=${*:-"s2 s3 s4 s6 s7 s8"}
+SCENES=${*:-"s2 s3 s4 s5 s6 s7 s8"}
 for s in $SCENES; do
   asciinema rec -q --overwrite --cols 110 --rows 32 -c "bash $REPO/scripts/demo/$s.sh" $OUT/$s.cast
   agg --font-size 18 --theme monokai --speed ${SPEED:-1} $OUT/$s.cast $OUT/$s.gif
