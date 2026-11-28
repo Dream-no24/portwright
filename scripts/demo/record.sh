@@ -4,7 +4,7 @@
 # Usage: bash scripts/demo/record.sh [scene...]   (default: all)
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"; OUT=$HOME/demo-out; mkdir -p $OUT
-command -v asciinema >/dev/null || pip install -q asciinema
+command -v asciinema >/dev/null || sudo apt-get install -y -qq asciinema >/dev/null || pip install -q --user --break-system-packages asciinema
 command -v agg >/dev/null || { curl -sL -o /tmp/agg https://github.com/asciinema/agg/releases/latest/download/agg-x86_64-unknown-linux-gnu && chmod +x /tmp/agg && sudo mv /tmp/agg /usr/local/bin/agg; }
 command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null
 SCENES=${*:-"s2 s3 s4 s5 s6 s7 s8"}

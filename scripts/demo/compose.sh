@@ -8,6 +8,7 @@ W=1280; H=720
 cap() { printf '%s' "$1" | sed "s/'/\\\\'/g; s/:/\\\\:/g"; }
 seg() { # name input target_seconds caption
   local n=$1 in=$2 t=$3 c="$(cap "$4")" d f badge=""
+  [ -s "$in" ] || { echo "missing $in"; return; }
   d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$in"); f=$(python3 -c "print(max(1.0, $d/$t))")
   python3 -c "import sys; sys.exit(0 if $f>1.3 else 1)" && badge=",drawtext=fontfile=$F:text='x$(python3 -c "print(round($f))")':x=w-tw-20:y=20:fontsize=34:fontcolor=yellow:box=1:boxcolor=black@0.6"
   ffmpeg -y -loglevel error -i "$in" -t $(python3 -c "print($t*$f)") -vf "setpts=PTS/$f,scale=$W:$H:force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih)/2:color=0x272822,fps=30,drawtext=fontfile=$F:text='$c':x=(w-tw)/2:y=h-60:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=12$badge" -an -c:v libx264 -preset veryfast -crf 26 $OUT/seg_$n.mp4
