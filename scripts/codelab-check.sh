@@ -2,14 +2,17 @@
 # Follow docs/CODELAB.md steps 2-5 on a fresh codespace and record time + outcome per step.
 set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; O="$REPO/logs/codelab-check"; mkdir -p $O; T=$O/timing.md
-echo "| step | seconds | result |" > $T; echo "|---|---|---|" >> $T
+[ -n "${SKIP_SDP:-}" ] || { echo "| step | seconds | result |" > $T; echo "|---|---|---|" >> $T; }
 step() { local name="$1"; shift; local s=$(date +%s); ( "$@" ) > "$O/$name.log" 2>&1; local rc=$?; echo "| $name | $(( $(date +%s)-s )) | rc=$rc |" >> $T; return $rc; }
-step 2-env bash -c 'uname -m; qemu-system-x86_64 --version | head -1; nproc; df -h ~ | tail -1'
+[ -n "${SKIP_SDP:-}" ] && echo "| (rerun after script fix) | | |" >> $T
+[ -n "${SKIP_SDP:-}" ] || step 2-env bash -c 'uname -m; qemu-system-x86_64 --version | head -1; nproc; df -h ~ | tail -1'
+if [ -z "${SKIP_SDP:-}" ]; then
 step 3-setup-sdp bash "$REPO/scripts/setup-sdp.sh"
 if grep -q "not activated" $O/3-setup-sdp.log; then
   KEY=$(grep -oE '[0-9A-Z]{4}(-[0-9A-Z]{4}){4}' $O/3-setup-sdp.log | head -1)
   step 3b-activate ~/qnx/qnxsoftwarecenter/qnxsoftwarecenter_clt -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -activateLicenseKey "$KEY"
   step 3c-setup-sdp-again bash "$REPO/scripts/setup-sdp.sh"
+fi
 fi
 unset QNX_PASSWORD
 step 3d-check bash -c 'source ~/qnx800/qnxsdp-env.sh >/dev/null && qcc -V 2>&1 | head -5; du -sh ~/qnx800'
