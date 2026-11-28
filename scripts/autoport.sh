@@ -3,13 +3,14 @@
 # Ports an UNMODIFIED checkout with portwright (rules first, LLM fallback second), then runs the tests on QNX 8.0 QEMU.
 set -uo pipefail
 NAME=$1; URL=$2; REF=$3; CARGS=${4:-}; TGLOB=${5:-}
-REPO="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$REPO/logs/auto-$NAME"; rm -rf "$OUT"; mkdir -p "$OUT"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$REPO/logs/auto-$NAME"; [ -n "${TEST_ONLY:-}" ] || rm -rf "$OUT"; mkdir -p "$OUT"
 source "${QNX_SDP_ROOT:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
-W=$HOME/work/$NAME-auto; rm -rf $W; git clone -q "$URL" $W && git -C $W checkout -q "$REF"; git -C $W rev-parse HEAD > "$OUT/upstream-commit.txt"
+W=$HOME/work/$NAME-auto; if [ -z "${TEST_ONLY:-}" ]; then rm -rf $W; git clone -q "$URL" $W && git -C $W checkout -q "$REF"; git -C $W rev-parse HEAD > "$OUT/upstream-commit.txt"
 BUILD="rm -rf build && cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=$REPO/toolchains/qnx-x86_64.cmake -DCMAKE_BUILD_TYPE=Release $CARGS > build-configure.log 2>&1; cat build-configure.log | grep -iE 'error' | head -20; cmake --build build -j2 -- -k 0"
 PY=${PY:-$HOME/.venv-pw/bin/python}; [ -x "$PY" ] || PY=python3
 (cd "$REPO" && PYTHONPATH=src $PY -m portwright.autoport --src $W --build "$BUILD" --out "$OUT" --max-iter ${MAX_ITER:-8}) | tee "$OUT/summary.txt"
 for f in "$OUT"/build-*.log; do grep -E "error:|Error |FAILED:|undefined reference" "$f" | sort | uniq -c | sort -rn | head -40 > "$f.errors"; tail -5 "$f" >> "$f.errors"; rm -f "$f"; done
+fi
 if [ -n "$TGLOB" ]; then
   (cd $W/build && ls -1 $TGLOB 2>/dev/null > tests.txt); cat $W/build/tests.txt > "$OUT/tests.txt"
   if [ -s $W/build/tests.txt ]; then

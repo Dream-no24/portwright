@@ -32,7 +32,8 @@ def main():
     if not ok: print('boot timeout'); q.kill(); sys.exit(2)
     for i, c in enumerate(a.cmds):
         mark = f'__PW_DONE_{i}__'.encode()
-        q.stdin.write((c + f'; echo __PW_DONE_{i}__ rc=$?\n').encode()); q.stdin.flush()
+        # the typed text must not contain the marker itself, or the console echo would match it
+        q.stdin.write((c + f'; echo __PW_DONE_""{i}__ rc=$?\n').encode()); q.stdin.flush()
         tmo = a.per_cmd_timeout if (a.per_cmd_timeout and i > 0) else a.timeout
         if not read_until(mark, tmo):
             out.write(f'\n[portwright] TIMEOUT cmd {i}\n'.encode()); out.flush()
