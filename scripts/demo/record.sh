@@ -9,8 +9,8 @@ command -v agg >/dev/null || { curl -sL -o /tmp/agg https://github.com/asciinema
 command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null
 SCENES=${*:-"s2 s3 s4 s5 s6 s7 s8"}
 for s in $SCENES; do
-  asciinema rec -q --overwrite --cols 110 --rows 32 -c "bash $REPO/scripts/demo/$s.sh" $OUT/$s.cast
-  agg --font-size 18 --theme monokai --speed ${SPEED:-1} $OUT/$s.cast $OUT/$s.gif
+  asciinema rec -q --overwrite --cols 96 --rows 26 -c "bash $REPO/scripts/demo/$s.sh" $OUT/$s.cast
+  agg --font-size 26 --idle-time-limit 4 --theme monokai --speed ${SPEED:-1} $OUT/$s.cast $OUT/$s.gif
   ffmpeg -y -loglevel error -i $OUT/$s.gif -movflags faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" $OUT/$s.mp4
   echo "scene $s -> $OUT/$s.mp4"
 done
