@@ -1,30 +1,8 @@
 {
-  "name": "portwright (QNX SDP 8.0 Porting Environment)",
-  "build": {
-    "dockerfile": "../docker/Dockerfile",
-    "context": ".."
-  },
-  "runArgs": [
-    "--platform=linux/amd64"
-  ],
-  "mounts": [
-    "source=${localEnv:HOME}/qnx800,target=/opt/qnx800,type=bind,readonly,consistency=cached"
-  ],
-  "containerEnv": {
-    "QNX_SDP_ROOT": "/opt/qnx800"
-  },
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "ms-python.python",
-        "ms-vscode.cmake-tools",
-        "redhat.vscode-yaml"
-      ],
-      "settings": {
-        "python.defaultInterpreterPath": "/opt/portwright-venv/bin/python",
-        "python.testing.pytestEnabled": true
-      }
-    }
-  },
-  "postCreateCommand": "if [ -f /opt/qnx800/qnxsdp-env.sh ]; then echo 'QNX SDP 8.0 detected at /opt/qnx800'; else echo 'QNX SDP 8.0 not mounted at /opt/qnx800; unit tests and offline planning still work.'; fi"
+  "name": "portwright (QNX SDP 8.0 porting, Ubuntu 24.04 x86_64)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "hostRequirements": { "cpus": 2 },
+  "containerEnv": { "QNX_SDP_ROOT": "/home/vscode/qnx800" },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils cmake ninja-build meson build-essential python3-venv python3-pip openssh-client sshpass && python3 -m venv ~/.venv-pw && ~/.venv-pw/bin/pip install -q -e '.[dev]' || ~/.venv-pw/bin/pip install -q -e .",
+  "customizations": { "vscode": { "extensions": ["ms-python.python", "ms-vscode.cmake-tools", "redhat.vscode-yaml"] } }
 }
