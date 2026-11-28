@@ -1,0 +1,142 @@
+applied 0001-add-qnx-support.patch
+== configure
+Sat Nov 28 07:12:01 PM UTC 2026
+-- Performing Test HAS_EXECINFO
+-- Performing Test HAS_EXECINFO - Failed
+-- Cpptrace HAS_CXX20_MODULES: No
+-- Performing Test HAS_BACKTRACE
+-- Performing Test HAS_BACKTRACE - Failed
+-- Performing Test HAS_CXX_EXCEPTION_TYPE
+-- Performing Test HAS_CXX_EXCEPTION_TYPE - Success
+-- Performing Test HAS_DL_FIND_OBJECT
+-- Performing Test HAS_DL_FIND_OBJECT - Failed
+-- Performing Test HAS_DLADDR1
+-- Performing Test HAS_DLADDR1 - Failed
+-- The ASM compiler identification is QCC
+-- Found assembler: /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc
+-- ZSTD VERSION: 1.5.7
+-- CMAKE_INSTALL_PREFIX: /usr/local
+-- CMAKE_INSTALL_LIBDIR: lib
+-- ZSTD_LEGACY_SUPPORT not defined!
+-- ZSTD_MULTITHREAD_SUPPORT is enabled
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Building dwarfgen    ... OFF
+-- Building dwarfexample... OFF
+-- Building api tests   ... 
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for sys/mman.h
+-- Looking for sys/mman.h - found
+-- Looking for sys/stat.h
+-- Looking for sys/stat.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for stdafx.h
+-- Looking for stdafx.h - not found
+-- Looking for fcntl.h
+-- Looking for fcntl.h - found
+-- Performing Test HAVE_UINTPTR_T
+-- Performing Test HAVE_UINTPTR_T - Success
+-- Performing Test HAVE_INTPTR_T
+-- Performing Test HAVE_INTPTR_T - Success
+-- Performing Test HAVE_FULL_MMAP
+-- Performing Test HAVE_FULL_MMAP - Success
+-- HAVE_UINTPTR_T 1: uintptr_t defined in stdint.h... YES
+-- uintptr_t value considered NO 
+-- HAVE_INTPTR_T 1: intptr_t defined in stdint.h... YES
+-- intptr_t value considered NO 
+-- ENABLE_DECOMPRESSION : ON
+-- Found ZLIB: /home/vscode/qnx800/target/qnx/x86_64/usr/lib/libz.so (found version "1.2.13")  
+-- Found libzstd           : TRUE
+-- Found zlib              : TRUE
+-- Build with zlib and zstd: TRUE
+-- CMAKE_SIZEOF_VOID_P ... : 8
+-- Compiler warning options... NO
+-- Install prefix ... /usr/local
+-- Found Python: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (9.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/vscode/work/cpptrace/build
+== probe
+26:#ifndef _UNWIND_H
+30:#include <stdint.h>
+31:#include <stdalign.h>
+33:#ifdef __cplusplus
+99:#ifdef _GNU_SOURCE
+101:/* Callback for _Unwind_Backtrace().  The backtrace stops immediately
+132:   one for the caller of _Unwind_Backtrace().  _Unwind_Backtrace()
+136:extern _Unwind_Reason_Code _Unwind_Backtrace (_Unwind_Trace_Fn, void *);
+151:#ifdef __cplusplus
+/home/vscode/qnx800/target/qnx/usr/include/unwind.h
+ls: cannot access '/home/vscode/qnx800/target/qnx/x86_64/lib/libunwind*': No such file or directory
+/home/vscode/qnx800/target/qnx/x86_64/lib/libgcc_s.so
+/home/vscode/qnx800/target/qnx/x86_64/lib/libgcc_s.so.1
+/home/vscode/qnx800/target/qnx/x86_64/usr/lib/libunwind-coredump.so
+/home/vscode/qnx800/target/qnx/x86_64/usr/lib/libunwind-coredump.so.0
+/home/vscode/qnx800/target/qnx/x86_64/usr/lib/libunwind-coredump.so.0.0.0
+/home/vscode/qnx800/target/qnx/x86_64/usr/lib/libunwind-coredump.so.0.0.0.sym
+/home/vscode/qnx800/target/qnx/x86_64/usr/lib/libunwind-generic.so
+/home/vscode/qnx800/target/qnx/x86_64/usr/lib/libunwind-nto.so
+/home/vscode/qnx800/target/qnx/x86_64/usr/lib/libunwind-nto.so.0
+/home/vscode/qnx800/target/qnx/usr/include/sys/link.h:131:extern int dl_iterate_phdr(Dl_Iterate_Phdr_t callback, void *data);
+grep: /home/vscode/qnx800/target/qnx/usr/include/link.h: No such file or directory
+== unwind check
+== build
+build_rc=0
+== build tail
+[156/177] Building CXX object test/CMakeFiles/unittest.dir/unit/tracing/try_catch.cpp.o
+cc: warning - lang-c++ is deprecated
+[157/177] Building CXX object test/CMakeFiles/unittest.dir/unit/tracing/traced_exception.cpp.o
+cc: warning - lang-c++ is deprecated
+[158/177] Building CXX object test/CMakeFiles/unittest.dir/unit/tracing/rethrow.cpp.o
+cc: warning - lang-c++ is deprecated
+[159/177] Building CXX object test/CMakeFiles/unittest.dir/unit/internals/optional.cpp.o
+cc: warning - lang-c++ is deprecated
+[160/177] Building CXX object test/CMakeFiles/unittest.dir/unit/internals/lru_cache.cpp.o
+cc: warning - lang-c++ is deprecated
+[161/177] Building CXX object test/CMakeFiles/unittest.dir/unit/internals/result.cpp.o
+cc: warning - lang-c++ is deprecated
+[162/177] Building CXX object test/CMakeFiles/unittest.dir/unit/internals/string_utils.cpp.o
+cc: warning - lang-c++ is deprecated
+[163/177] Building CXX object test/CMakeFiles/unittest.dir/unit/internals/general.cpp.o
+cc: warning - lang-c++ is deprecated
+[164/177] Building CXX object test/CMakeFiles/unittest.dir/unit/internals/span.cpp.o
+cc: warning - lang-c++ is deprecated
+[165/177] Building CXX object test/CMakeFiles/unittest.dir/unit/internals/string_view.cpp.o
+cc: warning - lang-c++ is deprecated
+[166/177] Building CXX object test/CMakeFiles/unittest.dir/unit/lib/nullable.cpp.o
+cc: warning - lang-c++ is deprecated
+[167/177] Building CXX object test/CMakeFiles/unittest.dir/unit/lib/formatting.cpp.o
+cc: warning - lang-c++ is deprecated
+[168/177] Building CXX object test/CMakeFiles/unittest.dir/unit/lib/prune_symbol.cpp.o
+cc: warning - lang-c++ is deprecated
+[169/177] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+cc: warning - lang-c++ is deprecated
+[170/177] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
+cc: warning - lang-c++ is deprecated
+[171/177] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+cc: warning - lang-c++ is deprecated
+[172/177] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+cc: warning - lang-c++ is deprecated
+[173/177] Linking CXX static library lib/libgtest.a
+[174/177] Linking CXX static library lib/libgtest_main.a
+[175/177] Linking CXX static library lib/libgmock.a
+[176/177] Linking CXX static library lib/libgmock_main.a
+[177/177] Linking CXX executable unittest
+cc: warning - lang-c++ is deprecated
+== result
+build/demo
+build/signal_tracer
+build/c_demo
+build/unittest
+build/link_test
+build/signal_demo
+build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin
+build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin
+build/integration
+Sat Nov 28 07:14:09 PM UTC 2026
+error_lines=0
