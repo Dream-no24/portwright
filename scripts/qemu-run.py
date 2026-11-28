@@ -8,8 +8,10 @@ import argparse, os, subprocess, sys, time, select, http.server, threading, func
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--image', required=True); ap.add_argument('--serve', required=True)
-    ap.add_argument('--log', required=True); ap.add_argument('--timeout', type=int, default=1800); ap.add_argument('cmds', nargs='+')
+    ap.add_argument('--log', required=True); ap.add_argument('--timeout', type=int, default=1800); ap.add_argument('--cmd-file', help='extra commands, one per line'); ap.add_argument('--per-cmd-timeout', type=int, default=0); ap.add_argument('cmds', nargs='*')
     a = ap.parse_args()
+    if a.cmd_file:
+        a.cmds += [l.strip() for l in open(a.cmd_file) if l.strip()]
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=a.serve)
     srv = http.server.ThreadingHTTPServer(('0.0.0.0', 8000), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
     q = subprocess.Popen(['qemu-system-x86_64', '-cpu', 'max', '-smp', '2', '-m', '2G', '-drive', f'file={a.image},format=raw,if=ide',
@@ -31,7 +33,12 @@ def main():
     for i, c in enumerate(a.cmds):
         mark = f'__PW_DONE_{i}__'.encode()
         q.stdin.write((c + f'; echo __PW_DONE_{i}__ rc=$?\n').encode()); q.stdin.flush()
-        if not read_until(mark, a.timeout): out.write(b'\n[portwright] TIMEOUT\n'); break
+        tmo = a.per_cmd_timeout if (a.per_cmd_timeout and i > 0) else a.timeout
+        if not read_until(mark, tmo):
+            out.write(f'\n[portwright] TIMEOUT cmd {i}\n'.encode()); out.flush()
+            q.stdin.write(b'\x03\n'); q.stdin.flush()
+            if q.poll() is not None: break
+            continue
         read_until(b'\n', 5)
     q.kill(); srv.shutdown(); out.close(); print('log', a.log)
 

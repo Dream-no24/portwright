@@ -11,8 +11,11 @@ PY=${PY:-$HOME/.venv-pw/bin/python}; [ -x "$PY" ] || PY=python3
 for f in "$OUT"/build-*.log; do grep -E "error:|FAILED:|undefined reference" "$f" | sort | uniq -c | sort -rn | head -40 > "$f.errors"; tail -5 "$f" >> "$f.errors"; rm -f "$f"; done
 if ls $W/build/bin/test_* >/dev/null 2>&1; then
   (cd $W/build/bin && ls test_* > tests.txt; wc -l < tests.txt > "$OUT/test-count.txt")
-  python3 "$REPO/scripts/qemu-run.py" --image ~/vm/output/disk-qemu --serve $W/build/bin --log "$OUT/qemu-tests.log" --timeout 3000 \
+  (cd $W/build/bin && for t in $(cat tests.txt); do echo "./$t >/dev/null 2>&1; echo RES $t \$?"; done) > "$OUT/cmds.txt"
+  python3 "$REPO/scripts/qemu-run.py" --image ~/vm/output/disk-qemu --serve $W/build/bin --log "$OUT/qemu-tests.log" --timeout 900 --per-cmd-timeout 120 \
     "sleep 20; mkdir -p /tmp/z && cd /tmp/z && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && for t in \$(cat tests.txt); do curl -s -O http://10.0.2.2:8000/\$t; chmod +x \$t; done; ls | wc -l" \
-    "P=0; F=0; for t in \$(cat tests.txt); do ./\$t >/dev/null 2>&1 & p=\$!; (sleep 90; kill -9 \$p 2>/dev/null) & w=\$!; wait \$p; rc=\$?; kill \$w 2>/dev/null; if [ \$rc -eq 0 ]; then P=\$((P+1)); else F=\$((F+1)); echo FAIL \$t rc=\$rc; fi; done; echo RESULT pass=\$P fail=\$F"
+    --cmd-file "$OUT/cmds.txt"
+  tr -d '\r' < "$OUT/qemu-tests.log" | grep -E "^RES test_" | awk '{ if($3==0) p++; else {f++; print "FAIL", $2, $3} } END { print "RESULT pass=" p+0, "fail=" f+0 }' > "$OUT/test-results.txt"
+  grep -c "TIMEOUT cmd" "$OUT/qemu-tests.log" | sed 's/^/timeouts=/' >> "$OUT/test-results.txt"
 fi
 cd "$REPO" && git add logs && git commit -qm "log: portwright autoport libzmq" && git pull -q --rebase && git push -q && echo pushed
