@@ -201,6 +201,21 @@ class Patcher:
     def elf_h(self, _d=None) -> bool:
         return self._header_swap("elf.h", "sys/elf.h", "qnx-elf-h-location")
 
+    def link_socket(self, _d=None) -> bool:
+        top = self.root / "CMakeLists.txt"
+        if not top.exists():
+            return False
+        def fix(t: str) -> str:
+            if "portwright: qnx-missing-lsocket" in t:
+                return t
+            m = re.search(r"^[ \t]*project[ \t]*\([^)]*\)[^\n]*\n", t, re.M | re.I)
+            if not m:
+                return t
+            block = ("# portwright: qnx-missing-lsocket - BSD socket API lives in libsocket on QNX\n"
+                     "if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  link_libraries(socket)\nendif()\n")
+            return t[:m.end()] + block + t[m.end():]
+        return self._rw(top, fix, "qnx-missing-lsocket", "link libsocket on QNX (top-level CMakeLists)")
+
     # --- static runtime-hazard recipes --------------------------------------
     def proc_self_exe(self) -> bool:
         changed = False
@@ -242,6 +257,7 @@ RECIPES = {
     "qnx-unwind-gnu-source": "unwind_gnu_source",
     "qnx-link-h-location": "link_h",
     "qnx-elf-h-location": "elf_h",
+    "qnx-missing-lsocket": "link_socket",
 }
 
 
