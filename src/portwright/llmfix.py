@@ -97,6 +97,17 @@ def propose_and_apply(root: Path, diags, history: list[str] | None = None) -> di
     ctx = _context(root, diags)
     if not ctx:
         return None
+    nfiles = len({d.file for d in diags if d.file})
+    if nfiles >= 3:
+        for bf in ("CMakeLists.txt", "meson.build", "configure.ac", "Makefile"):
+            bp = root / bf
+            if bp.exists():
+                head = bp.read_text(errors="replace").split("\n")[:80]
+                ctx += f"\n\n### {bf} (first 80 lines)\n```\n" + "\n".join(head) + "\n```"
+                break
+        ctx += (f"\n\nNOTE: {len(diags)} errors in {nfiles} files share the same root cause. Prefer ONE build-wide fix "
+                "in the build file above (guarded for QNX) over per-file edits, because a macro defined inside one header "
+                "has no effect if a system header was already included earlier.")
     user = f"Unresolved QNX 8.0 build errors and the surrounding code:\n\n{ctx}\n\n"
     if history:
         user += "Earlier attempts that did NOT reduce the errors (do not repeat them):\n" + "\n".join(history) + "\n\n"
