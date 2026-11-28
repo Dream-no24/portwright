@@ -23,6 +23,7 @@ from pathlib import Path
 
 from portwright.diagnostics import parse_diagnostics
 from portwright.rules import RuleKnowledgeBase
+from portwright import llmfix as llm
 
 SRC_EXT = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".ipp", ".inl"}
 SKIP_DIRS = {".git", "build", "_deps", "third_party", "thirdparty", "vendor", "external"}
@@ -288,34 +289,43 @@ def run_build(cmd: str, cwd: Path, log: Path) -> tuple[int, str, float]:
     return p.returncode, p.stdout, time.time() - t0
 
 
-def llm_propose(errors: list[str], root: Path) -> str | None:
-    """Optional LLM fallback. Returns a unified diff or None. Disabled unless configured."""
-    if os.environ.get("PORTWRIGHT_LLM") != "gemini" or not os.environ.get("GEMINI_API_KEY"):
-        return None
-    try:
-        from portwright import llm  # provider shipped with portwright
-        return llm.propose_patch(errors=errors, root=str(root))  # type: ignore[attr-defined]
-    except Exception:
-        return None
-
-
 def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     kb = RuleKnowledgeBase.from_yaml()
     pt = Patcher(src)
     its: list[Iteration] = []
     static_done = False
+    llm_records: list[dict] = []
+    pending: dict | None = None
+    prev_errors: int | None = None
+    history: list[str] = []
     for n in range(1, max_iter + 1):
         rc, text, secs = run_build(build, src, out / f"build-{n}.log")
         diags = [d for d in parse_diagnostics(text) if d.severity in ("error", "fatal")]
+        if rc != 0 and not diags:
+            diags = parse_diagnostics(text)
         rep = kb.classify(diags)
         it = Iteration(n, rc, round(secs, 1), len(diags), sorted(set(rep.matched_rule_ids)))
+        # judge the previous LLM proposal by the build it produced
+        if pending is not None:
+            ok = rc == 0 or (prev_errors is not None and len(diags) < prev_errors)
+            pending["accepted"] = ok
+            if not ok:
+                llm.revert(pending)
+                history.append(f"- {pending['model']}: {pending.get('diagnosis','')[:200]}")
+            llm_records.append({k: v for k, v in pending.items() if k != "backups"})
+            pending = None
+            if not ok:
+                its.append(it)
+                prev_errors = prev_errors
+                continue
+        prev_errors = len(diags)
         before = len(pt.edits)
         if rc == 0 and static_done:
             its.append(it)
             break
         handled = set()
-        for cd in getattr(rep, "classified", getattr(rep, "items", [])):
+        for cd in rep.classified:
             for rule in cd.matched_rules:
                 fn = RECIPES.get(rule.id)
                 key = (rule.id, cd.diagnostic.file if rule.id == "qnx-unexpected-platform" else "")
@@ -329,26 +339,47 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
         it.edits = [e.__dict__ for e in pt.edits[before:]]
         if len(pt.edits) == before and rc != 0:
             it.unresolved = sorted({d.message for d in diags})[:20]
-            diff = llm_propose(it.unresolved, src)
-            if diff:
-                (out / f"llm-{n}.patch").write_text(diff)
-                subprocess.run(["git", "apply", str(out / f"llm-{n}.patch")], cwd=src)
+            if os.environ.get("PORTWRIGHT_LLM", "") != "off":
+                rec = llm.propose_and_apply(src, list(rep.unmatched) or diags, history)
+                if rec and rec.get("edits"):
+                    pending = rec
+                    it.edits = [{"rule": "llm:" + rec["model"], "file": e["file"], "what": "LLM-proposed edit"} for e in rec["edits"]]
+                    its.append(it)
+                    continue
+                if rec:
+                    llm_records.append({k: v for k, v in rec.items() if k != "backups"})
             its.append(it)
-            if not diff:
-                break
-            continue
+            break
         its.append(it)
+    learned = [r["rule"] for r in llm_records if r.get("accepted") and r.get("rule")]
+    if learned and its and its[-1].rc == 0:
+        lp = Path(__file__).resolve().parents[2] / "rules" / "learned.yaml"
+        import yaml as _y  # noqa
+        existing = _y.safe_load(lp.read_text()) if lp.exists() else {"rules": []}
+        for r in learned:
+            r = dict(r); r["verified"] = False; r["source"] = "llm"; r["learned_from"] = src.name
+            r["note"] = "accepted because the next QNX build had fewer errors; confirm with on-target tests before trusting"
+            existing.setdefault("rules", []).append(r)
+        lp.write_text(_y.safe_dump(existing, sort_keys=False, allow_unicode=True))
     patch = subprocess.run(["git", "diff"], cwd=src, stdout=subprocess.PIPE, text=True).stdout
     (out / "0001-portwright-auto.patch").write_text(patch)
     stat = subprocess.run(["git", "diff", "--shortstat"], cwd=src, stdout=subprocess.PIPE, text=True).stdout.strip()
     result = {"final_rc": its[-1].rc if its else None, "iterations": [i.__dict__ for i in its], "diffstat": stat,
-              "edits": [e.__dict__ for e in pt.edits]}
+              "edits": [e.__dict__ for e in pt.edits], "llm": llm_records}
     (out / "autoport.json").write_text(json.dumps(result, indent=2))
     lines = ["# portwright autoport report", "", f"- final build rc: {result['final_rc']}", f"- patch: {stat}", "",
              "| iter | build rc | errors | rules matched | edits |", "|---|---|---|---|---|"]
     for i in its:
         lines.append(f"| {i.n} | {i.rc} | {i.errors} | {', '.join(i.rules) or '-'} | {len(i.edits)} |")
     lines += ["", "## Edits", ""] + [f"- `{e.file}` — {e.what} ({e.rule})" for e in pt.edits]
+    if llm_records:
+        lines += ["", "## LLM fallback", ""]
+        for r in llm_records:
+            lines.append(f"- model `{r.get('model')}` accepted={r.get('accepted')} — {str(r.get('diagnosis',''))[:300]}")
+            for e in r.get("edits", []):
+                lines.append(f"  - `{e['file']}`")
+            if r.get("provider_errors"):
+                lines.append(f"  - provider errors: {r['provider_errors']}")
     (out / "AUTOPORT_REPORT.md").write_text("\n".join(lines) + "\n")
     return result
 

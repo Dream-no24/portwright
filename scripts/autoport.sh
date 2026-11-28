@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Generic demo: bash scripts/autoport.sh <name> <git-url> <ref> "<extra cmake args>" "<test binaries glob under build/>"
+# Ports an UNMODIFIED checkout with portwright (rules first, LLM fallback second), then runs the tests on QNX 8.0 QEMU.
+set -uo pipefail
+NAME=$1; URL=$2; REF=$3; CARGS=${4:-}; TGLOB=${5:-}
+REPO="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$REPO/logs/auto-$NAME"; rm -rf "$OUT"; mkdir -p "$OUT"
+source "${QNX_SDP_ROOT:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
+W=$HOME/work/$NAME-auto; rm -rf $W; git clone -q "$URL" $W && git -C $W checkout -q "$REF"; git -C $W rev-parse HEAD > "$OUT/upstream-commit.txt"
+BUILD="rm -rf build && cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=$REPO/toolchains/qnx-x86_64.cmake -DCMAKE_BUILD_TYPE=Release $CARGS > build-configure.log 2>&1; cat build-configure.log | grep -iE 'error' | head -20; cmake --build build -j2 -- -k 0"
+PY=${PY:-$HOME/.venv-pw/bin/python}; [ -x "$PY" ] || PY=python3
+(cd "$REPO" && PYTHONPATH=src $PY -m portwright.autoport --src $W --build "$BUILD" --out "$OUT" --max-iter ${MAX_ITER:-8}) | tee "$OUT/summary.txt"
+for f in "$OUT"/build-*.log; do grep -E "error:|Error |FAILED:|undefined reference" "$f" | sort | uniq -c | sort -rn | head -40 > "$f.errors"; tail -5 "$f" >> "$f.errors"; rm -f "$f"; done
+if [ -n "$TGLOB" ]; then
+  (cd $W/build && ls -1 $TGLOB 2>/dev/null > tests.txt); cat $W/build/tests.txt > "$OUT/tests.txt"
+  if [ -s $W/build/tests.txt ]; then
+    (cd $W/build && for t in $(cat tests.txt); do echo "./$(basename $t) > /tmp/t/$(basename $t).out 2>&1; echo RES $(basename $t) \$?; tail -3 /tmp/t/$(basename $t).out"; done) > "$OUT/cmds.txt"
+    python3 "$REPO/scripts/qemu-run.py" --image ~/vm/output/disk-qemu --serve $W/build --log "$OUT/qemu-tests.log" --timeout 900 --per-cmd-timeout ${TEST_TIMEOUT:-300} \
+      "sleep 20; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && for t in \$(cat tests.txt); do curl -s -o \$(basename \$t) http://10.0.2.2:8000/\$t; chmod +x \$(basename \$t); done; ls -la" \
+      --cmd-file "$OUT/cmds.txt"
+    tr -d '\r' < "$OUT/qemu-tests.log" | grep -E "^RES |PASSED|FAILED|tests from .* ran" > "$OUT/test-results.txt"
+  fi
+fi
+cd "$REPO" && git add logs rules && git commit -qm "log: portwright autoport $NAME" && git pull -q --rebase && git push -q && echo pushed
