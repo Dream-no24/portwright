@@ -1,0 +1,5 @@
+[174/177] Linking CXX static library lib/libgtest_main.a
+[175/177] Linking CXX static library lib/libgmock.a
+[176/177] Linking CXX static library lib/libgmock_main.a
+[177/177] Linking CXX executable unittest
+cc: warning - lang-c++ is deprecated

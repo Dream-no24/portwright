@@ -1,0 +1,45 @@
+     29 /home/vscode/work/cpptrace-auto/src/platform/platform.hpp:18:3: error: #error "Unexpected platform"
+      8 /home/vscode/work/cpptrace-auto/test/../src/platform/platform.hpp:18:3: error: #error "Unexpected platform"
+      1 /home/vscode/work/cpptrace-auto/src/unwind/unwind_with_unwind.cpp:59:9: error: '_Unwind_Backtrace' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/symbols/dwarf/dwarf_resolver.cpp:155:17: error: 'CPPTRACE_MAX_PATH' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/symbols/dwarf/dwarf_resolver.cpp:148:59: error: 'CPPTRACE_MAX_PATH' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/binary/object.cpp:159:42: error: 'GetLastError' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/binary/object.cpp:145:14: error: 'handle' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/binary/object.cpp:143:60: error: 'GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/binary/object.cpp:143:13: error: 'GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/binary/object.cpp:142:12: error: 'GetModuleHandleExA' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/binary/object.cpp:140:9: error: 'HMODULE' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/binary/object.cpp:116:49: error: expected ',' or ';' before '{' token
+      1 /home/vscode/work/cpptrace-auto/src/binary/object.cpp:116:33: error: 'HMODULE' was not declared in this scope
+      1 /home/vscode/work/cpptrace-auto/src/binary/module_base.cpp:89:25: error: no matching function for call to 'std::__2::unordered_map<std::__2::basic_string<char>, long unsigned int>::insert(std::__2::__hash_map_iterator<std::__2::__hash_iterator<std::__2::__hash_node<std::__2::__hash_value_type<std::__2::basic_string<char>, long unsigned int>, void*>*> >&, <brace-enclosed initializer list>)'
+      1 /home/vscode/work/cpptrace-auto/src/binary/module_base.cpp:84:25: error: 'pe_get_module_image_base' was not declared in this scope; did you mean 'get_module_image_base'?
+      1 FAILED: test/CMakeFiles/unittest.dir/unit/tracing/from_current.cpp.o 
+      1 FAILED: test/CMakeFiles/unittest.dir/unit/lib/formatting.cpp.o 
+      1 FAILED: test/CMakeFiles/unittest.dir/unit/internals/string_utils.cpp.o 
+      1 FAILED: test/CMakeFiles/unittest.dir/unit/internals/span.cpp.o 
+      1 FAILED: test/CMakeFiles/unittest.dir/unit/internals/result.cpp.o 
+      1 FAILED: test/CMakeFiles/unittest.dir/unit/internals/optional.cpp.o 
+      1 FAILED: test/CMakeFiles/unittest.dir/unit/internals/lru_cache.cpp.o 
+      1 FAILED: test/CMakeFiles/unittest.dir/unit/internals/general.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/utils/utils.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/utils/string_view.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/utils/io/memory_file_view.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/utils/io/file.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/utils/error.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/utils.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_unwind.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_libdwarf.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_core.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/dwarf_resolver.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/dwarf_options.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/debug_map_resolver.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/snippets/snippet.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/prune_symbol.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/platform/memory_mapping.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/platform/dbghelp_utils.cpp.o 
+      1 FAILED: CMakeFiles/cpptrace-lib.dir/src/jit/jit_objects.cpp.o 
+[166/177] Linking CXX static library lib/libgtest.a
+[167/177] Linking CXX static library lib/libgtest_main.a
+[168/177] Linking CXX static library lib/libgmock.a
+[169/177] Linking CXX static library lib/libgmock_main.a
+ninja: build stopped: cannot make progress due to previous errors.
