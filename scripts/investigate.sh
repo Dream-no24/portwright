@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One QEMU session per question; logs go to logs/investigate/.
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; O="$REPO/logs/investigate"; mkdir -p $O
 source "${QNX_SDP_ROOT:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
 S=$HOME/work/serve; rm -rf $S; mkdir -p $S

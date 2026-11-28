@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Generic demo: bash scripts/autoport.sh <name> <git-url> <ref> "<extra cmake args>" "<test binaries glob under build/>"
 # Ports an UNMODIFIED checkout with portwright (rules first, LLM fallback second), then runs the tests on QNX 8.0 QEMU.
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 NAME=$1; URL=$2; REF=$3; CARGS=${4:-}; TGLOB=${5:-}
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$REPO/logs/auto-$NAME"; [ -n "${TEST_ONLY:-}" ] || rm -rf "$OUT"; mkdir -p "$OUT"
 source "${QNX_SDP_ROOT:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null

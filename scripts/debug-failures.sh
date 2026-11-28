@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; O="$REPO/logs/debug"; mkdir -p $O
 G='sleep 20; mkdir -p /tmp/d && cd /tmp/d && curl -s --retry 10 --retry-connrefused --retry-delay 3'
 python3 "$REPO/scripts/qemu-run.py" --image ~/vm/output/disk-qemu --serve $HOME/work/libzmq-auto/build/bin --log $O/libzmq-fails.log --timeout 600 --per-cmd-timeout 200 \

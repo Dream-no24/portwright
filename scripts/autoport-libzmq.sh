@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Second target: portwright ports an UNMODIFIED libzmq checkout to QNX 8.0 by itself, then runs its test binaries on QEMU.
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$REPO/logs/auto-libzmq"; mkdir -p "$OUT"
 source "${QNX_SDP_ROOT:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
 UP=46493370217ac135246617fa2f6ac819d8b61bfc; W=$HOME/work/libzmq-auto

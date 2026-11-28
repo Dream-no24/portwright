@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cross-build cpptrace for QNX 8.0 x86_64 with the patches in targets/ports/cpptrace/patches.
 # Usage: bash scripts/build-cpptrace.sh <run-id>
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 mkdir -p "$(cd "$(dirname "$0")/.." && pwd)/logs"; RUN="${1:-r$(date +%H%M)}"; REPO="$(cd "$(dirname "$0")/.." && pwd)"; LOG="$REPO/logs/cpptrace-$RUN.log"
 source "${QNX_SDP_ROOT:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
 UP=91b6b78e408a8b1c0b7146c9034a03156c082da2

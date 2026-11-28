@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Demo: portwright ports an UNMODIFIED cpptrace checkout to QNX 8.0 by itself, then runs its tests on QEMU.
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$REPO/logs/auto-cpptrace"; mkdir -p "$OUT"
 source "${QNX_SDP_ROOT:-$HOME/qnx800}/qnxsdp-env.sh" >/dev/null
 UP=91b6b78e408a8b1c0b7146c9034a03156c082da2; W=$HOME/work/cpptrace-auto

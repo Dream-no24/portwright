@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Re-run only the QEMU test stage for the already autoported libzmq tree.
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$REPO/logs/auto-libzmq"; W=$HOME/work/libzmq-auto
 sed -n '/^if ls/,/^fi$/p' "$REPO/scripts/autoport-libzmq.sh" > /tmp/stage.sh
 REPO="$REPO" OUT="$OUT" W="$W" bash -c "REPO=$REPO; OUT=$OUT; W=$W; source /tmp/stage.sh"

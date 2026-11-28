@@ -3,7 +3,7 @@
 # Requires a myQNX account with a deployed QNX SDP 8.0 license (free non-commercial license works).
 # Credentials are read from the environment or prompted; they are never written to disk.
 # Docs: https://www.qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/commandline_qsc.html
-set -euo pipefail
+set -eo pipefail
 QNX_USER="${QNX_USER:-}"; [ -n "$QNX_USER" ] || read -rp "myQNX email: " QNX_USER
 QNX_PASSWORD="${QNX_PASSWORD:-}"; [ -n "$QNX_PASSWORD" ] || { read -rsp "myQNX password: " QNX_PASSWORD; echo; }
 QSC_URL="https://www.qnx.com/download/download/79441/qnx-setup-2.0.4-202501021438-linux.run"

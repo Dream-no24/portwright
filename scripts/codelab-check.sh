@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Follow docs/CODELAB.md steps 2-5 on a fresh codespace and record time + outcome per step.
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; O="$REPO/logs/codelab-check"; mkdir -p $O; T=$O/timing.md
 echo "| step | seconds | result |" > $T; echo "|---|---|---|" >> $T
 step() { local name="$1"; shift; local s=$(date +%s); ( "$@" ) > "$O/$name.log" 2>&1; local rc=$?; echo "| $name | $(( $(date +%s)-s )) | rc=$rc |" >> $T; return $rc; }

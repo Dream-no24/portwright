@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -uo pipefail
+set -o pipefail   # no -u: qnxsdp-env.sh reads unset variables
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; O="$REPO/logs/investigate"; S=$HOME/work/serve
 python3 "$REPO/scripts/qemu-run.py" --image ~/vm/output/disk-qemu --serve $S --log $O/qemu2.log --timeout 600 --per-cmd-timeout 400 \
   "sleep 20; ls -ld /tmp; mkdir -p /data/var/tmp/real && cd /data/var/tmp/real && for f in spdlog-utests test_reconnect_ivl; do curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/\$f; chmod +x \$f; done; pwd" \
