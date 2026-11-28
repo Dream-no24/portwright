@@ -15,3 +15,5 @@ On QEMU (x86_64, TCG):
 - `example`: runs to completion (exit 0)
 - `spdlog-utests`: **all 216 test cases pass when run one at a time**; running the whole suite in one process ends in a
   memory fault (exit 139). Cause not yet found (order-dependent; to investigate before claiming a full pass).
+
+Investigation (logs/investigate/qemu2.log): `[rotating_logger]` tests alone pass (9 cases); the full run and the run excluding rotating tests both fault, at different tests each time (rotating, stdout_mt, stderr_mt). Not a single failing test → order/accumulation dependent. Time-boxed; left open.
