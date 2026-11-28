@@ -33,26 +33,17 @@ To exit QEMU, type <ctrl>a x
 Startup complete
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
 sleep 20; mkdir -p /tmp/d && cd /tmp/d && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/spdlog-utests; chmod +x spdlog-utests; ./spdlog-utests --list-tests 2>&1 | tail -3; echo __PW_DONE_""0__ rc=$?
-      [cfg]
+      [timezone][utc]
 216 test cases
 
 __PW_DONE_0__ rc=0
-# ./spdlog-utests --list-test-names-only > names.txt 2>&1; wc -l names.txt; while IFS= read -r n; do [ -z "$n" ] && continue; ./spdlog-utests "$n" > o.txt 2>&1; r=$?; [ $r -ne 0 ] && { echo "CRASH_OR_FAIL rc=$r :: $n"; tail -4 o.txt; }; done < names.txt; echo SCAN_DONE; echo __PW_DONE_""1__ rc=$?
-6 names.txt
-CRASH_OR_FAIL rc=2 :: Error(s) in input:
-No test cases matched '"Error(s) in input:"'
-===============================================================================
-No tests ran
-
-CRASH_OR_FAIL rc=2 ::   Unrecognised token: --list-test-names-only
-No test cases matched '"Unrecognised token: --list-test-names-only"'
-===============================================================================
-No tests ran
-
-CRASH_OR_FAIL rc=2 :: Run with -? for usage
-No test cases matched '"Run with -? for usage"'
-===============================================================================
-No tests ran
-
-SCAN_DONE
+# echo x; echo __PW_DONE_""1__ rc=$?
+x
 __PW_DONE_1__ rc=0
+# ./spdlog-utests --list-tests --verbosity quiet > names.txt 2>&1; wc -l names.txt; while IFS= read -r n; do [ -z "$n" ] && continue; ./spdlog-utests "$n" > o.txt 2>&1; r=$?; [ $r -ne 0 ] && { echo "CRASH_OR_FAIL rc=$r :: $n"; tail -4 o.txt; }; done < names.txt; echo SCAN_DONE; echo __PW_DONE_""2__ rc=$?
+216 names.txt
+SCAN_DONE
+__PW_DONE_2__ rc=0
+# echo x; echo __PW_DONE_""3__ rc=$?
+x
+__PW_DONE_3__ rc=0
