@@ -1,6 +1,16 @@
 # portwright
 
-**Port Linux C/C++ open source to QNX OS 8.0 automatically — and prove it with the project's own tests on QNX.**
+**One command: an unmodified Linux C/C++ library in, a QNX 8.0 port tested with the library's own tests out.**
+
+You point portwright at a repository and run one command (or add the GitHub Action). Nobody touches the code
+until a reviewable patch comes out; the human's job is the final review.
+
+```bash
+bash scripts/autoport.sh spdlog https://github.com/gabime/spdlog.git v1.x \
+     "-DSPDLOG_BUILD_TESTS=ON -DSPDLOG_BUILD_EXAMPLE=ON" "tests/spdlog-utests example/example"
+```
+
+How it works:
 
 portwright cross-builds an unmodified upstream checkout with QNX SDP 8.0, reads the compiler output, maps every
 error to a documented Linux→QNX difference, patches, rebuilds, and finally boots QNX 8.0 in QEMU to run the
