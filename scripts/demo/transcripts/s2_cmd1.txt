@@ -1,0 +1,1 @@
+cd /home/vscode/work/demo-cpptrace && cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=/workspaces/portwright/toolchains/qnx-x86_64.cmake -DBUILD_TESTING=ON -DCPPTRACE_BUILD_TESTING=ON -DCPPTRACE_UNWIND_WITH_UNWIND=ON -DCPPTRACE_GET_SYMBOLS_WITH_LIBDWARF=ON >/dev/null 2>&1; cmake --build build -j2 -- -k 0 2>&1 | grep -E 'error' | sort | uniq -c | sort -rn | head -8

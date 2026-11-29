@@ -1,0 +1,8 @@
+     37    18 |  #error "Unexpected platform"
+     29 /home/vscode/work/demo-cpptrace/src/platform/platform.hpp:18:3: error: #error "Unexpected platform"
+      8 /home/vscode/work/demo-cpptrace/test/../src/platform/platform.hpp:18:3: error: #error "Unexpected platform"
+      5 In file included from /home/vscode/work/demo-cpptrace/src/utils/error.hpp:8,
+      1 ninja: build stopped: cannot make progress due to previous errors.
+      1 In file included from /home/vscode/work/demo-cpptrace/test/../src/utils/error.hpp:8,
+      1 /home/vscode/work/demo-cpptrace/src/unwind/unwind_with_unwind.cpp:59:9: error: '_Unwind_Backtrace' was not declared in this scope
+      1 /home/vscode/work/demo-cpptrace/src/symbols/dwarf/dwarf_resolver.cpp:155:17: error: 'CPPTRACE_MAX_PATH' was not declared in this scope

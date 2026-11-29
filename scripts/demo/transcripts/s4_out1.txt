@@ -1,0 +1,15 @@
+127.0.0.1 - - [28/Nov/2026 22:40:48] "GET /test/unit/lib/formatting.cpp HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 22:40:48] "GET /build/unittest HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 22:40:51] "GET /build/demo HTTP/1.1" 200 -
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[==========] 155 tests from 24 test suites ran.
+[  PASSED  ] 155 tests.
+#0  0x00000011089f1978 in fail() at /tmp/src/test/demo.cpp:11:29
+#1  0x00000011089f19c8 in foo(int) at /tmp/src/test/demo.cpp:17:13
+#2  (inlined)           in void foo<int>(int, int) at /tmp/src/test/demo.cpp:25:8
+#3  (inlined)           in void foo<int, int>(int, int, int) at /tmp/src/test/demo.cpp:25:8
+#4  (inlined)           in void foo<int, int, int>(int, int, int, int) at /tmp/src/test/demo.cpp:25:8
+#5  (inlined)           in void foo<int, int, int, int>(int, int, int, int, int) at /tmp/src/test/demo.cpp:25:8
+#6  (inlined)           in void foo<int, int, int, int, int>(int, int, int, int, int, int) at /tmp/src/test/demo.cpp:25:8
+#7  (inlined)           in void foo<int, int, int, int, int, int>(int, int, int, int, int, int, int) at /tmp/src/test/demo.cpp:25:8

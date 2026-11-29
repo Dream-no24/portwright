@@ -17,7 +17,7 @@ error to a documented Linux→QNX difference, patches, rebuilds, and finally boo
 project's test suite. When no rule fits, a large language model (any OpenAI-compatible endpoint) proposes a fix;
 the fix is kept only if the next QNX build gets better, and accepted fixes become new rules.
 
-Demo video (about 2 minutes): https://youtu.be/LCKdmtKPYmU
+Demo video (about 2 minutes): https://youtu.be/XMDVDn57c78
 
 Why: developers keep opening "does it build on QNX?" issues (e.g. cpptrace #235, spdlog #2162, paho.mqtt.c #1558),
 and the QNX open-source ecosystem grows one hand-made port at a time.

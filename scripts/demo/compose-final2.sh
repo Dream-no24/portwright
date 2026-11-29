@@ -3,7 +3,8 @@
 # Inputs in $MEDIA: narration/qnx_*.flac, narration/words/qnx_*.json (recogniser word times), narration/qnx.json, results.png, command.png
 set -o pipefail
 OUT=${OUT:-$HOME/demo-out}; A="$(cd "$(dirname "$0")" && pwd)/assets"; MEDIA=${MEDIA:-/tmp/media}; HERE="$(cd "$(dirname "$0")" && pwd)"
-W=1280; H=720; BAND=96; SW=$((H-BAND)); LEAD=0.4
+W=${W:-1920}; H=${H:-1080}; BAND=${BAND:-144}; SW=$((H-BAND)); LEAD=0.4
+VENC=${VENC:--c:v libx264 -preset slow -tune stillimage -crf 16 -pix_fmt yuv420p}
 PADS=(0 1.2 1.0 1.0 1.2 1.2 1.0 1.2 1.0 2.0)
 mkdir -p $OUT; : > $OUT/timing2.csv; START=0
 seg() { # id input
@@ -14,11 +15,11 @@ seg() { # id input
   python3 "$HERE/mksubs2.py" $MEDIA/narration/qnx.json $id $MEDIA/narration/words/$id.json 0.0 $LEAD $OUT/sub_$id.ass $a > $OUT/sub_$id.report
   ffmpeg -y -loglevel error -i "$in" -filter_complex \
    "[0:v]setpts=PTS/$f,scale=$W:$SW:force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:($SW-ih)/2:color=0x111111,fps=30,tpad=stop_mode=clone:stop_duration=$t,trim=duration=$t,subtitles=$OUT/sub_$id.ass${FONTSDIR:+:fontsdir=$FONTSDIR}[v]" \
-   -map "[v]" -an -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p $OUT/fin_$id.mp4
+   -map "[v]" -an $VENC $OUT/fin_$id.mp4
   t=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT/fin_$id.mp4)  # real video length of this scene
   echo "$id,$START,$t,$ad" >> $OUT/timing2.csv; START=$(python3 -c "print(round($START+$t,2))")
 }
-still() { ffmpeg -y -loglevel error -loop 1 -t ${2:-8} -i "$1" -vf "scale=$W:$SW:force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:($SW-ih)/2:color=0x111111,fps=30" -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p "$3"; }
+still() { ffmpeg -y -loglevel error -loop 1 -t ${2:-8} -i "$1" -vf "scale=$W:$SW:force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:($SW-ih)/2:color=0x111111,fps=30" $VENC "$3"; }
 still "$A/scene1_cpptrace_235.png" 7 $OUT/s1a.mp4; still "$A/scene1_paho_1558.png" 7 $OUT/s1b.mp4
 printf "file '%s'\n" $OUT/s1a.mp4 $OUT/s1b.mp4 > $OUT/s1.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i $OUT/s1.txt -c copy $OUT/s1.mp4
 still "$MEDIA/command.png" 8 $OUT/s2b.mp4; still "$MEDIA/results.png" 10 $OUT/s8r.mp4; still "$MEDIA/results.png" 3 $OUT/s9r.mp4
@@ -30,6 +31,6 @@ ffmpeg -y -loglevel error -f concat -safe 0 -i $OUT/fin2.txt -c copy $OUT/video_
 INS=(); FC=""; k=0; n=0
 while IFS=, read -r id st t ad; do INS+=(-i $MEDIA/narration/$id.flac); ms=$(python3 -c "print(int(($st+$LEAD)*1000))"); FC+="[$k:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms}[a$k];"; k=$((k+1)); done < $OUT/timing2.csv
 MIX=""; for ((i=0;i<k;i++)); do MIX+="[a$i]"; done
-ffmpeg -y -loglevel error "${INS[@]}" -filter_complex "${FC}${MIX}amix=inputs=$k:normalize=0:duration=longest[m]" -map "[m]" -c:a aac -b:a 160k $OUT/audio_all.m4a
+ffmpeg -y -loglevel error "${INS[@]}" -filter_complex "${FC}${MIX}amix=inputs=$k:normalize=0:duration=longest[m]" -map "[m]" -c:a aac -b:a 192k $OUT/audio_all.m4a
 ffmpeg -y -loglevel error -i $OUT/video_only.mp4 -i $OUT/audio_all.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest $OUT/portwright-final2.mp4
 ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT/portwright-final2.mp4
