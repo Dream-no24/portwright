@@ -14,7 +14,7 @@ if [ ! -x "$HOME/qnx/qnxsoftwarecenter/qnxsoftwarecenter_clt" ]; then
   curl -fsS -c "$JAR" -b "$JAR" -o /dev/null https://www.qnx.com/account/login.html
   curl -fsS -c "$JAR" -b "$JAR" -o /dev/null --data-urlencode "userlogin=$QNX_USER" --data-urlencode "password=$QNX_PASSWORD" \
        -d "UseCookie=1&returnaddress=&x=1&y=1" https://www.qnx.com/account/login.html
-  curl -fsSL -c "$JAR" -b "$JAR" -o "$WORK/qsc.run" "$QSC_URL"
+  curl -fsSL --retry 5 --retry-all-errors --connect-timeout 30 -c "$JAR" -b "$JAR" -o "$WORK/qsc.run" "$QSC_URL"
   head -c 4 "$WORK/qsc.run" | grep -q . || { echo "download failed"; exit 1; }
   chmod +x "$WORK/qsc.run"
   "$WORK/qsc.run" force-override disable-auto-start agree-to-license-terms "$HOME/qnx"
