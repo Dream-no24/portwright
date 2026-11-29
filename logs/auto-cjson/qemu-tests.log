@@ -1,0 +1,141 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAF60+7EF0AF60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+
+QNX v1.2d Boot Loader: [10;35H ..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+sleep 20; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && for t in $(cat tests.txt); do curl -s -o $(basename $t) http://10.0.2.2:8000/$t; chmod +x $(basename $t); done; ls -la; echo __PW_DONE_""0__ rc=$?
+total 2986
+drwxr-xr-x  2 root root  4096 2026-11-29 05:59 .
+drwxrwxrwt  3 root root  4096 2026-11-29 05:59 ..
+-rwxr-xr-x  1 root root 89128 2026-11-29 05:59 cjson_add
+-rwxr-xr-x  1 root root 75280 2026-11-29 05:59 compare_tests
+-rwxr-xr-x  1 root root 75112 2026-11-29 05:59 json_patch_tests
+-rwxr-xr-x  1 root root 75000 2026-11-29 05:59 minify_tests
+-rwxr-xr-x  1 root root 93480 2026-11-29 05:59 misc_tests
+-rwxr-xr-x  1 root root 75256 2026-11-29 05:59 misc_utils_tests
+-rwxr-xr-x  1 root root 79336 2026-11-29 05:59 old_utils_tests
+-rwxr-xr-x  1 root root 74928 2026-11-29 05:59 parse_array
+-rwxr-xr-x  1 root root 70544 2026-11-29 05:59 parse_hex4
+-rwxr-xr-x  1 root root 75048 2026-11-29 05:59 parse_number
+-rwxr-xr-x  1 root root 74944 2026-11-29 05:59 parse_object
+-rwxr-xr-x  1 root root 75032 2026-11-29 05:59 parse_string
+-rwxr-xr-x  1 root root 74944 2026-11-29 05:59 parse_value
+-rwxr-xr-x  1 root root 74920 2026-11-29 05:59 parse_with_opts
+-rwxr-xr-x  1 root root 74856 2026-11-29 05:59 print_array
+-rwxr-xr-x  1 root root 74968 2026-11-29 05:59 print_number
+-rwxr-xr-x  1 root root 74864 2026-11-29 05:59 print_object
+-rwxr-xr-x  1 root root 70640 2026-11-29 05:59 print_string
+-rwxr-xr-x  1 root root 70840 2026-11-29 05:59 print_value
+-rwxr-xr-x  1 root root 74992 2026-11-29 05:59 readme_examples
+-rw-r--r--  1 root root   387 2026-11-29 05:59 tests.txt
+__PW_DONE_0__ rc=0
+# ./cjson_add > /tmp/t/cjson_add.out 2>&1; echo RES cjson_add $?; tail -3 /tmp/t/cjson_add.out; echo __PW_DONE_""1__ rc=$?
+RES cjson_add 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_1__ rc=0
+# ./compare_tests > /tmp/t/compare_tests.out 2>&1; echo RES compare_tests $?; tail -3 /tmp/t/compare_tests.out; echo __PW_DONE_""2__ rc=$?
+RES compare_tests 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_2__ rc=0
+# ./json_patch_tests > /tmp/t/json_patch_tests.out 2>&1; echo RES json_patch_tests $?; tail -3 /tmp/t/json_patch_tests.out; echo __PW_DONE_""3__ rc=$?
+RES json_patch_tests 1
+ldd:FATAL: Could not load library libcjson_utils.so.1
+__PW_DONE_3__ rc=0
+# ./minify_tests > /tmp/t/minify_tests.out 2>&1; echo RES minify_tests $?; tail -3 /tmp/t/minify_tests.out; echo __PW_DONE_""4__ rc=$?
+RES minify_tests 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_4__ rc=0
+# ./misc_tests > /tmp/t/misc_tests.out 2>&1; echo RES misc_tests $?; tail -3 /tmp/t/misc_tests.out; echo __PW_DONE_""5__ rc=$?
+RES misc_tests 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_5__ rc=0
+# ./misc_utils_tests > /tmp/t/misc_utils_tests.out 2>&1; echo RES misc_utils_tests $?; tail -3 /tmp/t/misc_utils_tests.out; echo __PW_DONE_""6__ rc=$?
+RES misc_utils_tests 1
+ldd:FATAL: Could not load library libcjson_utils.so.1
+__PW_DONE_6__ rc=0
+# ./old_utils_tests > /tmp/t/old_utils_tests.out 2>&1; echo RES old_utils_tests $?; tail -3 /tmp/t/old_utils_tests.out; echo __PW_DONE_""7__ rc=$?
+RES old_utils_tests 1
+ldd:FATAL: Could not load library libcjson_utils.so.1
+__PW_DONE_7__ rc=0
+# ./parse_array > /tmp/t/parse_array.out 2>&1; echo RES parse_array $?; tail -3 /tmp/t/parse_array.out; echo __PW_DONE_""8__ rc=$?
+RES parse_array 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_8__ rc=0
+# ./parse_hex4 > /tmp/t/parse_hex4.out 2>&1; echo RES parse_hex4 $?; tail -3 /tmp/t/parse_hex4.out; echo __PW_DONE_""9__ rc=$?
+RES parse_hex4 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_9__ rc=0
+# ./parse_number > /tmp/t/parse_number.out 2>&1; echo RES parse_number $?; tail -3 /tmp/t/parse_number.out; echo __PW_DONE_""10__ rc=$?
+RES parse_number 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_10__ rc=0
+# ./parse_object > /tmp/t/parse_object.out 2>&1; echo RES parse_object $?; tail -3 /tmp/t/parse_object.out; echo __PW_DONE_""11__ rc=$?
+RES parse_object 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_11__ rc=0
+# ./parse_string > /tmp/t/parse_string.out 2>&1; echo RES parse_string $?; tail -3 /tmp/t/parse_string.out; echo __PW_DONE_""12__ rc=$?
+RES parse_string 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_12__ rc=0
+# ./parse_value > /tmp/t/parse_value.out 2>&1; echo RES parse_value $?; tail -3 /tmp/t/parse_value.out; echo __PW_DONE_""13__ rc=$?
+RES parse_value 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_13__ rc=0
+# ./parse_with_opts > /tmp/t/parse_with_opts.out 2>&1; echo RES parse_with_opts $?; tail -3 /tmp/t/parse_with_opts.out; echo __PW_DONE_""14__ rc=$?
+RES parse_with_opts 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_14__ rc=0
+# ./print_array > /tmp/t/print_array.out 2>&1; echo RES print_array $?; tail -3 /tmp/t/print_array.out; echo __PW_DONE_""15__ rc=$?
+RES print_array 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_15__ rc=0
+# ./print_number > /tmp/t/print_number.out 2>&1; echo RES print_number $?; tail -3 /tmp/t/print_number.out; echo __PW_DONE_""16__ rc=$?
+RES print_number 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_16__ rc=0
+# ./print_object > /tmp/t/print_object.out 2>&1; echo RES print_object $?; tail -3 /tmp/t/print_object.out; echo __PW_DONE_""17__ rc=$?
+RES print_object 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_17__ rc=0
+# ./print_string > /tmp/t/print_string.out 2>&1; echo RES print_string $?; tail -3 /tmp/t/print_string.out; echo __PW_DONE_""18__ rc=$?
+RES print_string 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_18__ rc=0
+# ./print_value > /tmp/t/print_value.out 2>&1; echo RES print_value $?; tail -3 /tmp/t/print_value.out; echo __PW_DONE_""19__ rc=$?
+RES print_value 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_19__ rc=0
+# ./readme_examples > /tmp/t/readme_examples.out 2>&1; echo RES readme_examples $?; tail -3 /tmp/t/readme_examples.out; echo __PW_DONE_""20__ rc=$?
+RES readme_examples 1
+ldd:FATAL: Could not load library libcjson.so.1
+__PW_DONE_20__ rc=0
+# 
