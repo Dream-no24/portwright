@@ -1,0 +1,8 @@
+qnx_build_rc=1
+      3 /home/vscode/work/up/libzmq/src/compat.hpp:18:1: error: 'size_t strlcpy(char*, const char*, size_t)' was declared 'extern' and later 'static' [-fpermissive]
+-- Looking for strlcpy
+-- Looking for strlcpy - not found
+linux_build_rc=0
+	105 - test_shutdown_stress_tipc (Skipped)
+	132 - test_connect_ws_fuzzer (Skipped)
+	133 - test_bind_ws_fuzzer (Skipped)

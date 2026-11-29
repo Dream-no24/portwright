@@ -1,0 +1,4 @@
+qnx_build_rc=0
+# ./unittest 2>&1 | grep -E "PASSED|FAILED|tests from .* ran" | sed -E 's/ \([0-9]+ ms total\)//'; echo __PW_DONE_""1__ rc=$?
+[==========] 160 tests from 25 test suites ran.
+[  PASSED  ] 160 tests.

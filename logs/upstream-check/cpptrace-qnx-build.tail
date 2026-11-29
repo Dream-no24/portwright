@@ -1,0 +1,3 @@
+[183/184] Linking CXX static library lib/libgmock_main.a
+[184/184] Linking CXX executable unittest
+cc: warning - lang-c++ is deprecated
