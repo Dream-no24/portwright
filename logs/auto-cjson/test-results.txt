@@ -1,20 +1,40 @@
-RES cjson_add 1
-RES compare_tests 1
-RES json_patch_tests 1
-RES minify_tests 1
-RES misc_tests 1
-RES misc_utils_tests 1
-RES old_utils_tests 1
-RES parse_array 1
-RES parse_hex4 1
-RES parse_number 1
-RES parse_object 1
-RES parse_string 1
-RES parse_value 1
-RES parse_with_opts 1
-RES print_array 1
-RES print_number 1
-RES print_object 1
-RES print_string 1
-RES print_value 1
-RES readme_examples 1
+# LD_LIBRARY_PATH=/tmp/t  ./cjson_add  > /tmp/t/cjson_add.out 2>&1; echo RES cjson_add $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/cjson_add.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/cjson_add.out; echo __PW_DONE_""1__ rc=$?
+RES cjson_add 0
+# LD_LIBRARY_PATH=/tmp/t  ./compare_tests  > /tmp/t/compare_tests.out 2>&1; echo RES compare_tests $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/compare_tests.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/compare_tests.out; echo __PW_DONE_""2__ rc=$?
+RES compare_tests 0
+# LD_LIBRARY_PATH=/tmp/t  ./json_patch_tests  > /tmp/t/json_patch_tests.out 2>&1; echo RES json_patch_tests $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/json_patch_tests.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/json_patch_tests.out; echo __PW_DONE_""3__ rc=$?
+RES json_patch_tests 3
+# LD_LIBRARY_PATH=/tmp/t  ./minify_tests  > /tmp/t/minify_tests.out 2>&1; echo RES minify_tests $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/minify_tests.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/minify_tests.out; echo __PW_DONE_""4__ rc=$?
+RES minify_tests 0
+# LD_LIBRARY_PATH=/tmp/t  ./misc_tests  > /tmp/t/misc_tests.out 2>&1; echo RES misc_tests $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/misc_tests.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/misc_tests.out; echo __PW_DONE_""5__ rc=$?
+RES misc_tests 139
+# LD_LIBRARY_PATH=/tmp/t  ./misc_utils_tests  > /tmp/t/misc_utils_tests.out 2>&1; echo RES misc_utils_tests $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/misc_utils_tests.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/misc_utils_tests.out; echo __PW_DONE_""6__ rc=$?
+RES misc_utils_tests 0
+# LD_LIBRARY_PATH=/tmp/t  ./old_utils_tests  > /tmp/t/old_utils_tests.out 2>&1; echo RES old_utils_tests $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/old_utils_tests.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/old_utils_tests.out; echo __PW_DONE_""7__ rc=$?
+RES old_utils_tests 0
+# LD_LIBRARY_PATH=/tmp/t  ./parse_array  > /tmp/t/parse_array.out 2>&1; echo RES parse_array $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/parse_array.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/parse_array.out; echo __PW_DONE_""8__ rc=$?
+RES parse_array 0
+# LD_LIBRARY_PATH=/tmp/t  ./parse_hex4  > /tmp/t/parse_hex4.out 2>&1; echo RES parse_hex4 $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/parse_hex4.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/parse_hex4.out; echo __PW_DONE_""9__ rc=$?
+RES parse_hex4 0
+# LD_LIBRARY_PATH=/tmp/t  ./parse_number  > /tmp/t/parse_number.out 2>&1; echo RES parse_number $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/parse_number.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/parse_number.out; echo __PW_DONE_""10__ rc=$?
+RES parse_number 0
+# LD_LIBRARY_PATH=/tmp/t  ./parse_object  > /tmp/t/parse_object.out 2>&1; echo RES parse_object $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/parse_object.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/parse_object.out; echo __PW_DONE_""11__ rc=$?
+RES parse_object 0
+# LD_LIBRARY_PATH=/tmp/t  ./parse_string  > /tmp/t/parse_string.out 2>&1; echo RES parse_string $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/parse_string.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/parse_string.out; echo __PW_DONE_""12__ rc=$?
+RES parse_string 0
+# LD_LIBRARY_PATH=/tmp/t  ./parse_value  > /tmp/t/parse_value.out 2>&1; echo RES parse_value $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/parse_value.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/parse_value.out; echo __PW_DONE_""13__ rc=$?
+RES parse_value 0
+# LD_LIBRARY_PATH=/tmp/t  ./parse_with_opts  > /tmp/t/parse_with_opts.out 2>&1; echo RES parse_with_opts $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/parse_with_opts.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/parse_with_opts.out; echo __PW_DONE_""14__ rc=$?
+RES parse_with_opts 0
+# LD_LIBRARY_PATH=/tmp/t  ./print_array  > /tmp/t/print_array.out 2>&1; echo RES print_array $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/print_array.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/print_array.out; echo __PW_DONE_""15__ rc=$?
+RES print_array 0
+# LD_LIBRARY_PATH=/tmp/t  ./print_number  > /tmp/t/print_number.out 2>&1; echo RES print_number $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/print_number.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/print_number.out; echo __PW_DONE_""16__ rc=$?
+RES print_number 0
+# LD_LIBRARY_PATH=/tmp/t  ./print_object  > /tmp/t/print_object.out 2>&1; echo RES print_object $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/print_object.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/print_object.out; echo __PW_DONE_""17__ rc=$?
+RES print_object 0
+# LD_LIBRARY_PATH=/tmp/t  ./print_string  > /tmp/t/print_string.out 2>&1; echo RES print_string $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/print_string.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/print_string.out; echo __PW_DONE_""18__ rc=$?
+RES print_string 0
+# LD_LIBRARY_PATH=/tmp/t  ./print_value  > /tmp/t/print_value.out 2>&1; echo RES print_value $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/print_value.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/print_value.out; echo __PW_DONE_""19__ rc=$?
+RES print_value 0
+# LD_LIBRARY_PATH=/tmp/t  ./readme_examples  > /tmp/t/readme_examples.out 2>&1; echo RES readme_examples $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/readme_examples.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/readme_examples.out; echo __PW_DONE_""20__ rc=$?
+RES readme_examples 0
