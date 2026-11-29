@@ -95,10 +95,11 @@ def propose_and_apply(root: Path, diags, history: list[str] | None = None) -> di
     """Ask the provider chain for a fix and apply its edits. Returns a record (with file backups for revert) or None."""
     chain = [p.strip() for p in os.environ.get("PORTWRIGHT_LLM", "gemini,groq,gemini-lite").split(",") if p.strip()]
     ctx = _context(root, diags)
-    if not ctx:
-        return None
     nfiles = len({d.file for d in diags if d.file})
-    if nfiles >= 3:
+    link_only = not ctx  # e.g. "undefined reference" from the linker: no source location, the fix is in the build file
+    if link_only:
+        ctx = "### Linker errors (no source location)\n" + "\n".join(sorted({d.message for d in diags})[:20])
+    if nfiles >= 3 or link_only:
         for bf in ("CMakeLists.txt", "meson.build", "configure.ac", "Makefile"):
             bp = root / bf
             if bp.exists():
