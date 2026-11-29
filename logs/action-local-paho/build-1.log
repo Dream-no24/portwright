@@ -1,0 +1,349 @@
+-- The C compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- CMake version: 3.28.3
+-- CMake system name: QNX
+-- Timestamp is 2026-11-29T10:09:07Z
+CMake Warning at CMakeLists.txt:98 (message):
+  You must build with SSL to build the full set of samples
+
+
+-- Configuring done (2.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/vscode/work/paho-action/build-qnx
+[1/76] Building C object src/CMakeFiles/common_obj.dir/MQTTTime.c.o
+[2/76] Building C object src/CMakeFiles/common_obj.dir/utf-8.c.o
+[3/76] Building C object src/CMakeFiles/common_obj.dir/Clients.c.o
+In file included from /home/vscode/work/paho-action/src/Clients.h:36,
+                 from /home/vscode/work/paho-action/src/Clients.c:24:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[4/76] Building C object src/CMakeFiles/common_obj.dir/Messages.c.o
+[5/76] Building C object src/CMakeFiles/common_obj.dir/MQTTPacketOut.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/MQTTPacketOut.h:23,
+                 from /home/vscode/work/paho-action/src/MQTTPacketOut.c:30:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[6/76] Building C object src/CMakeFiles/common_obj.dir/Tree.c.o
+[7/76] Building C object src/CMakeFiles/common_obj.dir/MQTTProtocolClient.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/MQTTProtocolClient.h:25,
+                 from /home/vscode/work/paho-action/src/MQTTProtocolClient.c:35:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[8/76] Building C object src/CMakeFiles/common_obj.dir/MQTTPacket.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/MQTTPacket.c:28:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[9/76] Building C object src/CMakeFiles/common_obj.dir/Log.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/Log.c:27:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[10/76] Building C object src/CMakeFiles/common_obj.dir/Thread.c.o
+[11/76] Building C object src/CMakeFiles/common_obj.dir/MQTTProtocolOut.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/MQTTProtocolOut.h:26,
+                 from /home/vscode/work/paho-action/src/MQTTProtocolOut.c:38:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[12/76] Building C object src/CMakeFiles/common_obj.dir/MQTTPersistence.c.o
+In file included from /home/vscode/work/paho-action/src/Clients.h:36,
+                 from /home/vscode/work/paho-action/src/MQTTPersistence.h:27,
+                 from /home/vscode/work/paho-action/src/MQTTPersistence.c:29:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[13/76] Building C object src/CMakeFiles/common_obj.dir/Socket.c.o
+In file included from /home/vscode/work/paho-action/src/Socket.c:35:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[14/76] Building C object src/CMakeFiles/common_obj.dir/MQTTPersistenceDefault.c.o
+[15/76] Building C object src/CMakeFiles/common_obj.dir/SocketBuffer.c.o
+In file included from /home/vscode/work/paho-action/src/SocketBuffer.h:21,
+                 from /home/vscode/work/paho-action/src/SocketBuffer.c:25:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[16/76] Building C object src/CMakeFiles/common_obj.dir/MQTTReasonCodes.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/MQTTReasonCodes.c:19:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[17/76] Building C object src/CMakeFiles/common_obj.dir/LinkedList.c.o
+[18/76] Building C object src/CMakeFiles/common_obj.dir/Base64.c.o
+[19/76] Building C object src/CMakeFiles/common_obj.dir/SHA1.c.o
+/home/vscode/work/paho-action/src/SHA1.c: In function 'SHA1_ProcessBlock':
+/home/vscode/work/paho-action/src/SHA1.c:108:24: warning: implicit declaration of function 'be32toh' [-Wimplicit-function-declaration]
+  108 |                 w[i] = be32toh(w[i]);
+      |                        ^~~~~~~
+/home/vscode/work/paho-action/src/SHA1.c: In function 'SHA1_Final':
+/home/vscode/work/paho-action/src/SHA1.c:155:22: warning: implicit declaration of function 'htobe32' [-Wimplicit-function-declaration]
+  155 |         ctx->w[14] = htobe32((uint32_t)(total >> 32));
+      |                      ^~~~~~~
+[20/76] Building C object src/CMakeFiles/common_obj.dir/MQTTProperties.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/MQTTProperties.c:19:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[21/76] Building C object src/CMakeFiles/common_obj.dir/Heap.c.o
+[22/76] Building C object src/CMakeFiles/common_obj.dir/Proxy.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/MQTTProtocolOut.h:26,
+                 from /home/vscode/work/paho-action/src/Proxy.c:34:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[23/76] Building C object src/CMakeFiles/common_obj.dir/StackTrace.c.o
+In file included from /home/vscode/work/paho-action/src/Clients.h:36,
+                 from /home/vscode/work/paho-action/src/StackTrace.c:21:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[24/76] Building C object src/CMakeFiles/MQTTVersion.dir/MQTTVersion.c.o
+[25/76] Building C object src/CMakeFiles/common_obj.dir/WebSocket.c.o
+In file included from /home/vscode/work/paho-action/src/MQTTPacket.h:24,
+                 from /home/vscode/work/paho-action/src/WebSocket.h:21,
+                 from /home/vscode/work/paho-action/src/WebSocket.c:24:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[26/76] Building C object src/samples/CMakeFiles/MQTTAsync_subscribe.dir/MQTTAsync_subscribe.c.o
+[27/76] Building C object src/samples/CMakeFiles/MQTTAsync_publish.dir/MQTTAsync_publish.c.o
+[28/76] Building C object src/CMakeFiles/paho-mqtt3a.dir/MQTTAsync.c.o
+In file included from /home/vscode/work/paho-action/src/Clients.h:36,
+                 from /home/vscode/work/paho-action/src/MQTTPersistence.h:27,
+                 from /home/vscode/work/paho-action/src/MQTTAsync.c:53:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[29/76] Building C object src/samples/CMakeFiles/MQTTAsync_publish_time.dir/MQTTAsync_publish_time.c.o
+[30/76] Building C object src/samples/CMakeFiles/MQTTClient_subscribe.dir/MQTTClient_subscribe.c.o
+[31/76] Building C object src/samples/CMakeFiles/MQTTClient_publish.dir/MQTTClient_publish.c.o
+[32/76] Building C object src/samples/CMakeFiles/MQTTClient_publish_async.dir/MQTTClient_publish_async.c.o
+[33/76] Building C object test/CMakeFiles/thread.dir/__/src/Thread.c.o
+[34/76] Building C object test/CMakeFiles/thread.dir/thread.c.o
+[35/76] Linking C executable test/thread
+FAILED: test/thread 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/thread.dir/thread.c.o test/CMakeFiles/thread.dir/__/src/Thread.c.o -o test/thread  -lc  -lpthread && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: cannot find -lpthread: No such file or directory
+[36/76] Building C object src/CMakeFiles/paho-mqtt3c.dir/MQTTClient.c.o
+In file included from /home/vscode/work/paho-action/src/Clients.h:36,
+                 from /home/vscode/work/paho-action/src/MQTTPersistence.h:27,
+                 from /home/vscode/work/paho-action/src/MQTTClient.c:59:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[37/76] Linking C shared library src/libpaho-mqtt3c.so.1.3.16
+[38/76] Creating library symlink src/libpaho-mqtt3c.so.1 src/libpaho-mqtt3c.so
+[39/76] Linking C executable src/samples/MQTTClient_subscribe
+FAILED: src/samples/MQTTClient_subscribe 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  src/samples/CMakeFiles/MQTTClient_subscribe.dir/MQTTClient_subscribe.c.o -o src/samples/MQTTClient_subscribe  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src:  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+[40/76] Linking C executable src/samples/MQTTClient_publish
+FAILED: src/samples/MQTTClient_publish 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  src/samples/CMakeFiles/MQTTClient_publish.dir/MQTTClient_publish.c.o -o src/samples/MQTTClient_publish  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src:  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+[41/76] Linking C executable src/samples/MQTTClient_publish_async
+FAILED: src/samples/MQTTClient_publish_async 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  src/samples/CMakeFiles/MQTTClient_publish_async.dir/MQTTClient_publish_async.c.o -o src/samples/MQTTClient_publish_async  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src:  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+[42/76] Building C object src/CMakeFiles/paho-mqtt3a.dir/MQTTAsyncUtils.c.o
+In file included from /home/vscode/work/paho-action/src/Clients.h:36,
+                 from /home/vscode/work/paho-action/src/MQTTPersistence.h:27,
+                 from /home/vscode/work/paho-action/src/MQTTAsyncUtils.c:25:
+/home/vscode/work/paho-action/src/Socket.h:65: warning: "AI_ADDRCONFIG" redefined
+   65 | #define AI_ADDRCONFIG 0
+      | 
+In file included from /home/vscode/work/paho-action/src/Socket.h:63:
+/home/vscode/qnx800/target/qnx/usr/include/netdb.h:215: note: this is the location of the previous definition
+  215 | #define AI_ADDRCONFIG   0x00000400 /* only if any address is assigned */
+      | 
+[43/76] Building C object test/CMakeFiles/test1.dir/test1.c.o
+[44/76] Linking C shared library src/libpaho-mqtt3a.so.1.3.16
+[45/76] Creating library symlink src/libpaho-mqtt3a.so.1 src/libpaho-mqtt3a.so
+[46/76] Linking C executable test/test1
+FAILED: test/test1 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test1.dir/test1.c.o -o test/test1  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+[47/76] Linking C executable src/samples/MQTTAsync_subscribe
+FAILED: src/samples/MQTTAsync_subscribe 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  src/samples/CMakeFiles/MQTTAsync_subscribe.dir/MQTTAsync_subscribe.c.o -o src/samples/MQTTAsync_subscribe  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src:  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[48/76] Linking C executable src/MQTTVersion
+FAILED: src/MQTTVersion 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  src/CMakeFiles/MQTTVersion.dir/MQTTVersion.c.o -o src/MQTTVersion  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src:  src/libpaho-mqtt3a.so.1.3.16  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[49/76] Building C object test/CMakeFiles/test2.dir/test2.c.o
+[50/76] Linking C executable src/samples/MQTTAsync_publish_time
+FAILED: src/samples/MQTTAsync_publish_time 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  src/samples/CMakeFiles/MQTTAsync_publish_time.dir/MQTTAsync_publish_time.c.o -o src/samples/MQTTAsync_publish_time  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src:  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[51/76] Linking C executable src/samples/MQTTAsync_publish
+FAILED: src/samples/MQTTAsync_publish 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  src/samples/CMakeFiles/MQTTAsync_publish.dir/MQTTAsync_publish.c.o -o src/samples/MQTTAsync_publish  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src:  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[52/76] Linking C executable test/test2
+FAILED: test/test2 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test2.dir/test2.c.o -o test/test2  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+[53/76] Building C object test/CMakeFiles/test15.dir/test15.c.o
+[54/76] Building C object test/CMakeFiles/test6.dir/test6.c.o
+[55/76] Linking C executable test/test15
+FAILED: test/test15 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test15.dir/test15.c.o -o test/test15  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+[56/76] Linking C executable test/test6
+FAILED: test/test6 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test6.dir/test6.c.o -o test/test6  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[57/76] Building C object test/CMakeFiles/test4.dir/test4.c.o
+[58/76] Linking C executable test/test4
+FAILED: test/test4 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test4.dir/test4.c.o -o test/test4  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[59/76] Building C object test/CMakeFiles/test8.dir/test8.c.o
+[60/76] Linking C executable test/test8
+FAILED: test/test8 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test8.dir/test8.c.o -o test/test8  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[61/76] Building C object test/CMakeFiles/test45.dir/test45.c.o
+[62/76] Linking C executable test/test45
+FAILED: test/test45 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test45.dir/test45.c.o -o test/test45  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[63/76] Building C object test/CMakeFiles/test10.dir/test10.c.o
+[64/76] Linking C executable test/test10
+FAILED: test/test10 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test10.dir/test10.c.o -o test/test10  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+[65/76] Building C object test/CMakeFiles/test9.dir/test9.c.o
+[66/76] Building C object test/CMakeFiles/test95.dir/test95.c.o
+[67/76] Linking C executable test/test9
+FAILED: test/test9 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test9.dir/test9.c.o -o test/test9  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[68/76] Linking C executable test/test95
+FAILED: test/test95 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test95.dir/test95.c.o -o test/test95  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[69/76] Building C object test/CMakeFiles/test_issue373.dir/test_issue373.c.o
+[70/76] Building C object test/CMakeFiles/test11.dir/test11.c.o
+[71/76] Linking C executable test/test_issue373
+FAILED: test/test_issue373 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test_issue373.dir/test_issue373.c.o -o test/test_issue373  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[72/76] Linking C executable test/test11
+FAILED: test/test11 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test11.dir/test11.c.o -o test/test11  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3a.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3a.so.1.3.16: undefined reference to `htobe32'
+[73/76] Building C object test/CMakeFiles/test_sync_session_present.dir/test_sync_session_present.c.o
+[74/76] Building C object test/CMakeFiles/test_connect_destroy.dir/test_connect_destroy.c.o
+[75/76] Linking C executable test/test_sync_session_present
+FAILED: test/test_sync_session_present 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test_sync_session_present.dir/test_sync_session_present.c.o -o test/test_sync_session_present  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+[76/76] Linking C executable test/test_connect_destroy
+FAILED: test/test_connect_destroy 
+: && /home/vscode/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/vscode/qnx800/target/qnx -O3 -DNDEBUG -O3 -DNDEBUG  test/CMakeFiles/test_connect_destroy.dir/test_connect_destroy.c.o -o test/test_connect_destroy  -Wl,-rpath,/home/vscode/work/paho-action/build-qnx/src  src/libpaho-mqtt3c.so.1.3.16  -lc  -lsocket && :
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `be32toh'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: src/libpaho-mqtt3c.so.1.3.16: undefined reference to `htobe32'
+ninja: build stopped: cannot make progress due to previous errors.

@@ -1,0 +1,80 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 13.2,
+      "errors": 3,
+      "rules": [
+        "qnx-dl-pthread-in-libc",
+        "qnx-endian-netbyte"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-endian-netbyte",
+          "file": "CMakeLists.txt",
+          "what": "make <net/netbyte.h> visible on QNX (top-level CMakeLists)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 8.4,
+      "errors": 1,
+      "rules": [
+        "qnx-dl-pthread-in-libc"
+      ],
+      "edits": [
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "cannot find -lpthread:"
+      ]
+    },
+    {
+      "n": 3,
+      "rc": 0,
+      "seconds": 8.4,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "1 file changed, 5 insertions(+)",
+  "edits": [
+    {
+      "rule": "qnx-endian-netbyte",
+      "file": "CMakeLists.txt",
+      "what": "make <net/netbyte.h> visible on QNX (top-level CMakeLists)"
+    }
+  ],
+  "llm": [
+    {
+      "model": "gemini:gemini-3.6-flash",
+      "diagnosis": "On QNX Neutrino, POSIX threads functionality is provided directly by libc rather than a separate libpthread library. Explicitly linking -lpthread causes the linker to fail with 'cannot find -lpthread'. Creating a dummy INTERFACE target named 'pthread' in CMake intercepts target_link_libraries calls requesting 'pthread' and prevents -lpthread from being passed to the linker.",
+      "edits": [
+        {
+          "file": "CMakeLists.txt",
+          "find": "if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  add_compile_options(-include net/netbyte.h)\nendif()",
+          "replace": "if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  add_compile_options(-include net/netbyte.h)\n  add_library(pthread INTERFACE)\nendif()"
+        }
+      ],
+      "rule": {
+        "id": "qnx-no-libpthread",
+        "regex": "cannot find -lpthread",
+        "explanation": "QNX Neutrino includes POSIX thread implementation directly in libc.so. There is no separate libpthread library on QNX, so passing -lpthread to the linker results in an error.",
+        "fix_recipe": "On QNX, remove -lpthread from linker flags or define an empty INTERFACE library named pthread (`add_library(pthread INTERFACE)`) in CMake so target_link_libraries resolves to the empty target."
+      },
+      "provider_errors": [],
+      "accepted": true
+    }
+  ]
+}

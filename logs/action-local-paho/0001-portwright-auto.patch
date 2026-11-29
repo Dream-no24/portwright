@@ -1,0 +1,16 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ab2143bb..836281f4 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -21,6 +21,11 @@ project("Eclipse Paho C"
+   VERSION 1.3.16
+   LANGUAGES C
+ )
++# portwright: qnx-endian-netbyte - htobe32/be32toh & co. are declared in <net/netbyte.h> on QNX
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  add_compile_options(-include net/netbyte.h)
++  add_library(pthread INTERFACE)
++endif()
+ 
+ message(STATUS "CMake version: " ${CMAKE_VERSION})
+ message(STATUS "CMake system name: " ${CMAKE_SYSTEM_NAME})
