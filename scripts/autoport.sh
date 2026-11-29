@@ -12,11 +12,11 @@ PY=${PY:-$HOME/.venv-pw/bin/python}; [ -x "$PY" ] || PY=python3
 for f in "$OUT"/build-*.log; do grep -E "error:|Error |FAILED:|undefined reference" "$f" | sort | uniq -c | sort -rn | head -40 > "$f.errors"; tail -5 "$f" >> "$f.errors"; rm -f "$f"; done
 fi
 if [ -n "$TGLOB" ]; then
-  (cd $W/build && ls -1 $TGLOB 2>/dev/null > tests.txt); cat $W/build/tests.txt > "$OUT/tests.txt"
+  (cd $W/build && ls -1 $TGLOB 2>/dev/null > tests.txt; find . -name "*.so*" \( -type f -o -type l \) | sed "s|^\./||" > libs.txt); cat $W/build/tests.txt > "$OUT/tests.txt"
   if [ -s $W/build/tests.txt ]; then
-    (cd $W/build && for t in $(cat tests.txt); do echo "./$(basename $t) > /tmp/t/$(basename $t).out 2>&1; echo RES $(basename $t) \$?; tail -3 /tmp/t/$(basename $t).out"; done) > "$OUT/cmds.txt"
+    (cd $W/build && for t in $(cat tests.txt); do echo "LD_LIBRARY_PATH=/tmp/t ./$(basename $t) ${TEST_ARGS:-} > /tmp/t/$(basename $t).out 2>&1; echo RES $(basename $t) \$?; tail -3 /tmp/t/$(basename $t).out"; done) > "$OUT/cmds.txt"
     python3 "$REPO/scripts/qemu-run.py" --image ~/vm/output/disk-qemu --serve $W/build --log "$OUT/qemu-tests.log" --timeout 900 --per-cmd-timeout ${TEST_TIMEOUT:-300} \
-      "sleep 20; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && for t in \$(cat tests.txt); do curl -s -o \$(basename \$t) http://10.0.2.2:8000/\$t; chmod +x \$(basename \$t); done; ls -la" \
+      "sleep 20; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && curl -s -O http://10.0.2.2:8000/libs.txt; for l in \$(cat libs.txt); do curl -s -o \$(basename \$l) http://10.0.2.2:8000/\$l; done; for t in \$(cat tests.txt); do curl -s -o \$(basename \$t) http://10.0.2.2:8000/\$t; chmod +x \$(basename \$t); done; ls -la" \
       --cmd-file "$OUT/cmds.txt"
     tr -d '\r' < "$OUT/qemu-tests.log" | grep -E "^RES |PASSED|FAILED|tests from .* ran" > "$OUT/test-results.txt"
   fi
