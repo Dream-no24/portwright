@@ -1,199 +1,40 @@
 {
-  "final_rc": 1,
+  "final_rc": 0,
   "iterations": [
     {
       "n": 1,
       "rc": 1,
-      "seconds": 4.1,
+      "seconds": 4.6,
       "errors": 2,
-      "rules": [],
+      "rules": [
+        "qnx-endian-netbyte"
+      ],
       "edits": [
         {
-          "rule": "llm:groq:openai/gpt-oss-120b",
+          "rule": "qnx-endian-netbyte",
           "file": "CMakeLists.txt",
-          "what": "LLM-proposed edit"
+          "what": "make <net/netbyte.h> visible on QNX (top-level CMakeLists)"
         }
       ],
-      "unresolved": [
-        "undefined reference to `be32toh'",
-        "undefined reference to `htobe32'"
-      ]
+      "unresolved": []
     },
     {
       "n": 2,
-      "rc": 1,
-      "seconds": 4.1,
-      "errors": 2,
-      "rules": [],
-      "edits": [],
-      "unresolved": []
-    },
-    {
-      "n": 3,
-      "rc": 1,
+      "rc": 0,
       "seconds": 4.3,
-      "errors": 2,
-      "rules": [],
-      "edits": [
-        {
-          "rule": "llm:groq:openai/gpt-oss-120b",
-          "file": "CMakeLists.txt",
-          "what": "LLM-proposed edit"
-        }
-      ],
-      "unresolved": [
-        "undefined reference to `be32toh'",
-        "undefined reference to `htobe32'"
-      ]
-    },
-    {
-      "n": 4,
-      "rc": 1,
-      "seconds": 4.1,
-      "errors": 2,
-      "rules": [],
-      "edits": [],
-      "unresolved": []
-    },
-    {
-      "n": 5,
-      "rc": 1,
-      "seconds": 4.1,
-      "errors": 2,
-      "rules": [],
-      "edits": [
-        {
-          "rule": "llm:groq:openai/gpt-oss-120b",
-          "file": "CMakeLists.txt",
-          "what": "LLM-proposed edit"
-        }
-      ],
-      "unresolved": [
-        "undefined reference to `be32toh'",
-        "undefined reference to `htobe32'"
-      ]
-    },
-    {
-      "n": 6,
-      "rc": 1,
-      "seconds": 4.2,
-      "errors": 2,
-      "rules": [],
-      "edits": [],
-      "unresolved": []
-    },
-    {
-      "n": 7,
-      "rc": 1,
-      "seconds": 4.2,
-      "errors": 2,
-      "rules": [],
-      "edits": [
-        {
-          "rule": "llm:gemini:gemini-3.6-flash",
-          "file": "CMakeLists.txt",
-          "what": "LLM-proposed edit"
-        }
-      ],
-      "unresolved": [
-        "undefined reference to `be32toh'",
-        "undefined reference to `htobe32'"
-      ]
-    },
-    {
-      "n": 8,
-      "rc": 1,
-      "seconds": 4.1,
-      "errors": 2,
+      "errors": 0,
       "rules": [],
       "edits": [],
       "unresolved": []
     }
   ],
-  "diffstat": "",
-  "edits": [],
-  "llm": [
+  "diffstat": "1 file changed, 4 insertions(+)",
+  "edits": [
     {
-      "model": "groq:openai/gpt-oss-120b",
-      "diagnosis": "On QNX the byte\u2011order conversion functions `be32toh` and `htobe32` are provided by the BSD socket library (`libsocket`). The build does not link against this library, so the linker cannot resolve the symbols, resulting in undefined\u2011reference errors.",
-      "edits": [
-        {
-          "file": "CMakeLists.txt",
-          "find": "project(\"Eclipse Paho C\" \n  VERSION 1.3.16\n  LANGUAGES C\n)",
-          "replace": "project(\"Eclipse Paho C\" \n  VERSION 1.3.16\n  LANGUAGES C\n)\n\n# Link against libsocket on QNX for endian conversion functions\nif(${CMAKE_SYSTEM_NAME} STREQUAL \"QNX\")\n    set(CMAKE_EXE_LINKER_FLAGS \"${CMAKE_EXE_LINKER_FLAGS} -lsocket\")\n    set(CMAKE_SHARED_LINKER_FLAGS \"${CMAKE_SHARED_LINKER_FLAGS} -lsocket\")\nendif()"
-        }
-      ],
-      "rule": {
-        "id": "qnx-socket-link",
-        "regex": "undefined reference to `be32toh'|undefined reference to `htobe32'",
-        "explanation": "QNX implements the BSD\u2011style byte\u2011order helpers in `libsocket`. Unlike Linux where they are in glibc, the linker must be given `-lsocket` on QNX, otherwise the symbols remain unresolved.",
-        "fix_recipe": "Add `-lsocket` to the link flags (or to the target's link libraries) when building on QNX. Guard the addition with a check for `CMAKE_SYSTEM_NAME` equal to \"QNX\" (or `__QNX__`)."
-      },
-      "provider_errors": [
-        "gemini: HTTP Error 429: Too Many Requests"
-      ],
-      "accepted": false
-    },
-    {
-      "model": "groq:openai/gpt-oss-120b",
-      "diagnosis": "On QNX the byte\u2011order conversion functions `be32toh` and `htobe32` are provided by the BSD socket library (`libsocket`). The project does not link against this library, so the linker cannot resolve those symbols, resulting in undefined\u2011reference errors.",
-      "edits": [
-        {
-          "file": "CMakeLists.txt",
-          "find": "message(STATUS \"CMake system name: \" ${CMAKE_SYSTEM_NAME})",
-          "replace": "message(STATUS \"CMake system name: \" ${CMAKE_SYSTEM_NAME})\n\n# QNX needs the BSD socket library for byte\u2011order helpers\nif(${CMAKE_SYSTEM_NAME} STREQUAL \"QNX\")\n    # Append -lsocket to both executable and shared\u2011library link flags\n    set(CMAKE_EXE_LINKER_FLAGS \"${CMAKE_EXE_LINKER_FLAGS} -lsocket\")\n    set(CMAKE_SHARED_LINKER_FLAGS \"${CMAKE_SHARED_LINKER_FLAGS} -lsocket\")\nendif()"
-        }
-      ],
-      "rule": {
-        "id": "qnx-missing-socket-lib",
-        "regex": "undefined reference to `be32toh'|undefined reference to `htobe32'",
-        "explanation": "QNX does not expose the standard BSD byte\u2011order conversion functions in libc; they live in the separate `libsocket` library. Linux links them automatically via glibc, but on QNX you must explicitly link against `-lsocket`.",
-        "fix_recipe": "Add `-lsocket` to the link flags for QNX builds. In CMake this can be done by appending `-lsocket` to `CMAKE_EXE_LINKER_FLAGS` and `CMAKE_SHARED_LINKER_FLAGS` inside a `if(${CMAKE_SYSTEM_NAME} STREQUAL \"QNX\")` guard, ensuring the library is linked for both executables and shared libraries."
-      },
-      "provider_errors": [
-        "gemini: HTTP Error 429: Too Many Requests"
-      ],
-      "accepted": false
-    },
-    {
-      "model": "groq:openai/gpt-oss-120b",
-      "diagnosis": "On QNX the byte\u2011order conversion functions `be32toh` and `htobe32` are provided by the BSD socket library (`libsocket`). The project does not link against this library, so the linker cannot resolve those symbols, resulting in undefined\u2011reference errors.",
-      "edits": [
-        {
-          "file": "CMakeLists.txt",
-          "find": "option(PAHO_USE_SELECT \"Revert to select system call instead of poll\" FALSE)",
-          "replace": "option(PAHO_USE_SELECT \"Revert to select system call instead of poll\" FALSE)\n\n# QNX needs the BSD socket library for byte\u2011order helpers (be32toh, htobe32)\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n    # Apply to both executables and shared libraries\n    set(CMAKE_EXE_LINKER_FLAGS \"${CMAKE_EXE_LINKER_FLAGS} -lsocket\")\n    set(CMAKE_SHARED_LINKER_FLAGS \"${CMAKE_SHARED_LINKER_FLAGS} -lsocket\")\nendif()"
-        }
-      ],
-      "rule": {
-        "id": "qnx-link-socket",
-        "regex": "undefined reference to `be32toh'|undefined reference to `htobe32'",
-        "explanation": "QNX does not expose the byte\u2011order conversion macros in the standard C library; they live in the BSD socket library (`libsocket`). When the project is built without linking against this library the linker cannot find the symbols, producing the above errors.",
-        "fix_recipe": "Add the socket library to the link step for QNX builds only. In CMake this can be done by appending `-lsocket` to `CMAKE_EXE_LINKER_FLAGS` and `CMAKE_SHARED_LINKER_FLAGS` (or by using `target_link_libraries(... PRIVATE socket)` for each target) inside a `if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")` guard."
-      },
-      "provider_errors": [
-        "gemini: HTTP Error 429: Too Many Requests"
-      ],
-      "accepted": false
-    },
-    {
-      "model": "gemini:gemini-3.6-flash",
-      "diagnosis": "On QNX Neutrino, byte-order conversion macros such as `htobe32` and `be32toh` in system headers require `_QNX_SOURCE` to be defined in strict C compilation modes, and their fallback symbols reside in `libsocket`. Without `_QNX_SOURCE` and linking against `libsocket`, compiler headers hide the macro definitions, resulting in unresolved external references during linking.",
-      "edits": [
-        {
-          "file": "CMakeLists.txt",
-          "find": "elseif(${CMAKE_SYSTEM_NAME} STREQUAL \"Darwin\")\n  add_definitions(-DOSX)\nendif()",
-          "replace": "elseif(${CMAKE_SYSTEM_NAME} STREQUAL \"Darwin\")\n  add_definitions(-DOSX)\nelseif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  add_definitions(-D_QNX_SOURCE)\n  link_libraries(socket)\nendif()"
-        }
-      ],
-      "rule": {
-        "id": "qnx-endian-libsocket",
-        "regex": "undefined reference to `(be32toh|htobe32|be16toh|htobe16|be64toh|htobe64)'",
-        "explanation": "On QNX, endianness conversion macros are hidden in standard headers unless `_QNX_SOURCE` is defined, and fallback symbol definitions reside in `libsocket`.",
-        "fix_recipe": "Define `-D_QNX_SOURCE` globally in the build configuration and link against `socket` (`-lsocket`)."
-      },
-      "provider_errors": [],
-      "accepted": false
+      "rule": "qnx-endian-netbyte",
+      "file": "CMakeLists.txt",
+      "what": "make <net/netbyte.h> visible on QNX (top-level CMakeLists)"
     }
-  ]
+  ],
+  "llm": []
 }
