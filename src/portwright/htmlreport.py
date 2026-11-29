@@ -123,11 +123,29 @@ def _tests(run: Path) -> tuple[str, str]:
     for f in sorted(run.glob("test-results*.txt")) + sorted(run.glob("qemu-tests*.log")):
         texts.append(f.read_text(errors="replace").replace("\r", ""))
     blob = "\n".join(texts)
+    logs = sorted(run.glob("qemu-tests*.log"))
+    last = logs[-1].read_text(errors="replace").replace("\r", "") if logs else ""
+    if len(re.findall(r"^RES ", last, re.M)) > 1:  # several gtest binaries: add them up
+        ran_b = [int(x) for x in re.findall(r"^\[=+\] (\d+) tests? from .* ran\.$", last, re.M)]
+        fail_b = [int(x) for x in re.findall(r"^\[  FAILED  \] (\d+) tests?, listed below", last, re.M)]
+        if ran_b:
+            n, f = sum(ran_b), sum(fail_b)
+            names = re.findall(r"^\[  FAILED  \] ([A-Za-z_][\w./]*)$", last, re.M)
+            rows = "".join(f"<tr><td><code>{html.escape(x)}</code></td></tr>" for x in dict.fromkeys(names))
+            detail = f"<table><tr><th>Failing test</th></tr>{rows}</table>" if rows else ""
+            return (f"{n - f} of {n} of the library's own tests pass on QNX 8.0 (QEMU, x86_64)" + (f", {f} fail." if f else "."), detail)
     m = re.findall(r"\[\s*PASSED\s*\]\s*(\d+) tests", blob)
     ran = re.findall(r"(\d+) tests? from \d+ test suites? ran", blob)
     if m:
         p, n = int(m[-1]), int(ran[-1]) if ran else int(m[-1])
         return (f"{p} of {n} of the library's own tests pass on QNX 8.0 (QEMU, x86_64).", "")
+    tap = re.findall(r"TAP_OK (\d+) TAP_NOTOK (\d+)", blob)
+    if tap and int(tap[-1][0]) + int(tap[-1][1]) > 0:
+        ok, bad = int(tap[-1][0]), int(tap[-1][1])
+        names = re.findall(r"^not ok \d+ - (\S+)", blob, re.M)
+        rows = "".join(f"<tr><td><code>{html.escape(n)}</code></td></tr>" for n in dict.fromkeys(names))
+        detail = f"<table><tr><th>Failing test</th></tr>{rows}</table>" if rows else ""
+        return (f"{ok} of {ok + bad} of the library's own tests pass on QNX 8.0 (QEMU, x86_64)" + (f", {bad} fail." if bad else "."), detail)
     res = re.findall(r"^RES (\S+) (-?\d+)", blob, re.M)
     if res:
         last = {}
@@ -153,7 +171,9 @@ def render(run: Path, name: str) -> str:
     commit = (run / "upstream-commit.txt").read_text().strip()[:12] if (run / "upstream-commit.txt").exists() else ""
     verdict, test_detail = _tests(run)
     human = "no human edits" if built else "not finished"
-    lede = (f"Builds on QNX 8.0 after {len(iters)} build{'s' if len(iters) != 1 else ''}, {human}. " if built
+    untouched = built and not any(it.get("edits") for it in iters)
+    lede = ("Builds on QNX 8.0 unmodified; portwright found nothing to change. " if untouched
+            else f"Builds on QNX 8.0 after {len(iters)} build{'s' if len(iters) != 1 else ''}, {human}. " if built
             else f"Still fails to build on QNX 8.0 after {len(iters)} builds. ") + verdict
     parts = [f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
              f"<title>{html.escape(name)} on QNX 8.0: portwright port record</title><style>{CSS}</style></head><body><main>",

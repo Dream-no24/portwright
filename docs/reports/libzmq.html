@@ -1,0 +1,89 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>libzmq on QNX 8.0: portwright port record</title><style>
+:root{--paper:#fff;--ink:#16202a;--muted:#556270;--line:#d8dee4;--err:#b42318;--ok:#1a7f37;--link:#0b5cad;--code:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI","Noto Sans",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 5rem}
+h1{font-size:2.6rem;line-height:1.1;margin:0 0 .75rem;letter-spacing:-.02em}
+h2{font-size:1.45rem;margin:3rem 0 .75rem}
+h3{font-size:1.1rem;margin:2rem 0 .25rem}
+p{margin:.5rem 0}
+.lede{font-size:1.25rem;color:var(--ink);max-width:38rem}
+.meta{color:var(--muted);font-size:.95rem}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--code);padding:1rem;overflow-x:auto;line-height:1.45;margin:.75rem 0}
+.stairs{margin:2rem 0 .5rem}
+.stairs svg{width:100%;height:auto;display:block}
+.stairs figcaption{color:var(--muted);font-size:.95rem}
+ol.iters{list-style:none;padding:0;margin:0}
+ol.iters>li{border-top:1px solid var(--line);padding:1.25rem 0}
+.count{font-weight:700}
+.count.bad{color:var(--err)}.count.good{color:var(--ok)}
+.rule{margin:.75rem 0 0}
+.rule b{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:.92rem}
+ul.files{margin:.4rem 0 0;padding-left:1.2rem;color:var(--muted)}
+.unres{color:var(--err)}
+.d-add{color:var(--ok)}.d-del{color:var(--err)}.d-hunk{color:var(--muted)}.d-file{font-weight:700}
+table{border-collapse:collapse;width:100%;margin:.75rem 0}
+td,th{text-align:left;padding:.4rem .75rem .4rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.9rem}
+.verdict{font-size:1.15rem;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--err)}
+@media (max-width:600px){h1{font-size:2rem}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>libzmq on QNX 8.0</h1><p class='lede'>Builds on QNX 8.0 after 3 builds, no human edits. 106 of 118 test binaries pass on QNX 8.0 (QEMU, x86_64), 9 skip themselves, 3 fail.</p>
+<p class='meta'>Upstream commit 46493370217a, QNX SDP 8.0, x86_64. Patch: 2 files changed, 6 insertions(+).</p>
+<figure class='stairs'><svg viewBox="0 0 640 180" role="img" aria-label="Compiler errors per build: 134, 1, 0"><line x1="28" y1="152" x2="612" y2="152" stroke="#d8dee4"/><path d="M28,28.0 H222.7 V151.1 H417.3 V152.0 H612.0 V152.0" fill="none" stroke="#b42318" stroke-width="4" stroke-linejoin="round"/><text x="32.0" y="20.0" text-anchor="start" font-size="15" fill="#16202a" font-weight="700">134</text><text x="226.7" y="143.1" text-anchor="start" font-size="15" fill="#16202a" font-weight="700">1</text><text x="421.3" y="144.0" text-anchor="start" font-size="15" fill="#16202a" font-weight="700">0</text><text x="608.0" y="144.0" text-anchor="end" font-size="15" fill="#16202a" font-weight="700">clean build</text></svg><figcaption>Compiler errors after each build. Each step down is one round of fixes.</figcaption></figure>
+<h2>What portwright changed, build by build</h2><ol class='iters'>
+<li><h3>Build 1: <span class='count bad'>134 compiler errors</span></h3>
+<div class='rule'><p><b>Model fallback (gemini:gemini-3.6-flash)</b></p><p>No documented rule matched. A language model proposed this edit; it was kept because the next build had fewer errors.</p><ul class='files'><li><code>CMakeLists.txt</code>: LLM-proposed edit</li></ul></div>
+<p class='unres'>Errors no rule explained yet:</p><ul class='files'><li><code>&#x27;::close&#x27; has not been declared; did you mean &#x27;fclose&#x27;?</code></li><li><code>&#x27;::rmdir&#x27; has not been declared</code></li><li><code>&#x27;::unlink&#x27; has not been declared; did you mean &#x27;inline&#x27;?</code></li><li><code>&#x27;IN6_IS_ADDR_MULTICAST&#x27; was not declared in this scope</code></li><li><code>&#x27;IPV6_JOIN_GROUP&#x27; was not declared in this scope; did you mean &#x27;MCAST_JOIN_GROUP&#x27;?</code></li><li><code>&#x27;IPV6_MULTICAST_IF&#x27; was not declared in this scope; did you mean &#x27;IP_MULTICAST_IF&#x27;?</code></li></ul>
+</li>
+<li><h3>Build 2: <span class='count bad'>1 compiler error</span></h3>
+<div class='rule'><p><b>Model fallback (groq:openai/gpt-oss-120b)</b></p><p>No documented rule matched. A language model proposed this edit; it was kept because the next build had fewer errors.</p><ul class='files'><li><code>src/compat.hpp</code>: LLM-proposed edit</li><li><code>src/compat.hpp</code>: LLM-proposed edit</li></ul></div>
+<p class='unres'>Errors no rule explained yet:</p><ul class='files'><li><code>&#x27;size_t strlcpy(char*, const char*, size_t)&#x27; was declared &#x27;extern&#x27; and later &#x27;static&#x27;</code></li></ul>
+</li>
+<li><h3>Build 3: <span class='count good'>builds cleanly</span></h3>
+</li>
+</ol>
+<h2>The patch</h2><p>Every change is guarded so other platforms build exactly as before. File: <code>0001-portwright-auto.patch</code>.</p><pre><span class="d-file">diff --git a/CMakeLists.txt b/CMakeLists.txt</span>
+index ab459c7a..9fe74538 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+<span class="d-hunk">@@ -8,6 +8,10 @@ endif()</span>
+ 
+ project(ZeroMQ)
+ 
+<span class="d-add">+if(CMAKE_SYSTEM_NAME STREQUAL &quot;QNX&quot;)</span>
+<span class="d-add">+  add_definitions(-D_QNX_SOURCE)</span>
+<span class="d-add">+endif()</span>
+<span class="d-add">+</span>
+ include(CheckIncludeFiles)
+ include(CheckCCompilerFlag)
+ include(CheckCXXCompilerFlag)
+<span class="d-file">diff --git a/src/compat.hpp b/src/compat.hpp</span>
+index f9093774..9a283294 100644
+--- a/src/compat.hpp
++++ b/src/compat.hpp
+<span class="d-hunk">@@ -14,6 +14,7 @@</span>
+ #ifdef ZMQ_HAVE_LIBBSD
+ #include &lt;bsd/string.h&gt;
+ #else
+<span class="d-add">+#if !defined(__QNX__)</span>
+ static inline size_t
+ strlcpy (char *dest_, const char *src_, const size_t dest_size_)
+ {
+<span class="d-hunk">@@ -25,6 +26,7 @@ strlcpy (char *dest_, const char *src_, const size_t dest_size_)</span>
+ }
+ #endif
+ #endif
+<span class="d-add">+#endif</span>
+ template &lt;size_t size&gt;
+ static inline int strcpy_s (char (&amp;dest_)[size], const char *const src_)
+ {</pre>
+<h2>The library's own tests on QNX 8.0</h2><p class='verdict bad'>106 of 118 test binaries pass on QNX 8.0 (QEMU, x86_64), 9 skip themselves, 3 fail.</p><table><tr><th>Failing test binary</th><th>Result</th></tr><tr><td><code>test_hwm_pubsub</code></td><td>exit 1</td></tr><tr><td><code>test_reconnect_ivl</code></td><td>exit 1</td></tr><tr><td><code>test_system</code></td><td>exit 1</td></tr></table><p class='meta'>These counts describe the ported library running on QNX. They are not measurements of QNX itself.</p>
+<h2>Reproduce</h2><pre>pip install git+https://github.com/Dream-no24/portwright
+portwright-port libzmq &lt;git-url&gt; &lt;ref&gt;</pre>
+</main></body></html>

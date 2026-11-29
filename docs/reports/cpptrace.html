@@ -1,0 +1,295 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>cpptrace on QNX 8.0: portwright port record</title><style>
+:root{--paper:#fff;--ink:#16202a;--muted:#556270;--line:#d8dee4;--err:#b42318;--ok:#1a7f37;--link:#0b5cad;--code:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI","Noto Sans",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 5rem}
+h1{font-size:2.6rem;line-height:1.1;margin:0 0 .75rem;letter-spacing:-.02em}
+h2{font-size:1.45rem;margin:3rem 0 .75rem}
+h3{font-size:1.1rem;margin:2rem 0 .25rem}
+p{margin:.5rem 0}
+.lede{font-size:1.25rem;color:var(--ink);max-width:38rem}
+.meta{color:var(--muted);font-size:.95rem}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
+pre{background:var(--code);padding:1rem;overflow-x:auto;line-height:1.45;margin:.75rem 0}
+.stairs{margin:2rem 0 .5rem}
+.stairs svg{width:100%;height:auto;display:block}
+.stairs figcaption{color:var(--muted);font-size:.95rem}
+ol.iters{list-style:none;padding:0;margin:0}
+ol.iters>li{border-top:1px solid var(--line);padding:1.25rem 0}
+.count{font-weight:700}
+.count.bad{color:var(--err)}.count.good{color:var(--ok)}
+.rule{margin:.75rem 0 0}
+.rule b{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:.92rem}
+ul.files{margin:.4rem 0 0;padding-left:1.2rem;color:var(--muted)}
+.unres{color:var(--err)}
+.d-add{color:var(--ok)}.d-del{color:var(--err)}.d-hunk{color:var(--muted)}.d-file{font-weight:700}
+table{border-collapse:collapse;width:100%;margin:.75rem 0}
+td,th{text-align:left;padding:.4rem .75rem .4rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.9rem}
+.verdict{font-size:1.15rem;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--err)}
+@media (max-width:600px){h1{font-size:2rem}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>cpptrace on QNX 8.0</h1><p class='lede'>Builds on QNX 8.0 after 3 builds, no human edits. 155 of 155 of the library&#x27;s own tests pass on QNX 8.0 (QEMU, x86_64).</p>
+<p class='meta'>Upstream commit , QNX SDP 8.0, x86_64. Patch: 9 files changed, 104 insertions(+), 5 deletions(-).</p>
+<figure class='stairs'><svg viewBox="0 0 640 180" role="img" aria-label="Compiler errors per build: 15, 2, 0"><line x1="28" y1="152" x2="612" y2="152" stroke="#d8dee4"/><path d="M28,28.0 H222.7 V135.5 H417.3 V152.0 H612.0 V152.0" fill="none" stroke="#b42318" stroke-width="4" stroke-linejoin="round"/><text x="32.0" y="20.0" text-anchor="start" font-size="15" fill="#16202a" font-weight="700">15</text><text x="226.7" y="127.5" text-anchor="start" font-size="15" fill="#16202a" font-weight="700">2</text><text x="421.3" y="144.0" text-anchor="start" font-size="15" fill="#16202a" font-weight="700">0</text><text x="608.0" y="144.0" text-anchor="end" font-size="15" fill="#16202a" font-weight="700">clean build</text></svg><figcaption>Compiler errors after each build. Each step down is one round of fixes.</figcaption></figure>
+<h2>What portwright changed, build by build</h2><ol class='iters'>
+<li><h3>Build 1: <span class='count bad'>15 compiler errors</span></h3>
+<div class='rule'><p><b>qnx-unexpected-platform</b></p><p>Many projects whitelist __linux__/__APPLE__/_WIN32. QNX defines __QNX__ (and __QNXNTO__); it is ELF + POSIX, so most Linux code paths apply once Linux-only APIs are handled. <a href='https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html'>QNX documentation</a></p><ul class='files'><li><code>src/platform/platform.hpp</code>: treat __QNX__ like __linux (ELF + POSIX) in the platform switch</li></ul></div>
+<div class='rule'><p><b>qnx-unwind-gnu-source</b></p><p>QNX SDP 8.0&#x27;s &lt;unwind.h&gt; only declares _Unwind_Backtrace and _Unwind_Trace_Fn when _GNU_SOURCE is defined, so code (and CMake feature checks) that works on glibc fails. <a href='https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/l/libunwind-nto.html'>QNX documentation</a></p><ul class='files'><li><code>cmake/has_unwind.cpp</code>: define _GNU_SOURCE before &lt;unwind.h&gt; on QNX</li><li><code>src/unwind/unwind_with_unwind.cpp</code>: define _GNU_SOURCE before &lt;unwind.h&gt; on QNX</li></ul></div>
+<div class='rule'><p><b>qnx-proc-self-exe</b></p><p>QNX has no /proc/self/exe symlink. /proc/&lt;pid&gt;/exefile is a regular file whose content is the executable path, so readlink() fails and the code must read() it. <a href='https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_proc_filesystem.html'>QNX documentation</a></p><ul class='files'><li><code>src/binary/object.cpp</code>: read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX</li><li><code>src/binary/safe_dl.cpp</code>: read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX</li><li><code>src/platform/program_name.hpp</code>: read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX</li></ul></div>
+<div class='rule'><p><b>qnx-proc-self-maps</b></p><p>Linux exposes process memory mappings as text in /proc/self/maps, which does not exist on QNX Neutrino. QNX 8.0 exposes /proc/&lt;pid&gt;/pmap and /proc/&lt;pid&gt;/mappings as CSV text with a header line (pmap: vaddr,size,flags,prot,maxprot,...,object_name; prot bits 1=read 2=write 4=exec, observed on target). devctl(DCMD_PROC_MAPINFO) on /proc/&lt;pid&gt;/as is the binary alternative. <a href='https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_proc_filesystem.html'>QNX documentation</a></p><ul class='files'><li><code>src/platform/memory_mapping.cpp</code>: generate Linux-format maps from /proc/self/pmap on QNX</li></ul></div>
+</li>
+<li><h3>Build 2: <span class='count bad'>2 compiler errors</span></h3>
+<div class='rule'><p><b>qnx-elf-h-location</b></p><p>QNX 8.0 ships ELF definitions in &lt;sys/elf.h&gt; (plus sys/elftypes.h, sys/elf_nto.h); &lt;elf.h&gt; is missing. <a href='https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html'>QNX documentation</a></p><ul class='files'><li><code>src/binary/elf.cpp</code>: use &lt;sys/elf.h&gt; on QNX instead of &lt;elf.h&gt;</li></ul></div>
+<div class='rule'><p><b>qnx-link-h-location</b></p><p>On QNX 8.0, dl_iterate_phdr() and struct dl_phdr_info are declared in &lt;sys/link.h&gt;; there is no top-level &lt;link.h&gt; as on glibc. <a href='https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/dl_iterate_phdr.html'>QNX documentation</a></p><ul class='files'><li><code>cmake/has_dladdr1.cpp</code>: use &lt;sys/link.h&gt; on QNX instead of &lt;link.h&gt;</li><li><code>src/binary/object.cpp</code>: use &lt;sys/link.h&gt; on QNX instead of &lt;link.h&gt;</li><li><code>src/binary/safe_dl.cpp</code>: use &lt;sys/link.h&gt; on QNX instead of &lt;link.h&gt;</li></ul></div>
+</li>
+<li><h3>Build 3: <span class='count good'>builds cleanly</span></h3>
+</li>
+</ol>
+<h2>The patch</h2><p>Every change is guarded so other platforms build exactly as before. File: <code>0001-portwright-auto.patch</code>.</p><pre><span class="d-file">diff --git a/cmake/has_dladdr1.cpp b/cmake/has_dladdr1.cpp</span>
+index fd069a5..7be1100 100644
+--- a/cmake/has_dladdr1.cpp
++++ b/cmake/has_dladdr1.cpp
+<span class="d-hunk">@@ -1,5 +1,9 @@</span>
+ #include &lt;dlfcn.h&gt;
+<span class="d-add">+#if defined(__QNX__)</span>
+<span class="d-add">+#include &lt;sys/link.h&gt;</span>
+<span class="d-add">+#else</span>
+ #include &lt;link.h&gt;
+<span class="d-add">+#endif</span>
+ 
+ int main() {
+     Dl_info info;
+<span class="d-file">diff --git a/cmake/has_unwind.cpp b/cmake/has_unwind.cpp</span>
+index 503e306..8416e4a 100644
+--- a/cmake/has_unwind.cpp
++++ b/cmake/has_unwind.cpp
+<span class="d-hunk">@@ -1,3 +1,7 @@</span>
+<span class="d-add">+#if defined(__QNX__) &amp;&amp; !defined(_GNU_SOURCE)</span>
+<span class="d-add">+// QNX SDP 8.0 &lt;unwind.h&gt; declares _Unwind_Backtrace only under _GNU_SOURCE (portwright: qnx-unwind-gnu-source)</span>
+<span class="d-add">+#define _GNU_SOURCE</span>
+<span class="d-add">+#endif</span>
+ #include &lt;cstdint&gt;
+ 
+ #include &lt;unwind.h&gt;
+<span class="d-file">diff --git a/src/binary/elf.cpp b/src/binary/elf.cpp</span>
+index 655fa9f..0687536 100644
+--- a/src/binary/elf.cpp
++++ b/src/binary/elf.cpp
+<span class="d-hunk">@@ -17,7 +17,11 @@</span>
+ #include &lt;type_traits&gt;
+ #include &lt;unordered_map&gt;
+ 
+<span class="d-add">+#if defined(__QNX__)</span>
+<span class="d-add">+#include &lt;sys/elf.h&gt;</span>
+<span class="d-add">+#else</span>
+ #include &lt;elf.h&gt;
+<span class="d-add">+#endif</span>
+ 
+ CPPTRACE_BEGIN_NAMESPACE
+ namespace detail {
+<span class="d-file">diff --git a/src/binary/object.cpp b/src/binary/object.cpp</span>
+index 55a53d5..6d65330 100644
+--- a/src/binary/object.cpp
++++ b/src/binary/object.cpp
+<span class="d-hunk">@@ -15,13 +15,32 @@</span>
+  #include &lt;unistd.h&gt;
+  #include &lt;dlfcn.h&gt;
+  #if IS_LINUX
+<span class="d-add">+  #if defined(__QNX__)</span>
+<span class="d-add">+  #include &lt;sys/link.h&gt;</span>
+<span class="d-add">+  #else</span>
+   #include &lt;link.h&gt; // needed for dladdr1&#x27;s link_map info
+<span class="d-add">+  #endif</span>
+  #endif
+ #elif IS_WINDOWS
+  #ifndef WIN32_LEAN_AND_MEAN
+   #define WIN32_LEAN_AND_MEAN
+  #endif
+  #include &lt;windows.h&gt;
+<span class="d-add">+#if defined(__QNX__)</span>
+<span class="d-add">+// portwright (qnx-proc-self-exe): QNX has no /proc/self/exe symlink; /proc/self/exefile holds the path as text</span>
+<span class="d-add">+#include &lt;stdio.h&gt;</span>
+<span class="d-add">+#include &lt;sys/types.h&gt;</span>
+<span class="d-add">+static inline ssize_t portwright_readlink_self_exe(char* buf, size_t n) {</span>
+<span class="d-add">+    FILE* f = fopen(&quot;/proc/self/exefile&quot;, &quot;r&quot;);</span>
+<span class="d-add">+    if(!f) return -1;</span>
+<span class="d-add">+    size_t r = fread(buf, 1, n, f);</span>
+<span class="d-add">+    fclose(f);</span>
+<span class="d-add">+    while(r &gt; 0 &amp;&amp; (buf[r - 1] == &#x27;\n&#x27; || buf[r - 1] == &#x27;\0&#x27;)) r--;</span>
+<span class="d-add">+    return r &gt; 0 ? (ssize_t)r : -1;</span>
+<span class="d-add">+}</span>
+<span class="d-add">+#else</span>
+<span class="d-add">+#define portwright_readlink_self_exe(b, n) readlink(&quot;/proc/self/exe&quot;, (b), (n))</span>
+<span class="d-add">+#endif</span>
+ #endif
+ 
+ CPPTRACE_BEGIN_NAMESPACE
+<span class="d-hunk">@@ -35,7 +54,7 @@ namespace detail {</span>
+             // empty l_name, this means it&#x27;s the currently running executable
+             // TODO: Caching and proper handling
+             char buffer[CPPTRACE_PATH_MAX + 1]{};
+<span class="d-del">-            auto res = readlink(&quot;/proc/self/exe&quot;, buffer, CPPTRACE_PATH_MAX);</span>
+<span class="d-add">+            auto res = portwright_readlink_self_exe( buffer, CPPTRACE_PATH_MAX);</span>
+             if(res == -1) {
+                 return &quot;&quot;; // TODO
+             } else {
+<span class="d-file">diff --git a/src/binary/safe_dl.cpp b/src/binary/safe_dl.cpp</span>
+index 0ccfd78..c10df73 100644
+--- a/src/binary/safe_dl.cpp
++++ b/src/binary/safe_dl.cpp
+<span class="d-hunk">@@ -14,7 +14,26 @@</span>
+ #if IS_LINUX || IS_APPLE
+  #include &lt;unistd.h&gt;
+  #include &lt;dlfcn.h&gt;
+<span class="d-add">+ #if defined(__QNX__)</span>
+<span class="d-add">+ #include &lt;sys/link.h&gt;</span>
+<span class="d-add">+ #else</span>
+  #include &lt;link.h&gt;
+<span class="d-add">+ #endif</span>
+<span class="d-add">+#if defined(__QNX__)</span>
+<span class="d-add">+// portwright (qnx-proc-self-exe): QNX has no /proc/self/exe symlink; /proc/self/exefile holds the path as text</span>
+<span class="d-add">+#include &lt;stdio.h&gt;</span>
+<span class="d-add">+#include &lt;sys/types.h&gt;</span>
+<span class="d-add">+static inline ssize_t portwright_readlink_self_exe(char* buf, size_t n) {</span>
+<span class="d-add">+    FILE* f = fopen(&quot;/proc/self/exefile&quot;, &quot;r&quot;);</span>
+<span class="d-add">+    if(!f) return -1;</span>
+<span class="d-add">+    size_t r = fread(buf, 1, n, f);</span>
+<span class="d-add">+    fclose(f);</span>
+<span class="d-add">+    while(r &gt; 0 &amp;&amp; (buf[r - 1] == &#x27;\n&#x27; || buf[r - 1] == &#x27;\0&#x27;)) r--;</span>
+<span class="d-add">+    return r &gt; 0 ? (ssize_t)r : -1;</span>
+<span class="d-add">+}</span>
+<span class="d-add">+#else</span>
+<span class="d-add">+#define portwright_readlink_self_exe(b, n) readlink(&quot;/proc/self/exe&quot;, (b), (n))</span>
+<span class="d-add">+#endif</span>
+ #endif
+ 
+ CPPTRACE_BEGIN_NAMESPACE
+<span class="d-hunk">@@ -35,7 +54,7 @@ namespace detail {</span>
+                 // empty l_name, this means it&#x27;s the currently running executable
+                 memset(out-&gt;object_path, 0, CPPTRACE_PATH_MAX + 1);
+                 // signal-safe
+<span class="d-del">-                auto res = readlink(&quot;/proc/self/exe&quot;, out-&gt;object_path, CPPTRACE_PATH_MAX);</span>
+<span class="d-add">+                auto res = portwright_readlink_self_exe( out-&gt;object_path, CPPTRACE_PATH_MAX);</span>
+                 if(res == -1) {
+                     // error handling?
+                 }
+<span class="d-file">diff --git a/src/platform/memory_mapping.cpp b/src/platform/memory_mapping.cpp</span>
+index e0b092a..6d81524 100644
+--- a/src/platform/memory_mapping.cpp
++++ b/src/platform/memory_mapping.cpp
+<span class="d-hunk">@@ -21,6 +21,36 @@</span>
+  #else
+   #include &lt;fstream&gt;
+   #include &lt;ios&gt;
+<span class="d-add">+#if defined(__QNX__)</span>
+<span class="d-add">+// portwright (qnx-proc-self-maps): QNX has no /proc/self/maps; build a Linux-format copy from /proc/self/pmap (CSV)</span>
+<span class="d-add">+#include &lt;stdio.h&gt;</span>
+<span class="d-add">+#include &lt;stdlib.h&gt;</span>
+<span class="d-add">+#include &lt;string.h&gt;</span>
+<span class="d-add">+#include &lt;unistd.h&gt;</span>
+<span class="d-add">+static inline const char* portwright_proc_self_maps(void) {</span>
+<span class="d-add">+    static char path[64];</span>
+<span class="d-add">+    snprintf(path, sizeof(path), &quot;/tmp/portwright-maps-%d&quot;, (int)getpid());</span>
+<span class="d-add">+    FILE* in = fopen(&quot;/proc/self/pmap&quot;, &quot;r&quot;);</span>
+<span class="d-add">+    FILE* out = fopen(path, &quot;w&quot;);</span>
+<span class="d-add">+    if(!in || !out) { if(in) fclose(in); if(out) fclose(out); return &quot;/proc/self/pmap&quot;; }</span>
+<span class="d-add">+    char line[1024];</span>
+<span class="d-add">+    if(fgets(line, sizeof(line), in)) { /* header */ }</span>
+<span class="d-add">+    while(fgets(line, sizeof(line), in)) {</span>
+<span class="d-add">+        unsigned long long f[4] = {0, 0, 0, 0};</span>
+<span class="d-add">+        char* p = line;</span>
+<span class="d-add">+        for(int i = 0; i &lt; 4 &amp;&amp; p; i++) { f[i] = strtoull(p, NULL, 16); p = strchr(p, &#x27;,&#x27;); if(p) p++; }</span>
+<span class="d-add">+        char* name = strrchr(line, &#x27;,&#x27;);</span>
+<span class="d-add">+        name = name ? name + 1 : (char*)&quot;&quot;;</span>
+<span class="d-add">+        name[strcspn(name, &quot;\r\n&quot;)] = 0;</span>
+<span class="d-add">+        fprintf(out, &quot;%llx-%llx %c%c%cp 00000000 00:00 0 %s\n&quot;, f[0], f[0] + f[1],</span>
+<span class="d-add">+                (f[3] &amp; 1) ? &#x27;r&#x27; : &#x27;-&#x27;, (f[3] &amp; 2) ? &#x27;w&#x27; : &#x27;-&#x27;, (f[3] &amp; 4) ? &#x27;x&#x27; : &#x27;-&#x27;, name);</span>
+<span class="d-add">+    }</span>
+<span class="d-add">+    fclose(in); fclose(out);</span>
+<span class="d-add">+    return path;</span>
+<span class="d-add">+}</span>
+<span class="d-add">+#else</span>
+<span class="d-add">+#define portwright_proc_self_maps() &quot;/proc/self/maps&quot;</span>
+<span class="d-add">+#endif</span>
+  #endif
+ #endif
+ 
+<span class="d-hunk">@@ -180,7 +210,7 @@ namespace detail {</span>
+ 
+     // returns a vector or nullopt if a tear is detected
+     optional&lt;std::vector&lt;address_range&gt;&gt; try_load_mapped_region_info() {
+<span class="d-del">-        std::ifstream stream(&quot;/proc/self/maps&quot;);</span>
+<span class="d-add">+        std::ifstream stream(portwright_proc_self_maps());</span>
+         stream&gt;&gt;std::hex;
+         std::vector&lt;address_range&gt; ranges;
+         while(auto entry = read_map_entry(stream)) {
+<span class="d-file">diff --git a/src/platform/platform.hpp b/src/platform/platform.hpp</span>
+index 89206e8..efae7f4 100644
+--- a/src/platform/platform.hpp
++++ b/src/platform/platform.hpp
+<span class="d-hunk">@@ -8,7 +8,7 @@</span>
+ #if defined(_WIN32)
+  #undef IS_WINDOWS
+  #define IS_WINDOWS 1
+<span class="d-del">-#elif defined(__linux)</span>
+<span class="d-add">+#elif defined(__linux) || defined(__QNX__)</span>
+  #undef IS_LINUX
+  #define IS_LINUX 1
+ #elif defined(__APPLE__)
+<span class="d-file">diff --git a/src/platform/program_name.hpp b/src/platform/program_name.hpp</span>
+index 769d13b..877191c 100644
+--- a/src/platform/program_name.hpp
++++ b/src/platform/program_name.hpp
+<span class="d-hunk">@@ -70,6 +70,21 @@ CPPTRACE_END_NAMESPACE</span>
+ 
+ #include &lt;sys/types.h&gt;
+ #include &lt;unistd.h&gt;
+<span class="d-add">+#if defined(__QNX__)</span>
+<span class="d-add">+// portwright (qnx-proc-self-exe): QNX has no /proc/self/exe symlink; /proc/self/exefile holds the path as text</span>
+<span class="d-add">+#include &lt;stdio.h&gt;</span>
+<span class="d-add">+#include &lt;sys/types.h&gt;</span>
+<span class="d-add">+static inline ssize_t portwright_readlink_self_exe(char* buf, size_t n) {</span>
+<span class="d-add">+    FILE* f = fopen(&quot;/proc/self/exefile&quot;, &quot;r&quot;);</span>
+<span class="d-add">+    if(!f) return -1;</span>
+<span class="d-add">+    size_t r = fread(buf, 1, n, f);</span>
+<span class="d-add">+    fclose(f);</span>
+<span class="d-add">+    while(r &gt; 0 &amp;&amp; (buf[r - 1] == &#x27;\n&#x27; || buf[r - 1] == &#x27;\0&#x27;)) r--;</span>
+<span class="d-add">+    return r &gt; 0 ? (ssize_t)r : -1;</span>
+<span class="d-add">+}</span>
+<span class="d-add">+#else</span>
+<span class="d-add">+#define portwright_readlink_self_exe(b, n) readlink(&quot;/proc/self/exe&quot;, (b), (n))</span>
+<span class="d-add">+#endif</span>
+ 
+ #define CPPTRACE_MAX_PATH CPPTRACE_PATH_MAX
+ 
+<span class="d-hunk">@@ -84,7 +99,7 @@ namespace detail {</span>
+         if(!did_init) {
+             did_init = true;
+             char buffer[CPPTRACE_PATH_MAX + 1];
+<span class="d-del">-            const ssize_t size = readlink(&quot;/proc/self/exe&quot;, buffer, CPPTRACE_PATH_MAX);</span>
+<span class="d-add">+            const ssize_t size = portwright_readlink_self_exe( buffer, CPPTRACE_PATH_MAX);</span>
+             if(size == -1) {
+                 return nullptr;
+             }
+<span class="d-file">diff --git a/src/unwind/unwind_with_unwind.cpp b/src/unwind/unwind_with_unwind.cpp</span>
+index fddae8e..11dbe4c 100644
+--- a/src/unwind/unwind_with_unwind.cpp
++++ b/src/unwind/unwind_with_unwind.cpp
+<span class="d-hunk">@@ -1,4 +1,8 @@</span>
+ #ifdef CPPTRACE_UNWIND_WITH_UNWIND
+<span class="d-add">+#if defined(__QNX__) &amp;&amp; !defined(_GNU_SOURCE)</span>
+<span class="d-add">+// QNX SDP 8.0 &lt;unwind.h&gt; declares _Unwind_Backtrace only under _GNU_SOURCE (portwright: qnx-unwind-gnu-source)</span>
+<span class="d-add">+#define _GNU_SOURCE</span>
+<span class="d-add">+#endif</span>
+ 
+ #include &quot;unwind/unwind.hpp&quot;
+ #include &quot;utils/common.hpp&quot;</pre>
+<h2>The library's own tests on QNX 8.0</h2><p class='verdict ok'>155 of 155 of the library&#x27;s own tests pass on QNX 8.0 (QEMU, x86_64).</p><p class='meta'>These counts describe the ported library running on QNX. They are not measurements of QNX itself.</p>
+<h2>Reproduce</h2><pre>pip install git+https://github.com/Dream-no24/portwright
+portwright-port cpptrace &lt;git-url&gt; &lt;ref&gt;</pre>
+</main></body></html>
