@@ -1,0 +1,20 @@
+name: action self-test (paho.mqtt.c on QNX 8.0)
+on: workflow_dispatch
+jobs:
+  qnx:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: eclipse-paho/paho.mqtt.c
+          ref: v1.3.16
+      - uses: actions/checkout@v4
+        with:
+          path: .portwright
+      - id: pw
+        uses: ./.portwright
+        with:
+          qnx-user: ${{ secrets.QNX_USER }}
+          qnx-password: ${{ secrets.QNX_PASSWORD }}
+          cmake-args: -DPAHO_WITH_SSL=OFF -DPAHO_BUILD_SAMPLES=ON
+      - run: echo "builds=${{ steps.pw.outputs.builds }} patch=${{ steps.pw.outputs.patch }}"
