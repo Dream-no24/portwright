@@ -1,1 +1,1 @@
-./yaml-cpp-tests > /tmp/t/yaml-cpp-tests.out 2>&1; echo RES yaml-cpp-tests $?; tail -3 /tmp/t/yaml-cpp-tests.out
+LD_LIBRARY_PATH=/tmp/t  ./yaml-cpp-tests  > /tmp/t/yaml-cpp-tests.out 2>&1; echo RES yaml-cpp-tests $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/yaml-cpp-tests.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/yaml-cpp-tests.out
