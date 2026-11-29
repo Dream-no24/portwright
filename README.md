@@ -30,6 +30,8 @@ Open issues and environment-only failures are listed in `docs/RESULTS.md`.
 Every number links to a log in `logs/`. Details: `targets/ports/*/PORT_STATUS.md`, `docs/CPPTRACE_HUMAN_VS_AUTO.md`,
 `docs/LLM_FALLBACK_RESULT.md`.
 
+**Scale-out:** 10 popular C/C++ libraries, 10 / 10 build for QNX 8.0 with no human edits, 3 pass all of their own tests on QNX, 6 pass most, 1 untested. Full table with every failure listed: [docs/RESULTS10.md](docs/RESULTS10.md).
+
 ## Upstream status
 
 - cpptrace: [jeremy-rifkin/cpptrace#340](https://github.com/jeremy-rifkin/cpptrace/pull/340), a hand-minimized version of the port (7 files, +71/-2), closes the "Are we gonna support qnx?" issue #235.
