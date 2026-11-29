@@ -1,0 +1,2 @@
+bin/c-test
+bin/enforce-checks-test

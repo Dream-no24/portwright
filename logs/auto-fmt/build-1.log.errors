@@ -1,0 +1,30 @@
+     19 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: gmock-gtest-all.cc:(.text+0xbc0e): undefined reference to `regfree'
+     19 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: gmock-gtest-all.cc:(.text+0x2b0d3): undefined reference to `regcomp'
+     19 gmock-gtest-all.cc:(.text+0xbcb8): undefined reference to `regexec'
+     19 gmock-gtest-all.cc:(.text+0xbc58): undefined reference to `regexec'
+     19 gmock-gtest-all.cc:(.text+0xbc05): undefined reference to `regfree'
+     19 gmock-gtest-all.cc:(.text+0x2b0ae): undefined reference to `regcomp'
+      1 FAILED: bin/xchar-test 
+      1 FAILED: bin/unicode-test 
+      1 FAILED: bin/std-test 
+      1 FAILED: bin/scan-test 
+      1 FAILED: bin/ranges-test 
+      1 FAILED: bin/printf-test 
+      1 FAILED: bin/posix-mock-test 
+      1 FAILED: bin/ostream-test 
+      1 FAILED: bin/os-test 
+      1 FAILED: bin/no-builtin-types-test 
+      1 FAILED: bin/gtest-extra-test 
+      1 FAILED: bin/format-test 
+      1 FAILED: bin/format-impl-test 
+      1 FAILED: bin/compile-test 
+      1 FAILED: bin/color-test 
+      1 FAILED: bin/chrono-test 
+      1 FAILED: bin/base-test 
+      1 FAILED: bin/assert-test 
+      1 FAILED: bin/args-test 
+gmock-gtest-all.cc:(.text+0xbcb8): undefined reference to `regexec'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test/gtest/libgtest.a(gmock-gtest-all.cc.o): in function `testing::internal::RE::Init(char const*)':
+gmock-gtest-all.cc:(.text+0x2b0ae): undefined reference to `regcomp'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: gmock-gtest-all.cc:(.text+0x2b0d3): undefined reference to `regcomp'
+ninja: build stopped: cannot make progress due to previous errors.

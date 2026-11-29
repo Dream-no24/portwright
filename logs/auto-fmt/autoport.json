@@ -1,0 +1,21 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 266.9,
+      "errors": 5,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "undefined reference to `regcomp'",
+        "undefined reference to `regexec'",
+        "undefined reference to `regfree'"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": []
+}

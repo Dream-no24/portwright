@@ -1,0 +1,2 @@
+./c-test > /tmp/t/c-test.out 2>&1; echo RES c-test $?; tail -3 /tmp/t/c-test.out
+./enforce-checks-test > /tmp/t/enforce-checks-test.out 2>&1; echo RES enforce-checks-test $?; tail -3 /tmp/t/enforce-checks-test.out
