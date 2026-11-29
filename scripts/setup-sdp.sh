@@ -22,6 +22,8 @@ fi
 CLT="$HOME/qnx/qnxsoftwarecenter/qnxsoftwarecenter_clt"
 echo "[2/3] installing QNX SDP 8.0 baseline into $DEST"
 "$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -syncLicenseKeys || true
+# A new host must activate the license once (counts as one activation of your license; see README > GitHub Action).
+[ -n "${QNX_LICENSE_KEY:-}" ] && "$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -activateLicenseKey "$QNX_LICENSE_KEY" >/dev/null
 "$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -cleanInstall -mirrorBaseline qnx800 -installBaseline com.qnx.qnx800 -destination "$DEST"
 echo "[3/3] done. Next: source $DEST/qnxsdp-env.sh && qcc -V"
 du -sh "$DEST" || true

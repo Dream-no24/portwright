@@ -11,6 +11,10 @@ inputs:
   qnx-password:
     description: myQNX password (secret).
     required: true
+  qnx-license-key:
+    description: Your QNX SDP 8.0 license key (secret). Needed the first time a new runner installs the SDP; each activation counts against your license, so keep the cache warm.
+    required: false
+    default: ""
   cmake-args:
     description: Extra CMake arguments for the QNX build.
     default: ""
@@ -34,7 +38,9 @@ runs:
       id: cache
       uses: actions/cache@v4
       with:
-        path: ~/qnx800
+        path: |
+          ~/qnx800
+          ~/.qnx/license
         key: qnx-sdp-800-${{ runner.os }}-${{ runner.arch }}
     - name: Install QNX SDP 8.0
       if: steps.cache.outputs.cache-hit != 'true'
@@ -42,6 +48,7 @@ runs:
       env:
         QNX_USER: ${{ inputs.qnx-user }}
         QNX_PASSWORD: ${{ inputs.qnx-password }}
+        QNX_LICENSE_KEY: ${{ inputs.qnx-license-key }}
       run: bash "${{ github.action_path }}/scripts/setup-sdp.sh"
     - name: Install portwright
       shell: bash
