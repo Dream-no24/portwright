@@ -1,2 +1,124 @@
+# LD_LIBRARY_PATH=/tmp/t  ./args-test  > /tmp/t/args-test.out 2>&1; echo RES args-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/args-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/args-test.out; echo __PW_DONE_""1__ rc=$?
+RES args-test 0
+[==========] 13 tests from 1 test suite ran.
+[  PASSED  ] 13 tests.
+[==========] 13 tests from 1 test suite ran.
+[  PASSED  ] 13 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./assert-test  > /tmp/t/assert-test.out 2>&1; echo RES assert-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/assert-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/assert-test.out; echo __PW_DONE_""2__ rc=$?
+RES assert-test 0
+[==========] 2 tests from 1 test suite ran.
+[  PASSED  ] 2 tests.
+[==========] 2 tests from 1 test suite ran.
+[  PASSED  ] 2 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./base-test  > /tmp/t/base-test.out 2>&1; echo RES base-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/base-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/base-test.out; echo __PW_DONE_""3__ rc=$?
+RES base-test 0
+[==========] 59 tests from 18 test suites ran.
+[  PASSED  ] 59 tests.
+[==========] 59 tests from 18 test suites ran.
+[  PASSED  ] 59 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./chrono-test  > /tmp/t/chrono-test.out 2>&1; echo RES chrono-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/chrono-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/chrono-test.out; echo __PW_DONE_""4__ rc=$?
+RES chrono-test 0
+[==========] 35 tests from 1 test suite ran.
+[  PASSED  ] 35 tests.
+[==========] 35 tests from 1 test suite ran.
+[  PASSED  ] 35 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./color-test  > /tmp/t/color-test.out 2>&1; echo RES color-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/color-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/color-test.out; echo __PW_DONE_""5__ rc=$?
+RES color-test 0
+[==========] 5 tests from 1 test suite ran.
+[  PASSED  ] 5 tests.
+[==========] 5 tests from 1 test suite ran.
+[  PASSED  ] 5 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./compile-test  > /tmp/t/compile-test.out 2>&1; echo RES compile-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/compile-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/compile-test.out; echo __PW_DONE_""6__ rc=$?
+RES compile-test 0
+[==========] 18 tests from 1 test suite ran.
+[  PASSED  ] 18 tests.
+[==========] 18 tests from 1 test suite ran.
+[  PASSED  ] 18 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./c-test  > /tmp/t/c-test.out 2>&1; echo RES c-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/c-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/c-test.out; echo __PW_DONE_""7__ rc=$?
 RES c-test 0
+# LD_LIBRARY_PATH=/tmp/t  ./enforce-checks-test  > /tmp/t/enforce-checks-test.out 2>&1; echo RES enforce-checks-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/enforce-checks-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/enforce-checks-test.out; echo __PW_DONE_""8__ rc=$?
 RES enforce-checks-test 0
+# LD_LIBRARY_PATH=/tmp/t  ./format-impl-test  > /tmp/t/format-impl-test.out 2>&1; echo RES format-impl-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/format-impl-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/format-impl-test.out; echo __PW_DONE_""9__ rc=$?
+RES format-impl-test 0
+[==========] 26 tests from 4 test suites ran.
+[  PASSED  ] 26 tests.
+[==========] 26 tests from 4 test suites ran.
+[  PASSED  ] 26 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./format-test  > /tmp/t/format-test.out 2>&1; echo RES format-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/format-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/format-test.out; echo __PW_DONE_""10__ rc=$?
+RES format-test 0
+[==========] 137 tests from 7 test suites ran.
+[  PASSED  ] 137 tests.
+[==========] 137 tests from 7 test suites ran.
+[  PASSED  ] 137 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./gtest-extra-test  > /tmp/t/gtest-extra-test.out 2>&1; echo RES gtest-extra-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/gtest-extra-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/gtest-extra-test.out; echo __PW_DONE_""11__ rc=$?
+RES gtest-extra-test 0
+[==========] 23 tests from 3 test suites ran.
+[  PASSED  ] 23 tests.
+[==========] 23 tests from 3 test suites ran.
+[  PASSED  ] 23 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./no-builtin-types-test  > /tmp/t/no-builtin-types-test.out 2>&1; echo RES no-builtin-types-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/no-builtin-types-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/no-builtin-types-test.out; echo __PW_DONE_""12__ rc=$?
+RES no-builtin-types-test 0
+[==========] 3 tests from 1 test suite ran.
+[  PASSED  ] 3 tests.
+[==========] 3 tests from 1 test suite ran.
+[  PASSED  ] 3 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./os-test  > /tmp/t/os-test.out 2>&1; echo RES os-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/os-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/os-test.out; echo __PW_DONE_""13__ rc=$?
+RES os-test 0
+[==========] 47 tests from 3 test suites ran.
+[  PASSED  ] 47 tests.
+[==========] 47 tests from 3 test suites ran.
+[  PASSED  ] 47 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./ostream-test  > /tmp/t/ostream-test.out 2>&1; echo RES ostream-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/ostream-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/ostream-test.out; echo __PW_DONE_""14__ rc=$?
+RES ostream-test 0
+[==========] 19 tests from 1 test suite ran.
+[  PASSED  ] 19 tests.
+[==========] 19 tests from 1 test suite ran.
+[  PASSED  ] 19 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./posix-mock-test  > /tmp/t/posix-mock-test.out 2>&1; echo RES posix-mock-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/posix-mock-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/posix-mock-test.out; echo __PW_DONE_""15__ rc=$?
+RES posix-mock-test 0
+[==========] 18 tests from 4 test suites ran.
+[  PASSED  ] 18 tests.
+[==========] 18 tests from 4 test suites ran.
+[  PASSED  ] 18 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./printf-test  > /tmp/t/printf-test.out 2>&1; echo RES printf-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/printf-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/printf-test.out; echo __PW_DONE_""16__ rc=$?
+RES printf-test 1
+[  FAILED  ] printf_test.float_precision
+[  FAILED  ] printf_test.float
+[==========] 42 tests from 1 test suite ran.
+[  PASSED  ] 40 tests.
+[  FAILED  ] 2 tests, listed below:
+[  FAILED  ] printf_test.float_precision
+[  FAILED  ] printf_test.float
+ 2 FAILED TESTS
+[  FAILED  ] printf_test.float
+ 2 FAILED TESTS
+# LD_LIBRARY_PATH=/tmp/t  ./ranges-test  > /tmp/t/ranges-test.out 2>&1; echo RES ranges-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/ranges-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/ranges-test.out; echo __PW_DONE_""17__ rc=$?
+RES ranges-test 0
+[==========] 40 tests from 2 test suites ran.
+[  PASSED  ] 40 tests.
+[==========] 40 tests from 2 test suites ran.
+[  PASSED  ] 40 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./scan-test  > /tmp/t/scan-test.out 2>&1; echo RES scan-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/scan-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/scan-test.out; echo __PW_DONE_""18__ rc=$?
+RES scan-test 0
+[==========] 17 tests from 1 test suite ran.
+[  PASSED  ] 17 tests.
+[==========] 17 tests from 1 test suite ran.
+[  PASSED  ] 17 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./std-test  > /tmp/t/std-test.out 2>&1; echo RES std-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/std-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/std-test.out; echo __PW_DONE_""19__ rc=$?
+RES std-test 0
+[==========] 25 tests from 3 test suites ran.
+[  PASSED  ] 25 tests.
+[==========] 25 tests from 3 test suites ran.
+[  PASSED  ] 25 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./unicode-test  > /tmp/t/unicode-test.out 2>&1; echo RES unicode-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/unicode-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/unicode-test.out; echo __PW_DONE_""20__ rc=$?
+RES unicode-test 0
+[==========] 2 tests from 1 test suite ran.
+[  PASSED  ] 2 tests.
+[==========] 2 tests from 1 test suite ran.
+[  PASSED  ] 2 tests.
+# LD_LIBRARY_PATH=/tmp/t  ./xchar-test  > /tmp/t/xchar-test.out 2>&1; echo RES xchar-test $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/xchar-test.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/xchar-test.out; echo __PW_DONE_""21__ rc=$?
+RES xchar-test 0
+[==========] 38 tests from 8 test suites ran.
+[  PASSED  ] 38 tests.
+[==========] 38 tests from 8 test suites ran.
+[  PASSED  ] 38 tests.

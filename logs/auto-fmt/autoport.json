@@ -1,21 +1,40 @@
 {
-  "final_rc": 1,
+  "final_rc": 0,
   "iterations": [
     {
       "n": 1,
       "rc": 1,
-      "seconds": 266.9,
+      "seconds": 265.0,
       "errors": 5,
+      "rules": [
+        "qnx-missing-lregex"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-missing-lregex",
+          "file": "CMakeLists.txt",
+          "what": "link libregex on QNX (top-level CMakeLists)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 0,
+      "seconds": 259.9,
+      "errors": 0,
       "rules": [],
       "edits": [],
-      "unresolved": [
-        "undefined reference to `regcomp'",
-        "undefined reference to `regexec'",
-        "undefined reference to `regfree'"
-      ]
+      "unresolved": []
     }
   ],
-  "diffstat": "",
-  "edits": [],
+  "diffstat": "1 file changed, 4 insertions(+)",
+  "edits": [
+    {
+      "rule": "qnx-missing-lregex",
+      "file": "CMakeLists.txt",
+      "what": "link libregex on QNX (top-level CMakeLists)"
+    }
+  ],
   "llm": []
 }

@@ -1,0 +1,5 @@
+cc: warning - lang-c++ is deprecated
+[76/77] Linking CXX executable bin/xchar-test
+cc: warning - lang-c++ is deprecated
+[77/77] Linking CXX executable bin/os-test
+cc: warning - lang-c++ is deprecated

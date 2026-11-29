@@ -1,0 +1,15 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ee568cec..690daeb9 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -49,6 +49,10 @@ if (FMT_MASTER_PROJECT AND NOT CMAKE_BUILD_TYPE)
+ endif ()
+ 
+ project(FMT CXX)
++# portwright: qnx-missing-lregex - POSIX regex lives in libregex on QNX
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  link_libraries(regex)
++endif()
+ 
+ # Determine support for the C++ module scanning and CXX_MODULE File_Sets
+ # Requires C++20, CMake >= 3.28 and
