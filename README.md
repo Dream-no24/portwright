@@ -32,7 +32,8 @@ Every number links to a log in `logs/`. Details: `targets/ports/*/PORT_STATUS.md
 
 ## Upstream status
 
-- cpptrace and libzmq: hand-cleaned, minimal versions of the QNX 8.0 changes are being prepared as upstream pull requests (links added when opened).
+- cpptrace: [jeremy-rifkin/cpptrace#340](https://github.com/jeremy-rifkin/cpptrace/pull/340), a hand-minimized version of the port (7 files, +71/-2), closes the "Are we gonna support qnx?" issue #235.
+- libzmq: [zeromq/libzmq#4956](https://github.com/zeromq/libzmq/pull/4956), a 7-line CMake fix for QNX 8.0.
 - spdlog: not sent upstream. Its maintainer declined QNX support in [gabime/spdlog#3568](https://github.com/gabime/spdlog/pull/3568); we respect that, and keep the spdlog patch here as an externally maintained patch.
 
 ## How it works
