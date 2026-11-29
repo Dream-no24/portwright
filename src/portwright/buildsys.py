@@ -70,7 +70,10 @@ class BuildResult:
 
 def repo_root() -> Path:
     """Return the repository root directory containing toolchains/ and rules/."""
-    return Path(__file__).resolve().parents[2]
+    root = Path(__file__).resolve().parents[2]
+    if (root / "rules" / "qnx80.yaml").exists():
+        return root  # source checkout
+    return Path(__file__).resolve().parent / "data"  # pip install: bundled copy (scripts/sync-data.sh)
 
 
 def default_toolchain_dir() -> Path:

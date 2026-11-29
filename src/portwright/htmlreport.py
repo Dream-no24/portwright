@@ -20,7 +20,9 @@ try:
 except ImportError:  # the report still renders without rule links
     yaml = None
 
-ROOT = Path(__file__).resolve().parents[2]
+from portwright.buildsys import repo_root
+
+ROOT = repo_root()
 
 CSS = """
 :root{--paper:#fff;--ink:#16202a;--muted:#556270;--line:#d8dee4;--err:#b42318;--ok:#1a7f37;--link:#0b5cad;--code:#f6f8fa}

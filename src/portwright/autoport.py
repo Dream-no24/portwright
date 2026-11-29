@@ -356,7 +356,8 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
         its.append(it)
     learned = [r["rule"] for r in llm_records if r.get("accepted") and r.get("rule")]
     if learned and its and its[-1].rc == 0:
-        lp = Path(__file__).resolve().parents[2] / "rules" / "learned.yaml"
+        from portwright.buildsys import repo_root
+        lp = repo_root() / "rules" / "learned.yaml"
         import yaml as _y  # noqa
         existing = _y.safe_load(lp.read_text()) if lp.exists() else {"rules": []}
         for r in learned:

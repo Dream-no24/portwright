@@ -1,0 +1,76 @@
+name: portwright QNX 8.0 build check
+description: Cross-build this repository for QNX OS 8.0, let portwright fix known Linux-to-QNX differences, and publish an HTML port record.
+author: Dream-no24
+branding:
+  icon: cpu
+  color: blue
+inputs:
+  qnx-user:
+    description: myQNX account email (store it as a secret). The account needs a deployed QNX SDP 8.0 license; the free non-commercial license works for non-commercial projects.
+    required: true
+  qnx-password:
+    description: myQNX password (secret).
+    required: true
+  cmake-args:
+    description: Extra CMake arguments for the QNX build.
+    default: ""
+  max-iterations:
+    description: How many fix-and-rebuild rounds portwright may run.
+    default: "6"
+  fail-on-error:
+    description: Fail the job if the repository still does not build for QNX after portwright's fixes.
+    default: "true"
+outputs:
+  builds:
+    description: '"true" if the QNX build succeeded (with or without portwright patches).'
+    value: ${{ steps.port.outputs.builds }}
+  patch:
+    description: Path of the generated patch (empty when no change was needed).
+    value: ${{ steps.port.outputs.patch }}
+runs:
+  using: composite
+  steps:
+    - name: Restore QNX SDP 8.0
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ~/qnx800
+        key: qnx-sdp-800-${{ runner.os }}-${{ runner.arch }}
+    - name: Install QNX SDP 8.0
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        QNX_USER: ${{ inputs.qnx-user }}
+        QNX_PASSWORD: ${{ inputs.qnx-password }}
+      run: bash "${{ github.action_path }}/scripts/setup-sdp.sh"
+    - name: Install portwright
+      shell: bash
+      run: |
+        sudo apt-get install -y -qq ninja-build >/dev/null
+        python3 -m pip install -q "${{ github.action_path }}"
+    - name: Port and build for QNX 8.0
+      id: port
+      shell: bash
+      run: |
+        set +e
+        source ~/qnx800/qnxsdp-env.sh >/dev/null
+        OUT="$RUNNER_TEMP/portwright"; mkdir -p "$OUT"
+        BUILD="rm -rf build-qnx && cmake -S . -B build-qnx -G Ninja -DCMAKE_TOOLCHAIN_FILE=${{ github.action_path }}/toolchains/qnx-x86_64.cmake -DCMAKE_BUILD_TYPE=Release ${{ inputs.cmake-args }} && cmake --build build-qnx -j4 -- -k 0"
+        python3 -m portwright.autoport --src "$GITHUB_WORKSPACE" --build "$BUILD" --out "$OUT" --max-iter ${{ inputs.max-iterations }}
+        python3 -m portwright.htmlreport "$OUT" -o "$OUT/report.html" --name "${GITHUB_REPOSITORY#*/}"
+        RC=$(python3 -c "import json;print(json.load(open('$OUT/autoport.json'))['final_rc'])")
+        echo "builds=$([ "$RC" = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+        P=$(ls "$OUT"/*.patch 2>/dev/null | head -1); echo "patch=$P" >> "$GITHUB_OUTPUT"
+        { echo "## QNX 8.0 build check"; echo; cat "$OUT/AUTOPORT_REPORT.md"; } >> "$GITHUB_STEP_SUMMARY"
+        exit 0
+    - name: Upload port record
+      uses: actions/upload-artifact@v4
+      with:
+        name: portwright-qnx
+        path: ${{ runner.temp }}/portwright
+    - name: Result
+      shell: bash
+      run: |
+        if [ "${{ steps.port.outputs.builds }}" != "true" ] && [ "${{ inputs.fail-on-error }}" = "true" ]; then
+          echo "::error::The repository does not build for QNX 8.0 yet. See the portwright-qnx artifact (report.html)."; exit 1
+        fi

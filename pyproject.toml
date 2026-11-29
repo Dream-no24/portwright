@@ -35,9 +35,14 @@ dev = [
 
 [project.scripts]
 portwright = "portwright.cli:main"
+portwright-port = "portwright.port:main"
+portwright-report = "portwright.htmlreport:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+portwright = ["data/rules/*.yaml", "data/toolchains/*.cmake"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
