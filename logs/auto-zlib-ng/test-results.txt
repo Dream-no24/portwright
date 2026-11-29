@@ -1,3 +1,4 @@
-RES example 1
-RES infcover 1
-RES switchlevels 126
+# LD_LIBRARY_PATH=/tmp/t  ./example  > /tmp/t/example.out 2>&1; echo RES example $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/example.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/example.out; echo __PW_DONE_""1__ rc=$?
+RES example 0
+# LD_LIBRARY_PATH=/tmp/t  ./infcover  > /tmp/t/infcover.out 2>&1; echo RES infcover $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/infcover.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/infcover.out; echo __PW_DONE_""2__ rc=$?
+RES infcover 0

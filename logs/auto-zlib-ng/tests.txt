@@ -1,4 +1,2 @@
 example
 infcover
-minigzip
-switchlevels

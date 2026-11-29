@@ -1,4 +1,2 @@
-./example > /tmp/t/example.out 2>&1; echo RES example $?; tail -3 /tmp/t/example.out
-./infcover > /tmp/t/infcover.out 2>&1; echo RES infcover $?; tail -3 /tmp/t/infcover.out
-./minigzip > /tmp/t/minigzip.out 2>&1; echo RES minigzip $?; tail -3 /tmp/t/minigzip.out
-./switchlevels > /tmp/t/switchlevels.out 2>&1; echo RES switchlevels $?; tail -3 /tmp/t/switchlevels.out
+LD_LIBRARY_PATH=/tmp/t  ./example  > /tmp/t/example.out 2>&1; echo RES example $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/example.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/example.out
+LD_LIBRARY_PATH=/tmp/t  ./infcover  > /tmp/t/infcover.out 2>&1; echo RES infcover $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/infcover.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/infcover.out

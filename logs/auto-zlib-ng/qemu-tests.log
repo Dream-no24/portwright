@@ -16,8 +16,8 @@ overriding mask for controller 2, vector_base 0
 ---> Starting PCI Services
 ---> Starting fsevmgr
 ---> Starting devb
-# ---> Mounting file systems
-Path=0 - Intel 82371SB
+# Path=0 - ---> Mounting file systems
+Intel 82371SB
  target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
 Path=1 - Intel 82371SB
  target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
@@ -29,35 +29,30 @@ Memory fault (core dumped)
 
 To exit QEMU, type <ctrl>a x
 
-[?7hProcess count:21
+[?7hProcess count:23
 Startup complete
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-sleep 20; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && for t in $(cat tests.txt); do curl -s -o $(basename $t) http://10.0.2.2:8000/$t; chmod +x $(basename $t); done; ls -la; echo __PW_DONE_""0__ rc=$?
-total 406
-drwxr-xr-x  2 root root   4096 2026-11-29 06:05 .
-drwxrwxrwt  3 root root   4096 2026-11-29 06:05 ..
--rwxr-xr-x  1 root root  27992 2026-11-29 06:05 example
--rwxr-xr-x  1 root root  27888 2026-11-29 06:05 infcover
--rwxr-xr-x  1 root root 130424 2026-11-29 06:05 minigzip
--rwxr-xr-x  1 root root  14112 2026-11-29 06:05 switchlevels
--rw-r--r--  1 root root     39 2026-11-29 06:05 tests.txt
+sleep 20; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && curl -s -O http://10.0.2.2:8000/libs.txt; for l in $(cat libs.txt); do curl -s -o $(basename $l) http://10.0.2.2:8000/$l; done; for t in $(cat tests.txt); do curl -s -o $(basename $t) http://10.0.2.2:8000/$t; chmod +x $(basename $t); done; chmod -R a+rwX /tmp/t; ls -la; echo __PW_DONE_""0__ rc=$?
+total 988
+drwxrwxrwx  2 root root   4096 2026-11-29 06:46 .
+drwxrwxrwt  3 root root   4096 2026-11-29 06:46 ..
+-rwxrwxrwx  1 root root  27992 2026-11-29 06:46 example
+-rwxrwxrwx  1 root root  27888 2026-11-29 06:46 infcover
+-rw-rw-rw-  1 root root     40 2026-11-29 06:46 libs.txt
+-rw-rw-rw-  1 root root 147520 2026-11-29 06:46 libz.so
+-rw-rw-rw-  1 root root 147520 2026-11-29 06:46 libz.so.1
+-rw-rw-rw-  1 root root 147520 2026-11-29 06:46 libz.so.1.3.1.zlib-ng
+-rw-rw-rw-  1 root root     17 2026-11-29 06:46 tests.txt
 __PW_DONE_0__ rc=0
-# ./example > /tmp/t/example.out 2>&1; echo RES example $?; tail -3 /tmp/t/example.out; echo __PW_DONE_""1__ rc=$?
-RES example 1
-ldd:FATAL: Could not load library libz.so.1
+# LD_LIBRARY_PATH=/tmp/t  ./example  > /tmp/t/example.out 2>&1; echo RES example $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/example.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/example.out; echo __PW_DONE_""1__ rc=$?
+RES example 0
+deflateTune(): OK
+deflatePending(): OK
+deflatePrime(): OK
 __PW_DONE_1__ rc=0
-# ./infcover > /tmp/t/infcover.out 2>&1; echo RES infcover $?; tail -3 /tmp/t/infcover.out; echo __PW_DONE_""2__ rc=$?
-RES infcover 1
-ldd:FATAL: Could not load library libz.so.1
+# LD_LIBRARY_PATH=/tmp/t  ./infcover  > /tmp/t/infcover.out 2>&1; echo RES infcover $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/infcover.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/infcover.out; echo __PW_DONE_""2__ rc=$?
+RES infcover 0
+contiguous and wrap around window: 84224 high water mark
+copy direct from output: 42112 high water mark
+wtf: 84224 high water mark
 __PW_DONE_2__ rc=0
-# ./minigzip > /tmp/t/minigzip.out 2>&1; echo RES minigzip $?; tail -3 /tmp/t/minigzip.out; echo __PW_DONE_""3__ rc=$?
-
-[portwright] TIMEOUT cmd 3
-
-
-# witchlevels.out 2>&1; echo RES switchlevels $?; tail -3 /tmp/t/switchlevels.out; echo __PW_DONE_""4__ rc=$?
-ksh: witchlevels.out: cannot execute - No such file or directory
-RES switchlevels 126
-tail: /tmp/t/switchlevels.out: No such file or directory
-__PW_DONE_4__ rc=1
-# 
