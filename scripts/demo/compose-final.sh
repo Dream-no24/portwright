@@ -13,7 +13,9 @@ seg() { # n input caption
   ffmpeg -y -loglevel error -i "$in" -i "$a" -filter_complex \
     "[0:v]setpts=PTS/$f,scale=$W:$((H-96)):force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih-96)/2:color=0x111111,fps=30,tpad=stop_mode=clone:stop_duration=$t,trim=duration=$t,drawtext=fontfile=$F:textfile=$c:x=(w-tw)/2:y=h-66:fontsize=32:fontcolor=white[v];[1:a]adelay=400|400,apad,atrim=duration=$t,aformat=sample_rates=48000:channel_layouts=stereo[a]" \
     -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 160k $OUT/fin_$n.mp4
+  echo "qnx_0$n,$START,$t,$(python3 -c "print(round($d/$f,2))"),$f" >> $OUT/timing.csv; START=$(python3 -c "print(round($START+$t,2))")
 }
+START=0; echo "line,start_s,length_s,screen_clip_s,speedup" > $OUT/timing.csv
 still() { ffmpeg -y -loglevel error -loop 1 -t ${2:-8} -i "$1" -vf "scale=$W:$H:force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih)/2:color=white,fps=30" -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p "$3"; }
 # scene 1: the issues that ask for QNX support
 still $A/scene1_cpptrace_235.png 7 $OUT/s1a.mp4; still $A/scene1_paho_1558.png 7 $OUT/s1b.mp4
