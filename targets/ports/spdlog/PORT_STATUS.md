@@ -19,3 +19,10 @@ On QEMU (x86_64, TCG):
 Investigation (logs/investigate/qemu2.log): `[rotating_logger]` tests alone pass (9 cases); the full run and the run excluding rotating tests both fault, at different tests each time (rotating, stdout_mt, stderr_mt). Not a single failing test → order/accumulation dependent. Time-boxed; left open.
 
 Evidence: logs/auto-spdlog-2026-11-28-original/ (restored from commit aa9959b; the later codelab check re-ran autoport into logs/auto-spdlog/ with the example only, same 3 iterations).
+
+## Upstream status
+
+Not submitted upstream. The spdlog maintainer declined a QNX build fix in
+[gabime/spdlog#3568](https://github.com/gabime/spdlog/pull/3568) (March 2026) because QNX is not an
+officially supported platform. We respect that decision: the QNX 8.0 patch is kept here as an
+externally maintained patch (`patches/`), and portwright re-applies it automatically.

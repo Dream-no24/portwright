@@ -30,6 +30,11 @@ Open issues and environment-only failures are listed in `docs/RESULTS.md`.
 Every number links to a log in `logs/`. Details: `targets/ports/*/PORT_STATUS.md`, `docs/CPPTRACE_HUMAN_VS_AUTO.md`,
 `docs/LLM_FALLBACK_RESULT.md`.
 
+## Upstream status
+
+- cpptrace and libzmq: hand-cleaned, minimal versions of the QNX 8.0 changes are being prepared as upstream pull requests (links added when opened).
+- spdlog: not sent upstream. Its maintainer declined QNX support in [gabime/spdlog#3568](https://github.com/gabime/spdlog/pull/3568); we respect that, and keep the spdlog patch here as an externally maintained patch.
+
 ## How it works
 
 ```
