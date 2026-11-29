@@ -1,0 +1,5 @@
+[95/99] Building C object test/CMakeFiles/maketrees.dir/__/zutil.c.o
+[96/99] Building C object test/CMakeFiles/makecrct.dir/__/tools/makecrct.c.o
+[97/99] Linking C executable makecrct
+[98/99] Building C object test/CMakeFiles/maketrees.dir/__/trees.c.o
+[99/99] Linking C executable maketrees

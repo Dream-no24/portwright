@@ -1,0 +1,4 @@
+./example > /tmp/t/example.out 2>&1; echo RES example $?; tail -3 /tmp/t/example.out
+./infcover > /tmp/t/infcover.out 2>&1; echo RES infcover $?; tail -3 /tmp/t/infcover.out
+./minigzip > /tmp/t/minigzip.out 2>&1; echo RES minigzip $?; tail -3 /tmp/t/minigzip.out
+./switchlevels > /tmp/t/switchlevels.out 2>&1; echo RES switchlevels $?; tail -3 /tmp/t/switchlevels.out
