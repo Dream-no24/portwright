@@ -16,5 +16,6 @@ jobs:
         with:
           qnx-user: ${{ secrets.QNX_USER }}
           qnx-password: ${{ secrets.QNX_PASSWORD }}
+          qnx-license-key: ${{ secrets.QNX_LICENSE_KEY }}
           cmake-args: -DPAHO_WITH_SSL=OFF -DPAHO_BUILD_SAMPLES=ON
       - run: echo "builds=${{ steps.pw.outputs.builds }} patch=${{ steps.pw.outputs.patch }}"
