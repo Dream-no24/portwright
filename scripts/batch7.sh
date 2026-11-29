@@ -9,7 +9,7 @@ fmt) run fmt https://github.com/fmtlib/fmt.git 12.2.1 "-DFMT_TEST=ON -DFMT_DOC=O
 zlib-ng) run zlib-ng https://github.com/zlib-ng/zlib-ng.git 2.3.3 "-DZLIB_COMPAT=ON -DWITH_GTEST=OFF -DBUILD_TESTING=ON" "example infcover" ;;
 yaml-cpp) run yaml-cpp https://github.com/jbeder/yaml-cpp.git yaml-cpp-0.9.0 "-DYAML_CPP_BUILD_TESTS=ON -DYAML_CPP_BUILD_TOOLS=OFF" "test/yaml-cpp-tests" ;;
 mbedtls) run mbedtls https://github.com/Mbed-TLS/mbedtls.git v3.6.8 "-DENABLE_TESTING=OFF -DENABLE_PROGRAMS=ON" "programs/test/selftest" ;;
-libuv) TEST_TIMEOUT=800 run libuv https://github.com/libuv/libuv.git v1.53.0 "-DLIBUV_BUILD_TESTS=ON" "uv_run_tests_a" ;;
+libuv) TEST_PREFIX="on -u qnxuser" TEST_TIMEOUT=850 run libuv https://github.com/libuv/libuv.git v1.53.0 "-DLIBUV_BUILD_TESTS=ON" "uv_run_tests_a" ;;
 paho-mqtt-c) run paho-mqtt-c https://github.com/eclipse-paho/paho.mqtt.c.git v1.3.16 "-DPAHO_WITH_SSL=OFF -DPAHO_BUILD_SAMPLES=ON -DPAHO_ENABLE_TESTING=OFF" "" ;;
 esac; done
 echo BATCH_DONE
