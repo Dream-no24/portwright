@@ -29,16 +29,16 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI","Noto Sans",Roboto,sans-serif}
 main{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 5rem}
-h1{font-size:2.6rem;line-height:1.1;margin:0 0 .75rem;letter-spacing:-.02em}
-h2{font-size:1.45rem;margin:3rem 0 .75rem}
-h3{font-size:1.1rem;margin:2rem 0 .25rem}
+h1{font-size:2.6rem;line-height:1.35;margin:0 0 .75rem;letter-spacing:-.02em}
+h2{font-size:1.45rem;line-height:1.35;margin:3rem 0 .75rem}
+h3{font-size:1.1rem;line-height:1.4;margin:2rem 0 .25rem}
 p{margin:.5rem 0}
-.lede{font-size:1.25rem;color:var(--ink);max-width:38rem}
+.lede{font-size:1.25rem;line-height:1.5;color:var(--ink);max-width:38rem}
 .meta{color:var(--muted);font-size:.95rem}
 a{color:var(--link)}
 a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
-pre{background:var(--code);padding:1rem;overflow-x:auto;line-height:1.45;margin:.75rem 0}
+pre{background:var(--code);padding:1rem;overflow-x:auto;line-height:1.5;margin:.75rem 0}
 .stairs{margin:2rem 0 .5rem}
 .stairs svg{width:100%;height:auto;display:block}
 .stairs figcaption{color:var(--muted);font-size:.95rem}
@@ -78,7 +78,7 @@ def _rules() -> dict:
 def _stairs(iters: list[dict]) -> str:
     counts = [max(0, int(i.get("errors", 0))) for i in iters] + [0]
     top = max(counts) or 1
-    w, h, pad = 640, 180, 28
+    w, h, pad = 640, 200, 40
     step = (w - 2 * pad) / max(1, len(counts) - 1)
     ys = [pad + (h - 2 * pad) * (1 - c / top) for c in counts]
     d = f"M{pad},{ys[0]:.1f}"
@@ -91,9 +91,13 @@ def _stairs(iters: list[dict]) -> str:
         txt = "clean build" if k == len(counts) - 1 and iters and iters[-1].get("rc") == 0 else f"{c}"
         if k == len(counts) - 1 and not (iters and iters[-1].get("rc") == 0):
             continue
+        if k > 0 and c == counts[k - 1] and k != len(counts) - 1:
+            continue  # same count as the step before: one label is enough
+        if c == 0 and k != len(counts) - 1:
+            continue  # the final "clean build" label covers it
         anchor = "end" if k == len(counts) - 1 else "start"
         labels.append(f'<text x="{x + (-4 if anchor == "end" else 4):.1f}" y="{ys[k] - 8:.1f}" text-anchor="{anchor}" '
-                      f'font-size="15" fill="#16202a" font-weight="700">{txt}</text>')
+                      f'font-size="22" fill="#16202a" font-weight="700">{txt}</text>')
     return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Compiler errors per build: {", ".join(map(str, counts[:-1]))}">'
             f'<line x1="{pad}" y1="{h - pad}" x2="{w - pad}" y2="{h - pad}" stroke="#d8dee4"/>'
             f'<path d="{d}" fill="none" stroke="#b42318" stroke-width="4" stroke-linejoin="round"/>'
@@ -179,12 +183,12 @@ def render(run: Path, name: str) -> str:
              f"<title>{html.escape(name)} on QNX 8.0: portwright port record</title><style>{CSS}</style></head><body><main>",
              f"<h1>{html.escape(name)} on QNX 8.0</h1><p class='lede'>{html.escape(lede)}</p>",
              f"<p class='meta'>Upstream commit {html.escape(commit)}, QNX SDP 8.0, x86_64. Patch: {html.escape(data.get('diffstat', ''))}.</p>",
-             f"<figure class='stairs'>{_stairs(iters)}<figcaption>Compiler errors after each build. Each step down is one round of fixes.</figcaption></figure>",
+             f"<figure class='stairs'>{_stairs(iters)}<figcaption>Build errors after each build. Each step down is one round of fixes.</figcaption></figure>",
              "<h2>What portwright changed, build by build</h2><ol class='iters'>"]
     for it in iters:
         n, errs = it.get("n"), int(it.get("errors", 0))
         cls = "good" if it.get("rc") == 0 else "bad"
-        state = "builds cleanly" if it.get("rc") == 0 else f"{errs} compiler error{'s' if errs != 1 else ''}"
+        state = "builds cleanly" if it.get("rc") == 0 else f"{errs} build error{'s' if errs != 1 else ''}"
         parts.append(f"<li><h3>Build {n}: <span class='count {cls}'>{state}</span></h3>")
         by_rule: dict[str, list[dict]] = {}
         for e in it.get("edits", []):

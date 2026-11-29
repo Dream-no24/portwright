@@ -3,16 +3,16 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI","Noto Sans",Roboto,sans-serif}
 main{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 5rem}
-h1{font-size:2.6rem;line-height:1.1;margin:0 0 .75rem;letter-spacing:-.02em}
-h2{font-size:1.45rem;margin:3rem 0 .75rem}
-h3{font-size:1.1rem;margin:2rem 0 .25rem}
+h1{font-size:2.6rem;line-height:1.35;margin:0 0 .75rem;letter-spacing:-.02em}
+h2{font-size:1.45rem;line-height:1.35;margin:3rem 0 .75rem}
+h3{font-size:1.1rem;line-height:1.4;margin:2rem 0 .25rem}
 p{margin:.5rem 0}
-.lede{font-size:1.25rem;color:var(--ink);max-width:38rem}
+.lede{font-size:1.25rem;line-height:1.5;color:var(--ink);max-width:38rem}
 .meta{color:var(--muted);font-size:.95rem}
 a{color:var(--link)}
 a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem}
-pre{background:var(--code);padding:1rem;overflow-x:auto;line-height:1.45;margin:.75rem 0}
+pre{background:var(--code);padding:1rem;overflow-x:auto;line-height:1.5;margin:.75rem 0}
 .stairs{margin:2rem 0 .5rem}
 .stairs svg{width:100%;height:auto;display:block}
 .stairs figcaption{color:var(--muted);font-size:.95rem}
@@ -35,7 +35,7 @@ th{font-weight:600;color:var(--muted);font-size:.9rem}
 </style></head><body><main>
 <h1>cjson on QNX 8.0</h1><p class='lede'>Builds on QNX 8.0 unmodified; portwright found nothing to change. 18 of 20 test binaries pass on QNX 8.0 (QEMU, x86_64), 2 fail.</p>
 <p class='meta'>Upstream commit c859b25da029, QNX SDP 8.0, x86_64. Patch: .</p>
-<figure class='stairs'><svg viewBox="0 0 640 180" role="img" aria-label="Compiler errors per build: 0, 0"><line x1="28" y1="152" x2="612" y2="152" stroke="#d8dee4"/><path d="M28,152.0 H320.0 V152.0 H612.0 V152.0" fill="none" stroke="#b42318" stroke-width="4" stroke-linejoin="round"/><text x="32.0" y="144.0" text-anchor="start" font-size="15" fill="#16202a" font-weight="700">0</text><text x="324.0" y="144.0" text-anchor="start" font-size="15" fill="#16202a" font-weight="700">0</text><text x="608.0" y="144.0" text-anchor="end" font-size="15" fill="#16202a" font-weight="700">clean build</text></svg><figcaption>Compiler errors after each build. Each step down is one round of fixes.</figcaption></figure>
+<figure class='stairs'><svg viewBox="0 0 640 200" role="img" aria-label="Compiler errors per build: 0, 0"><line x1="40" y1="160" x2="600" y2="160" stroke="#d8dee4"/><path d="M40,160.0 H320.0 V160.0 H600.0 V160.0" fill="none" stroke="#b42318" stroke-width="4" stroke-linejoin="round"/><text x="596.0" y="152.0" text-anchor="end" font-size="22" fill="#16202a" font-weight="700">clean build</text></svg><figcaption>Build errors after each build. Each step down is one round of fixes.</figcaption></figure>
 <h2>What portwright changed, build by build</h2><ol class='iters'>
 <li><h3>Build 1: <span class='count good'>builds cleanly</span></h3>
 </li>
