@@ -16,8 +16,8 @@ overriding mask for controller 2, vector_base 0
 ---> Starting PCI Services
 ---> Starting fsevmgr
 ---> Starting devb
-# ---> Mounting file systems
-Path=0 - Intel 82371SB
+# Path=0 - Intel 82371SB---> Mounting file systems
+
  target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
 Path=1 - Intel 82371SB
  target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
@@ -29,22 +29,61 @@ Memory fault (core dumped)
 
 To exit QEMU, type <ctrl>a x
 
-[?7hProcess count:21
+[?7hProcess count:22
 Startup complete
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
 sleep 20; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && curl -s -O http://10.0.2.2:8000/libs.txt; for l in $(cat libs.txt); do curl -s -o $(basename $l) http://10.0.2.2:8000/$l; done; for t in $(cat tests.txt); do curl -s -o $(basename $t) http://10.0.2.2:8000/$t; chmod +x $(basename $t); done; chmod -R a+rwX /tmp/t; ls -la; echo __PW_DONE_""0__ rc=$?
 total 3346
-drwxrwxrwx  2 root root    4096 2026-11-29 06:47 .
-drwxrwxrwt  3 root root    4096 2026-11-29 06:47 ..
--rw-rw-rw-  1 root root      35 2026-11-29 06:47 libs.txt
--rw-rw-rw-  1 root root  221616 2026-11-29 06:47 libuv.so
--rw-rw-rw-  1 root root  221616 2026-11-29 06:47 libuv.so.1
--rw-rw-rw-  1 root root  221616 2026-11-29 06:47 libuv.so.1.0.0
--rw-rw-rw-  1 root root      15 2026-11-29 06:47 tests.txt
--rwxrwxrwx  1 root root 1041296 2026-11-29 06:47 uv_run_tests_a
+drwxrwxrwx  2 root root    4096 2026-11-29 06:52 .
+drwxrwxrwt  3 root root    4096 2026-11-29 06:52 ..
+-rw-rw-rw-  1 root root      35 2026-11-29 06:52 libs.txt
+-rw-rw-rw-  1 root root  221616 2026-11-29 06:52 libuv.so
+-rw-rw-rw-  1 root root  221616 2026-11-29 06:52 libuv.so.1
+-rw-rw-rw-  1 root root  221616 2026-11-29 06:52 libuv.so.1.0.0
+-rw-rw-rw-  1 root root      15 2026-11-29 06:52 tests.txt
+-rwxrwxrwx  1 root root 1041296 2026-11-29 06:52 uv_run_tests_a
 __PW_DONE_0__ rc=0
-# LD_LIBRARY_PATH=/tmp/t on -u qnxuser ./uv_run_tests_a  > /tmp/t/uv_run_tests_a.out 2>&1; echo RES uv_run_tests_a $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/uv_run_tests_a.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/uv_run_tests_a.out; echo __PW_DONE_""1__ rc=$?
+# LD_LIBRARY_PATH=/tmp/t on -u qnxuser ./uv_run_tests_a  > /tmp/t/uv_run_tests_a.out 2>&1; echo RES uv_run_tests_a $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL|^not ok " /tmp/t/uv_run_tests_a.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -60; echo TAP_OK $(grep -ac "^ok " /tmp/t/uv_run_tests_a.out) TAP_NOTOK $(grep -ac "^not ok " /tmp/t/uv_run_tests_a.out); tail -3 /tmp/t/uv_run_tests_a.out; echo __PW_DONE_""1__ rc=$?
 RES uv_run_tests_a 38
+not ok 1 - platform_output
+not ok 49 - fs_chown
+not ok 50 - fs_copyfile
+not ok 98 - fs_read_bufs
+not ok 103 - fs_readdir_file
+not ok 109 - fs_scandir_early_exit
+not ok 111 - fs_scandir_file
+not ok 122 - fs_write_alotof_bufs_with_offset
+not ok 144 - handle_fileno
+not ok 163 - ipc_send_recv_pipe
+not ok 164 - ipc_send_recv_pipe_inprocess
+not ok 166 - ipc_send_recv_tcp_inprocess
+not ok 190 - pipe_bind_error_addrinuse
+not ok 191 - pipe_bind_error_addrinuse_pending_instances
+not ok 192 - pipe_bind_error_addrnotavail
+not ok 193 - pipe_bind_error_inval
+not ok 196 - pipe_connect_bad_name
+not ok 197 - pipe_connect_close_multiple
+not ok 198 - pipe_connect_multiple
+not ok 199 - pipe_connect_on_prepare
+not ok 200 - pipe_connect_to_file
+not ok 201 - pipe_getsockname
+not ok 205 - pipe_getsockname_long_path
+not ok 208 - pipe_pending_instances
+not ok 209 - pipe_ping_pong
+not ok 210 - pipe_ping_pong_vec
+not ok 213 - pipe_ref3
+not ok 214 - pipe_ref4
+not ok 216 - pipe_server_close
+not ok 217 - pipe_set_chmod
+not ok 223 - pipe_write_cancel_ipc
+not ok 252 - shutdown_close_pipe
+not ok 267 - spawn_detached
+not ok 343 - tcp_ping_pong
+not ok 344 - tcp_ping_pong_vec
+not ok 367 - tcp_writealot
+not ok 416 - tty_pty_partial
+not ok 428 - udp_mmsg
+TAP_OK 434 TAP_NOTOK 38
 ok 470 - we_get_signals
 ok 471 - we_get_signals_mixed
 ok 472 - wtf8
