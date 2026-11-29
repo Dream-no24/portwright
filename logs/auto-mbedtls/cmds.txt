@@ -1,0 +1,1 @@
+LD_LIBRARY_PATH=/tmp/t ./selftest  > /tmp/t/selftest.out 2>&1; echo RES selftest $?; tail -3 /tmp/t/selftest.out

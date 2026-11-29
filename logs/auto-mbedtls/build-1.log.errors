@@ -1,0 +1,45 @@
+     20 x509_crt.c:(.text+0x6b2): undefined reference to `__inet_pton'
+     20 x509_crt.c:(.text+0x1cfa): undefined reference to `__inet_pton'
+     20 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: x509_crt.c:(.text+0x94e): undefined reference to `__inet_pton'
+     20 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: x509_crt.c:(.text+0x1d16): undefined reference to `__inet_pton'
+     13 net_sockets.c:(.text+0xbae): undefined reference to `shutdown'
+     13 net_sockets.c:(.text+0x8c): undefined reference to `getaddrinfo'
+     13 net_sockets.c:(.text+0x39e): undefined reference to `getsockopt'
+     13 net_sockets.c:(.text+0x1d7): undefined reference to `getaddrinfo'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0xf4): undefined reference to `socket'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0xba): undefined reference to `connect'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x596): undefined reference to `bind'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x580): undefined reference to `setsockopt'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x55a): undefined reference to `socket'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x53c): undefined reference to `getsockname'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x4bd): undefined reference to `accept'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x468): undefined reference to `connect'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x3f2): undefined reference to `recvfrom'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x292): undefined reference to `freeaddrinfo'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x27f): undefined reference to `listen'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x265): undefined reference to `bind'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x251): undefined reference to `setsockopt'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x227): undefined reference to `socket'
+     13 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: net_sockets.c:(.text+0x117): undefined reference to `freeaddrinfo'
+      1 mini_client.c:(.text.startup+0x1fe): undefined reference to `socket'
+      1 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: mini_client.c:(.text.startup+0x224): undefined reference to `connect'
+      1 FAILED: programs/x509/load_roots 
+      1 FAILED: programs/x509/cert_write 
+      1 FAILED: programs/x509/cert_req 
+      1 FAILED: programs/x509/cert_app 
+      1 FAILED: programs/test/udp_proxy 
+      1 FAILED: programs/ssl/ssl_server2 
+      1 FAILED: programs/ssl/ssl_server 
+      1 FAILED: programs/ssl/ssl_mail_client 
+      1 FAILED: programs/ssl/ssl_fork_server 
+      1 FAILED: programs/ssl/ssl_context_info 
+      1 FAILED: programs/ssl/ssl_client2 
+      1 FAILED: programs/ssl/ssl_client1 
+      1 FAILED: programs/ssl/mini_client 
+      1 FAILED: programs/ssl/dtls_server 
+      1 FAILED: programs/ssl/dtls_client 
+x509_crt.c:(.text+0x1cfa): undefined reference to `__inet_pton'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: x509_crt.c:(.text+0x1d16): undefined reference to `__inet_pton'
+[305/306] Building C object programs/x509/CMakeFiles/req_app.dir/req_app.c.o
+[306/306] Linking C executable programs/x509/req_app
+ninja: build stopped: cannot make progress due to previous errors.

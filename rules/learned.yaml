@@ -26,3 +26,14 @@ rules:
   learned_from: libzmq-llm2-auto
   note: accepted because the next QNX build had fewer errors; confirm with on-target
     tests before trusting
+- id: qnx-missing-lsocket
+  regex: undefined reference to `(__inet_pton|getsockname)'
+  explanation: On QNX Neutrino, BSD socket functions (including inet_pton/getsockname)
+    are located in libsocket (-lsocket) rather than libc.
+  fix_recipe: Ensure link_libraries(socket) or target_link_libraries(<target> PRIVATE
+    socket) is unconditionally applied for QNX builds.
+  verified: false
+  source: llm
+  learned_from: mbedtls-auto
+  note: accepted because the next QNX build had fewer errors; confirm with on-target
+    tests before trusting

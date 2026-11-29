@@ -1,0 +1,1 @@
+programs/test/selftest

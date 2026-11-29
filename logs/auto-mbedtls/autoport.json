@@ -1,0 +1,91 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 29.0,
+      "errors": 15,
+      "rules": [
+        "qnx-missing-lsocket"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-missing-lsocket",
+          "file": "CMakeLists.txt",
+          "what": "link libsocket on QNX (top-level CMakeLists)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 28.5,
+      "errors": 15,
+      "rules": [
+        "qnx-missing-lsocket"
+      ],
+      "edits": [
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "undefined reference to `__inet_pton'",
+        "undefined reference to `accept'",
+        "undefined reference to `bind'",
+        "undefined reference to `connect'",
+        "undefined reference to `freeaddrinfo'",
+        "undefined reference to `getaddrinfo'",
+        "undefined reference to `getsockname'",
+        "undefined reference to `getsockopt'",
+        "undefined reference to `listen'",
+        "undefined reference to `recvfrom'",
+        "undefined reference to `setsockopt'",
+        "undefined reference to `shutdown'",
+        "undefined reference to `socket'"
+      ]
+    },
+    {
+      "n": 3,
+      "rc": 0,
+      "seconds": 28.3,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "1 file changed, 4 insertions(+)",
+  "edits": [
+    {
+      "rule": "qnx-missing-lsocket",
+      "file": "CMakeLists.txt",
+      "what": "link libsocket on QNX (top-level CMakeLists)"
+    }
+  ],
+  "llm": [
+    {
+      "model": "gemini:gemini-3.6-flash",
+      "diagnosis": "BSD network socket functions such as `getsockname` and `inet_pton` (aliased to `__inet_pton` in QNX header files) reside in `libsocket` on QNX Neutrino. In `CMakeLists.txt`, `link_libraries(socket)` was erroneously placed inside the `if(TEST_CPP)` conditional branch. When `TEST_CPP` is not set or false, `socket` was omitted from linking, causing unresolved reference errors at link time.",
+      "edits": [
+        {
+          "file": "CMakeLists.txt",
+          "find": "if(TEST_CPP)\n    project(\"Mbed TLS\"\n        LANGUAGES C CXX\n        VERSION 3.6.8\n    )\n# portwright: qnx-missing-lsocket - BSD socket API lives in libsocket on QNX\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\"",
+          "replace": "if(TEST_CPP)\n    project(\"Mbed TLS\"\n        LANGUAGES C CXX\n        VERSION 3.6.8\n    )\nelse()\n    project(\"Mbed TLS\"\n        LANGUAGES C\n        VERSION 3.6.8\n    )\nendif()\n\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n    link_libraries(socket)\nendif()"
+        }
+      ],
+      "rule": {
+        "id": "qnx-missing-lsocket",
+        "regex": "undefined reference to `(__inet_pton|getsockname)'",
+        "explanation": "On QNX Neutrino, BSD socket functions (including inet_pton/getsockname) are located in libsocket (-lsocket) rather than libc.",
+        "fix_recipe": "Ensure link_libraries(socket) or target_link_libraries(<target> PRIVATE socket) is unconditionally applied for QNX builds."
+      },
+      "provider_errors": [],
+      "accepted": true
+    }
+  ]
+}
