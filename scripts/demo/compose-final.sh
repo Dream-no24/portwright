@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Final cut: each scene lasts as long as its narration line (+ breathing room); the screen clip is sped up
+# Final cut: burned-in English subtitles (script text verbatim, max two lines); each scene lasts as long as its narration line (+ breathing room); the screen clip is sped up
 # or held on its last frame to fit. Narration files come from the private demo-media branch (narration/*.flac).
 # Optional: $MEDIA/results.png replaces scene 8's picture with the results table.
 set -o pipefail
@@ -8,10 +8,13 @@ W=1280; H=720; PADS=(0 1.2 1.0 1.2 1.2 1.0 1.2 1.0 2.5)
 cap() { local f=$OUT/cap_$RANDOM.txt; printf '%s' "$1" > $f; echo $f; }
 seg() { # n input caption
   local n=$1 in=$2 c="$(cap "$3")" a=$MEDIA/narration/qnx_0$1.flac d t f
-  t=$(python3 -c "print(round($(ffprobe -v error -show_entries format=duration -of csv=p=0 $a) + ${PADS[$n]} + 0.4, 2))")
-  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$in"); f=$(python3 -c "print(max(1.0, $d/$t))")
+  local ad=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $a)
+  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$in")
+  # scene lasts as long as the narration, and long enough that the screen clip is sped up at most 1.1x
+  t=$(python3 -c "print(round(max($ad + ${PADS[$n]} + 0.4, $d/1.1), 2))"); f=$(python3 -c "print(max(1.0, $d/$t))")
+  python3 "$(dirname "$0")/mksubs.py" $MEDIA/narration/qnx.json qnx_0$n $ad 0.4 $OUT/sub_$n.ass >/dev/null
   ffmpeg -y -loglevel error -i "$in" -i "$a" -filter_complex \
-    "[0:v]setpts=PTS/$f,scale=$W:$((H-96)):force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih-96)/2:color=0x111111,fps=30,tpad=stop_mode=clone:stop_duration=$t,trim=duration=$t,drawtext=fontfile=$F:textfile=$c:x=(w-tw)/2:y=h-66:fontsize=32:fontcolor=white[v];[1:a]adelay=400|400,apad,atrim=duration=$t,aformat=sample_rates=48000:channel_layouts=stereo[a]" \
+    "[0:v]setpts=PTS/$f,scale=$W:$((H-120)):force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:(oh-ih-120)/2:color=0x111111,fps=30,tpad=stop_mode=clone:stop_duration=$t,trim=duration=$t,subtitles=$OUT/sub_$n.ass[v];[1:a]adelay=400|400,apad,atrim=duration=$t,aformat=sample_rates=48000:channel_layouts=stereo[a]" \
     -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 160k $OUT/fin_$n.mp4
   echo "qnx_0$n,$START,$t,$(python3 -c "print(round($d/$f,2))"),$f" >> $OUT/timing.csv; START=$(python3 -c "print(round($START+$t,2))")
 }
@@ -32,4 +35,4 @@ seg 8 $S8 "${CAP8:-Reviewable patches, QNX doc links, upstream pull requests}"
 ls $OUT/fin_*.mp4 | sort -V | sed "s/^/file '/; s/$/'/" > $OUT/fin.txt
 ffmpeg -y -loglevel error -f concat -safe 0 -i $OUT/fin.txt -c copy $OUT/portwright-final.mp4
 ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT/portwright-final.mp4
-rm -f $OUT/cap_*.txt $OUT/s1a.mp4 $OUT/s1b.mp4 $OUT/s8r.mp4
+rm -f $OUT/cap_*.txt $OUT/sub_*.ass $OUT/s1a.mp4 $OUT/s1b.mp4 $OUT/s8r.mp4
