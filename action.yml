@@ -5,12 +5,15 @@ branding:
   icon: cpu
   color: blue
 inputs:
+  sdp-path:
+    description: Path of an existing QNX SDP 8.0 install (the folder with qnxsdp-env.sh), e.g. on a self-hosted runner. Recommended.
+    default: ""
   qnx-user:
-    description: myQNX account email (store it as a secret). The account needs a deployed QNX SDP 8.0 license; the free non-commercial license works for non-commercial projects.
-    required: true
+    description: Only when installing the SDP on the runner. myQNX account email (secret).
+    default: ""
   qnx-password:
-    description: myQNX password (secret).
-    required: true
+    description: Only when installing the SDP on the runner. myQNX password (secret).
+    default: ""
   qnx-license-key:
     description: Your QNX SDP 8.0 license key (secret). Needed the first time a new runner installs the SDP; each activation counts against your license, so keep the cache warm.
     required: false
@@ -36,6 +39,7 @@ runs:
   steps:
     - name: Restore QNX SDP 8.0
       id: cache
+      if: inputs.sdp-path == ''
       uses: actions/cache@v4
       with:
         path: |
@@ -43,7 +47,7 @@ runs:
           ~/.qnx/license
         key: qnx-sdp-800-${{ runner.os }}-${{ runner.arch }}
     - name: Install QNX SDP 8.0
-      if: steps.cache.outputs.cache-hit != 'true'
+      if: inputs.sdp-path == '' && steps.cache.outputs.cache-hit != 'true'
       shell: bash
       env:
         QNX_USER: ${{ inputs.qnx-user }}
@@ -53,14 +57,15 @@ runs:
     - name: Install portwright
       shell: bash
       run: |
-        sudo apt-get install -y -qq ninja-build >/dev/null
+        command -v ninja >/dev/null || sudo apt-get install -y -qq ninja-build >/dev/null
         python3 -m pip install -q "${{ github.action_path }}"
+        echo "PW_SDP=${{ inputs.sdp-path || '~/qnx800' }}" >> "$GITHUB_ENV"
     - name: Port and build for QNX 8.0
       id: port
       shell: bash
       run: |
         set +e
-        source ~/qnx800/qnxsdp-env.sh >/dev/null
+        source "${PW_SDP/#\~/$HOME}/qnxsdp-env.sh" >/dev/null
         OUT="$RUNNER_TEMP/portwright"; mkdir -p "$OUT"
         BUILD="rm -rf build-qnx && cmake -S . -B build-qnx -G Ninja -DCMAKE_TOOLCHAIN_FILE=${{ github.action_path }}/toolchains/qnx-x86_64.cmake -DCMAKE_BUILD_TYPE=Release ${{ inputs.cmake-args }} && cmake --build build-qnx -j4 -- -k 0"
         python3 -m portwright.autoport --src "$GITHUB_WORKSPACE" --build "$BUILD" --out "$OUT" --max-iter ${{ inputs.max-iterations }}
