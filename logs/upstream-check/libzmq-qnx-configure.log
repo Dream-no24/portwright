@@ -33,7 +33,7 @@ CMake Warning at CMakeLists.txt:215 (message):
 
 -- Using builtin sha1
 -- Looking for strlcpy
--- Looking for strlcpy - not found
+-- Looking for strlcpy - found
 -- CURVE security is disabled
 -- Looking for kqueue
 -- Looking for kqueue - not found
@@ -51,7 +51,7 @@ CMake Warning at CMakeLists.txt:215 (message):
 -- Looking for pselect - found
 -- Using 64 bytes alignment for lock-free data structures
 -- Looking for posix_memalign
--- Looking for posix_memalign - not found
+-- Looking for posix_memalign - found
 -- Looking for include file windows.h
 -- Looking for include file windows.h - not found
 -- Looking for include file condition_variable
@@ -72,13 +72,13 @@ CMake Warning at CMakeLists.txt:215 (message):
 -- Looking for SO_BUSY_POLL
 -- Looking for SO_BUSY_POLL - not found
 -- Looking for clock_gettime
--- Looking for clock_gettime - not found
+-- Looking for clock_gettime - found
 -- Looking for fork
--- Looking for fork - not found
+-- Looking for fork - found
 -- Looking for gethrtime
 -- Looking for gethrtime - not found
 -- Looking for mkdtemp
--- Looking for mkdtemp - not found
+-- Looking for mkdtemp - found
 -- Looking for accept4
 -- Looking for accept4 - not found
 -- Looking for strnlen
@@ -101,7 +101,7 @@ CMake Warning at CMakeLists.txt:215 (message):
 -- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_1
 -- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_1 - Failed
 -- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_2
--- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_2 - Failed
+-- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_2 - Success
 -- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_3
 -- Performing Test ZMQ_HAVE_PTHREAD_SETNAME_3 - Failed
 -- Performing Test ZMQ_HAVE_PTHREAD_SET_NAME
@@ -110,6 +110,6 @@ CMake Warning at CMakeLists.txt:215 (message):
 -- Performing Test ZMQ_HAVE_PTHREAD_SET_AFFINITY
 -- Performing Test ZMQ_HAVE_PTHREAD_SET_AFFINITY - Failed
 -- Could NOT find AsciiDoctor (missing: ASCIIDOCTOR_EXECUTABLE) 
--- Configuring done (2.9s)
--- Generating done (0.5s)
+-- Configuring done (3.0s)
+-- Generating done (0.6s)
 -- Build files have been written to: /home/vscode/work/up/libzmq/build

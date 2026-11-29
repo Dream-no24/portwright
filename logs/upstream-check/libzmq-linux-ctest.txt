@@ -4,7 +4,7 @@
 
 100% tests passed, 0 tests failed out of 140
 
-Total Test time (real) =  90.53 sec
+Total Test time (real) =  90.34 sec
 
 The following tests did not run:
 	 74 - test_connect_null_fuzzer (Skipped)

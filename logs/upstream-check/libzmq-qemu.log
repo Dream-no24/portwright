@@ -1,0 +1,398 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAF60+7EF0AF60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+
+QNX v1.2d Boot Loader: [10;35H ..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+sleep 20; mkdir -p /tmp/z && cd /tmp/z && curl -s --retry 10 --retry-connrefused --retry-delay 3 -O http://10.0.2.2:8000/tests.txt && for t in $(cat tests.txt); do curl -s -O http://10.0.2.2:8000/$t; chmod +x $t; done; ls | wc -l; echo __PW_DONE_""0__ rc=$?
+121
+__PW_DONE_0__ rc=0
+# ./test_ancillaries >/dev/null 2>&1; echo RES test_ancillaries $?; echo __PW_DONE_""1__ rc=$?
+RES test_ancillaries 0
+__PW_DONE_1__ rc=0
+# ./test_app_meta >/dev/null 2>&1; echo RES test_app_meta $?; echo __PW_DONE_""2__ rc=$?
+RES test_app_meta 0
+__PW_DONE_2__ rc=0
+# ./test_atomics >/dev/null 2>&1; echo RES test_atomics $?; echo __PW_DONE_""3__ rc=$?
+RES test_atomics 0
+__PW_DONE_3__ rc=0
+# ./test_base85 >/dev/null 2>&1; echo RES test_base85 $?; echo __PW_DONE_""4__ rc=$?
+RES test_base85 0
+__PW_DONE_4__ rc=0
+# ./test_bind_after_connect_tcp >/dev/null 2>&1; echo RES test_bind_after_connect_tcp $?; echo __PW_DONE_""5__ rc=$?
+RES test_bind_after_connect_tcp 0
+__PW_DONE_5__ rc=0
+# ./test_bind_fuzzer >/dev/null 2>&1; echo RES test_bind_fuzzer $?; echo __PW_DONE_""6__ rc=$?
+RES test_bind_fuzzer 77
+__PW_DONE_6__ rc=0
+# ./test_bind_null_fuzzer >/dev/null 2>&1; echo RES test_bind_null_fuzzer $?; echo __PW_DONE_""7__ rc=$?
+RES test_bind_null_fuzzer 77
+__PW_DONE_7__ rc=0
+# ./test_bind_src_address >/dev/null 2>&1; echo RES test_bind_src_address $?; echo __PW_DONE_""8__ rc=$?
+RES test_bind_src_address 0
+__PW_DONE_8__ rc=0
+# ./test_bind_stream_fuzzer >/dev/null 2>&1; echo RES test_bind_stream_fuzzer $?; echo __PW_DONE_""9__ rc=$?
+RES test_bind_stream_fuzzer 77
+__PW_DONE_9__ rc=0
+# ./test_bind_ws_fuzzer >/dev/null 2>&1; echo RES test_bind_ws_fuzzer $?; echo __PW_DONE_""10__ rc=$?
+RES test_bind_ws_fuzzer 77
+__PW_DONE_10__ rc=0
+# ./test_capabilities >/dev/null 2>&1; echo RES test_capabilities $?; echo __PW_DONE_""11__ rc=$?
+RES test_capabilities 0
+__PW_DONE_11__ rc=0
+# ./test_channel >/dev/null 2>&1; echo RES test_channel $?; echo __PW_DONE_""12__ rc=$?
+RES test_channel 0
+__PW_DONE_12__ rc=0
+# ./test_client_server >/dev/null 2>&1; echo RES test_client_server $?; echo __PW_DONE_""13__ rc=$?
+RES test_client_server 0
+__PW_DONE_13__ rc=0
+# ./test_conflate >/dev/null 2>&1; echo RES test_conflate $?; echo __PW_DONE_""14__ rc=$?
+RES test_conflate 0
+__PW_DONE_14__ rc=0
+# ./test_connect_fuzzer >/dev/null 2>&1; echo RES test_connect_fuzzer $?; echo __PW_DONE_""15__ rc=$?
+RES test_connect_fuzzer 77
+__PW_DONE_15__ rc=0
+# ./test_connect_null_fuzzer >/dev/null 2>&1; echo RES test_connect_null_fuzzer $?; echo __PW_DONE_""16__ rc=$?
+RES test_connect_null_fuzzer 77
+__PW_DONE_16__ rc=0
+# ./test_connect_resolve >/dev/null 2>&1; echo RES test_connect_resolve $?; echo __PW_DONE_""17__ rc=$?
+RES test_connect_resolve 0
+__PW_DONE_17__ rc=0
+# ./test_connect_rid >/dev/null 2>&1; echo RES test_connect_rid $?; echo __PW_DONE_""18__ rc=$?
+RES test_connect_rid 0
+__PW_DONE_18__ rc=0
+# ./test_connect_stream_fuzzer >/dev/null 2>&1; echo RES test_connect_stream_fuzzer $?; echo __PW_DONE_""19__ rc=$?
+RES test_connect_stream_fuzzer 77
+__PW_DONE_19__ rc=0
+# ./test_connect_ws_fuzzer >/dev/null 2>&1; echo RES test_connect_ws_fuzzer $?; echo __PW_DONE_""20__ rc=$?
+RES test_connect_ws_fuzzer 77
+__PW_DONE_20__ rc=0
+# ./test_ctx_destroy >/dev/null 2>&1; echo RES test_ctx_destroy $?; echo __PW_DONE_""21__ rc=$?
+RES test_ctx_destroy 0
+__PW_DONE_21__ rc=0
+# ./test_ctx_options >/dev/null 2>&1; echo RES test_ctx_options $?; echo __PW_DONE_""22__ rc=$?
+RES test_ctx_options 0
+__PW_DONE_22__ rc=0
+# ./test_dgram >/dev/null 2>&1; echo RES test_dgram $?; echo __PW_DONE_""23__ rc=$?
+RES test_dgram 0
+__PW_DONE_23__ rc=0
+# ./test_diffserv >/dev/null 2>&1; echo RES test_diffserv $?; echo __PW_DONE_""24__ rc=$?
+RES test_diffserv 0
+__PW_DONE_24__ rc=0
+# ./test_disconnect_inproc >/dev/null 2>&1; echo RES test_disconnect_inproc $?; echo __PW_DONE_""25__ rc=$?
+RES test_disconnect_inproc 0
+__PW_DONE_25__ rc=0
+# ./test_disconnect_msg >/dev/null 2>&1; echo RES test_disconnect_msg $?; echo __PW_DONE_""26__ rc=$?
+RES test_disconnect_msg 0
+__PW_DONE_26__ rc=0
+# ./test_filter_ipc >/dev/null 2>&1; echo RES test_filter_ipc $?; echo __PW_DONE_""27__ rc=$?
+RES test_filter_ipc 0
+__PW_DONE_27__ rc=0
+# ./test_fork >/dev/null 2>&1; echo RES test_fork $?; echo __PW_DONE_""28__ rc=$?
+RES test_fork 0
+__PW_DONE_28__ rc=0
+# ./test_getsockopt_memset >/dev/null 2>&1; echo RES test_getsockopt_memset $?; echo __PW_DONE_""29__ rc=$?
+RES test_getsockopt_memset 0
+__PW_DONE_29__ rc=0
+# ./test_heartbeats >/dev/null 2>&1; echo RES test_heartbeats $?; echo __PW_DONE_""30__ rc=$?
+RES test_heartbeats 0
+__PW_DONE_30__ rc=0
+# ./test_hello_msg >/dev/null 2>&1; echo RES test_hello_msg $?; echo __PW_DONE_""31__ rc=$?
+RES test_hello_msg 0
+__PW_DONE_31__ rc=0
+# ./test_hiccup_msg >/dev/null 2>&1; echo RES test_hiccup_msg $?; echo __PW_DONE_""32__ rc=$?
+RES test_hiccup_msg 0
+__PW_DONE_32__ rc=0
+# ./test_hwm >/dev/null 2>&1; echo RES test_hwm $?; echo __PW_DONE_""33__ rc=$?
+RES test_hwm 0
+__PW_DONE_33__ rc=0
+# ./test_hwm_pubsub >/dev/null 2>&1; echo RES test_hwm_pubsub $?; echo __PW_DONE_""34__ rc=$?
+RES test_hwm_pubsub 0
+__PW_DONE_34__ rc=0
+# ./test_immediate >/dev/null 2>&1; echo RES test_immediate $?; echo __PW_DONE_""35__ rc=$?
+RES test_immediate 0
+__PW_DONE_35__ rc=0
+# ./test_inproc_connect >/dev/null 2>&1; echo RES test_inproc_connect $?; echo __PW_DONE_""36__ rc=$?
+RES test_inproc_connect 0
+__PW_DONE_36__ rc=0
+# ./test_invalid_rep >/dev/null 2>&1; echo RES test_invalid_rep $?; echo __PW_DONE_""37__ rc=$?
+RES test_invalid_rep 0
+__PW_DONE_37__ rc=0
+# ./test_iov >/dev/null 2>&1; echo RES test_iov $?; echo __PW_DONE_""38__ rc=$?
+RES test_iov 0
+__PW_DONE_38__ rc=0
+# ./test_ipc_wildcard >/dev/null 2>&1; echo RES test_ipc_wildcard $?; echo __PW_DONE_""39__ rc=$?
+RES test_ipc_wildcard 0
+__PW_DONE_39__ rc=0
+# ./test_issue_566 >/dev/null 2>&1; echo RES test_issue_566 $?; echo __PW_DONE_""40__ rc=$?
+RES test_issue_566 0
+__PW_DONE_40__ rc=0
+# ./test_last_endpoint >/dev/null 2>&1; echo RES test_last_endpoint $?; echo __PW_DONE_""41__ rc=$?
+RES test_last_endpoint 0
+__PW_DONE_41__ rc=0
+# ./test_many_sockets >/dev/null 2>&1; echo RES test_many_sockets $?; echo __PW_DONE_""42__ rc=$?
+RES test_many_sockets 0
+__PW_DONE_42__ rc=0
+# ./test_metadata >/dev/null 2>&1; echo RES test_metadata $?; echo __PW_DONE_""43__ rc=$?
+RES test_metadata 0
+__PW_DONE_43__ rc=0
+# ./test_mock_pub_sub >/dev/null 2>&1; echo RES test_mock_pub_sub $?; echo __PW_DONE_""44__ rc=$?
+RES test_mock_pub_sub 0
+__PW_DONE_44__ rc=0
+# ./test_monitor >/dev/null 2>&1; echo RES test_monitor $?; echo __PW_DONE_""45__ rc=$?
+RES test_monitor 0
+__PW_DONE_45__ rc=0
+# ./test_msg_ffn >/dev/null 2>&1; echo RES test_msg_ffn $?; echo __PW_DONE_""46__ rc=$?
+RES test_msg_ffn 0
+__PW_DONE_46__ rc=0
+# ./test_msg_flags >/dev/null 2>&1; echo RES test_msg_flags $?; echo __PW_DONE_""47__ rc=$?
+RES test_msg_flags 0
+__PW_DONE_47__ rc=0
+# ./test_msg_init >/dev/null 2>&1; echo RES test_msg_init $?; echo __PW_DONE_""48__ rc=$?
+RES test_msg_init 0
+__PW_DONE_48__ rc=0
+# ./test_pair_inproc >/dev/null 2>&1; echo RES test_pair_inproc $?; echo __PW_DONE_""49__ rc=$?
+RES test_pair_inproc 0
+__PW_DONE_49__ rc=0
+# ./test_pair_ipc >/dev/null 2>&1; echo RES test_pair_ipc $?; echo __PW_DONE_""50__ rc=$?
+RES test_pair_ipc 0
+__PW_DONE_50__ rc=0
+# ./test_pair_tcp >/dev/null 2>&1; echo RES test_pair_tcp $?; echo __PW_DONE_""51__ rc=$?
+RES test_pair_tcp 0
+__PW_DONE_51__ rc=0
+# ./test_peer >/dev/null 2>&1; echo RES test_peer $?; echo __PW_DONE_""52__ rc=$?
+RES test_peer 0
+__PW_DONE_52__ rc=0
+# ./test_peer_disconnect >/dev/null 2>&1; echo RES test_peer_disconnect $?; echo __PW_DONE_""53__ rc=$?
+RES test_peer_disconnect 0
+__PW_DONE_53__ rc=0
+# ./test_poller >/dev/null 2>&1; echo RES test_poller $?; echo __PW_DONE_""54__ rc=$?
+RES test_poller 0
+__PW_DONE_54__ rc=0
+# ./test_probe_router >/dev/null 2>&1; echo RES test_probe_router $?; echo __PW_DONE_""55__ rc=$?
+RES test_probe_router 0
+__PW_DONE_55__ rc=0
+# ./test_proxy >/dev/null 2>&1; echo RES test_proxy $?; echo __PW_DONE_""56__ rc=$?
+RES test_proxy 0
+__PW_DONE_56__ rc=0
+# ./test_proxy_hwm >/dev/null 2>&1; echo RES test_proxy_hwm $?; echo __PW_DONE_""57__ rc=$?
+RES test_proxy_hwm 0
+__PW_DONE_57__ rc=0
+# ./test_proxy_single_socket >/dev/null 2>&1; echo RES test_proxy_single_socket $?; echo __PW_DONE_""58__ rc=$?
+RES test_proxy_single_socket 0
+__PW_DONE_58__ rc=0
+# ./test_proxy_steerable >/dev/null 2>&1; echo RES test_proxy_steerable $?; echo __PW_DONE_""59__ rc=$?
+RES test_proxy_steerable 0
+__PW_DONE_59__ rc=0
+# ./test_proxy_terminate >/dev/null 2>&1; echo RES test_proxy_terminate $?; echo __PW_DONE_""60__ rc=$?
+RES test_proxy_terminate 0
+__PW_DONE_60__ rc=0
+# ./test_pub_invert_matching >/dev/null 2>&1; echo RES test_pub_invert_matching $?; echo __PW_DONE_""61__ rc=$?
+RES test_pub_invert_matching 0
+__PW_DONE_61__ rc=0
+# ./test_pubsub_topics_count >/dev/null 2>&1; echo RES test_pubsub_topics_count $?; echo __PW_DONE_""62__ rc=$?
+RES test_pubsub_topics_count 0
+__PW_DONE_62__ rc=0
+# ./test_radio_dish >/dev/null 2>&1; echo RES test_radio_dish $?; echo __PW_DONE_""63__ rc=$?
+RES test_radio_dish 0
+__PW_DONE_63__ rc=0
+# ./test_rebind_ipc >/dev/null 2>&1; echo RES test_rebind_ipc $?; echo __PW_DONE_""64__ rc=$?
+RES test_rebind_ipc 0
+__PW_DONE_64__ rc=0
+# ./test_reconnect_ivl >/dev/null 2>&1; echo RES test_reconnect_ivl $?; echo __PW_DONE_""65__ rc=$?
+RES test_reconnect_ivl 1
+__PW_DONE_65__ rc=0
+# ./test_reconnect_options >/dev/null 2>&1; echo RES test_reconnect_options $?; echo __PW_DONE_""66__ rc=$?
+RES test_reconnect_options 0
+__PW_DONE_66__ rc=0
+# ./test_req_correlate >/dev/null 2>&1; echo RES test_req_correlate $?; echo __PW_DONE_""67__ rc=$?
+RES test_req_correlate 0
+__PW_DONE_67__ rc=0
+# ./test_req_relaxed >/dev/null 2>&1; echo RES test_req_relaxed $?; echo __PW_DONE_""68__ rc=$?
+RES test_req_relaxed 0
+__PW_DONE_68__ rc=0
+# ./test_reqrep_device >/dev/null 2>&1; echo RES test_reqrep_device $?; echo __PW_DONE_""69__ rc=$?
+RES test_reqrep_device 0
+__PW_DONE_69__ rc=0
+# ./test_reqrep_inproc >/dev/null 2>&1; echo RES test_reqrep_inproc $?; echo __PW_DONE_""70__ rc=$?
+RES test_reqrep_inproc 0
+__PW_DONE_70__ rc=0
+# ./test_reqrep_ipc >/dev/null 2>&1; echo RES test_reqrep_ipc $?; echo __PW_DONE_""71__ rc=$?
+RES test_reqrep_ipc 0
+__PW_DONE_71__ rc=0
+# ./test_reqrep_tcp >/dev/null 2>&1; echo RES test_reqrep_tcp $?; echo __PW_DONE_""72__ rc=$?
+RES test_reqrep_tcp 0
+__PW_DONE_72__ rc=0
+# ./test_router_handover >/dev/null 2>&1; echo RES test_router_handover $?; echo __PW_DONE_""73__ rc=$?
+RES test_router_handover 0
+__PW_DONE_73__ rc=0
+# ./test_router_mandatory >/dev/null 2>&1; echo RES test_router_mandatory $?; echo __PW_DONE_""74__ rc=$?
+RES test_router_mandatory 0
+__PW_DONE_74__ rc=0
+# ./test_router_mandatory_hwm >/dev/null 2>&1; echo RES test_router_mandatory_hwm $?; echo __PW_DONE_""75__ rc=$?
+RES test_router_mandatory_hwm 0
+__PW_DONE_75__ rc=0
+# ./test_router_notify >/dev/null 2>&1; echo RES test_router_notify $?; echo __PW_DONE_""76__ rc=$?
+RES test_router_notify 0
+__PW_DONE_76__ rc=0
+# ./test_scatter_gather >/dev/null 2>&1; echo RES test_scatter_gather $?; echo __PW_DONE_""77__ rc=$?
+RES test_scatter_gather 0
+__PW_DONE_77__ rc=0
+# ./test_security_gssapi >/dev/null 2>&1; echo RES test_security_gssapi $?; echo __PW_DONE_""78__ rc=$?
+RES test_security_gssapi 0
+__PW_DONE_78__ rc=0
+# ./test_security_no_zap_handler >/dev/null 2>&1; echo RES test_security_no_zap_handler $?; echo __PW_DONE_""79__ rc=$?
+RES test_security_no_zap_handler 0
+__PW_DONE_79__ rc=0
+# ./test_security_null >/dev/null 2>&1; echo RES test_security_null $?; echo __PW_DONE_""80__ rc=$?
+RES test_security_null 0
+__PW_DONE_80__ rc=0
+# ./test_security_plain >/dev/null 2>&1; echo RES test_security_plain $?; echo __PW_DONE_""81__ rc=$?
+RES test_security_plain 0
+__PW_DONE_81__ rc=0
+# ./test_security_zap >/dev/null 2>&1; echo RES test_security_zap $?; echo __PW_DONE_""82__ rc=$?
+RES test_security_zap 0
+__PW_DONE_82__ rc=0
+# ./test_setsockopt >/dev/null 2>&1; echo RES test_setsockopt $?; echo __PW_DONE_""83__ rc=$?
+RES test_setsockopt 0
+__PW_DONE_83__ rc=0
+# ./test_shutdown_stress >/dev/null 2>&1; echo RES test_shutdown_stress $?; echo __PW_DONE_""84__ rc=$?
+RES test_shutdown_stress 0
+__PW_DONE_84__ rc=0
+# ./test_socket_null >/dev/null 2>&1; echo RES test_socket_null $?; echo __PW_DONE_""85__ rc=$?
+RES test_socket_null 0
+__PW_DONE_85__ rc=0
+# ./test_socket_options_fuzzer >/dev/null 2>&1; echo RES test_socket_options_fuzzer $?; echo __PW_DONE_""86__ rc=$?
+RES test_socket_options_fuzzer 77
+__PW_DONE_86__ rc=0
+# ./test_sockopt_hwm >/dev/null 2>&1; echo RES test_sockopt_hwm $?; echo __PW_DONE_""87__ rc=$?
+RES test_sockopt_hwm 0
+__PW_DONE_87__ rc=0
+# ./test_socks >/dev/null 2>&1; echo RES test_socks $?; echo __PW_DONE_""88__ rc=$?
+RES test_socks 0
+__PW_DONE_88__ rc=0
+# ./test_sodium >/dev/null 2>&1; echo RES test_sodium $?; echo __PW_DONE_""89__ rc=$?
+RES test_sodium 0
+__PW_DONE_89__ rc=0
+# ./test_spec_dealer >/dev/null 2>&1; echo RES test_spec_dealer $?; echo __PW_DONE_""90__ rc=$?
+RES test_spec_dealer 0
+__PW_DONE_90__ rc=0
+# ./test_spec_pushpull >/dev/null 2>&1; echo RES test_spec_pushpull $?; echo __PW_DONE_""91__ rc=$?
+RES test_spec_pushpull 0
+__PW_DONE_91__ rc=0
+# ./test_spec_rep >/dev/null 2>&1; echo RES test_spec_rep $?; echo __PW_DONE_""92__ rc=$?
+RES test_spec_rep 0
+__PW_DONE_92__ rc=0
+# ./test_spec_req >/dev/null 2>&1; echo RES test_spec_req $?; echo __PW_DONE_""93__ rc=$?
+RES test_spec_req 0
+__PW_DONE_93__ rc=0
+# ./test_spec_router >/dev/null 2>&1; echo RES test_spec_router $?; echo __PW_DONE_""94__ rc=$?
+RES test_spec_router 0
+__PW_DONE_94__ rc=0
+# ./test_srcfd >/dev/null 2>&1; echo RES test_srcfd $?; echo __PW_DONE_""95__ rc=$?
+RES test_srcfd 0
+__PW_DONE_95__ rc=0
+# ./test_stream >/dev/null 2>&1; echo RES test_stream $?; echo __PW_DONE_""96__ rc=$?
+RES test_stream 0
+__PW_DONE_96__ rc=0
+# ./test_stream_disconnect >/dev/null 2>&1; echo RES test_stream_disconnect $?; echo __PW_DONE_""97__ rc=$?
+RES test_stream_disconnect 0
+__PW_DONE_97__ rc=0
+# ./test_stream_empty >/dev/null 2>&1; echo RES test_stream_empty $?; echo __PW_DONE_""98__ rc=$?
+RES test_stream_empty 0
+__PW_DONE_98__ rc=0
+# ./test_stream_exceeds_buffer >/dev/null 2>&1; echo RES test_stream_exceeds_buffer $?; echo __PW_DONE_""99__ rc=$?
+RES test_stream_exceeds_buffer 0
+__PW_DONE_99__ rc=0
+# ./test_stream_timeout >/dev/null 2>&1; echo RES test_stream_timeout $?; echo __PW_DONE_""100__ rc=$?
+RES test_stream_timeout 0
+__PW_DONE_100__ rc=0
+# ./test_sub_forward >/dev/null 2>&1; echo RES test_sub_forward $?; echo __PW_DONE_""101__ rc=$?
+RES test_sub_forward 0
+__PW_DONE_101__ rc=0
+# ./test_system >/dev/null 2>&1; echo RES test_system $?; echo __PW_DONE_""102__ rc=$?
+RES test_system 1
+__PW_DONE_102__ rc=0
+# ./test_tcp_accept_filter >/dev/null 2>&1; echo RES test_tcp_accept_filter $?; echo __PW_DONE_""103__ rc=$?
+RES test_tcp_accept_filter 0
+__PW_DONE_103__ rc=0
+# ./test_term_endpoint >/dev/null 2>&1; echo RES test_term_endpoint $?; echo __PW_DONE_""104__ rc=$?
+RES test_term_endpoint 0
+__PW_DONE_104__ rc=0
+# ./test_thread_safe >/dev/null 2>&1; echo RES test_thread_safe $?; echo __PW_DONE_""105__ rc=$?
+RES test_thread_safe 0
+__PW_DONE_105__ rc=0
+# ./test_timeo >/dev/null 2>&1; echo RES test_timeo $?; echo __PW_DONE_""106__ rc=$?
+RES test_timeo 0
+__PW_DONE_106__ rc=0
+# ./test_timers >/dev/null 2>&1; echo RES test_timers $?; echo __PW_DONE_""107__ rc=$?
+RES test_timers 0
+__PW_DONE_107__ rc=0
+# ./test_unbind_wildcard >/dev/null 2>&1; echo RES test_unbind_wildcard $?; echo __PW_DONE_""108__ rc=$?
+RES test_unbind_wildcard 0
+__PW_DONE_108__ rc=0
+# ./test_use_fd >/dev/null 2>&1; echo RES test_use_fd $?; echo __PW_DONE_""109__ rc=$?
+RES test_use_fd 0
+__PW_DONE_109__ rc=0
+# ./test_ws_transport >/dev/null 2>&1; echo RES test_ws_transport $?; echo __PW_DONE_""110__ rc=$?
+RES test_ws_transport 0
+__PW_DONE_110__ rc=0
+# ./test_xpub_manual >/dev/null 2>&1; echo RES test_xpub_manual $?; echo __PW_DONE_""111__ rc=$?
+RES test_xpub_manual 0
+__PW_DONE_111__ rc=0
+# ./test_xpub_manual_last_value >/dev/null 2>&1; echo RES test_xpub_manual_last_value $?; echo __PW_DONE_""112__ rc=$?
+RES test_xpub_manual_last_value 0
+__PW_DONE_112__ rc=0
+# ./test_xpub_nodrop >/dev/null 2>&1; echo RES test_xpub_nodrop $?; echo __PW_DONE_""113__ rc=$?
+RES test_xpub_nodrop 0
+__PW_DONE_113__ rc=0
+# ./test_xpub_topic >/dev/null 2>&1; echo RES test_xpub_topic $?; echo __PW_DONE_""114__ rc=$?
+RES test_xpub_topic 0
+__PW_DONE_114__ rc=0
+# ./test_xpub_verbose >/dev/null 2>&1; echo RES test_xpub_verbose $?; echo __PW_DONE_""115__ rc=$?
+RES test_xpub_verbose 0
+__PW_DONE_115__ rc=0
+# ./test_xpub_welcome_msg >/dev/null 2>&1; echo RES test_xpub_welcome_msg $?; echo __PW_DONE_""116__ rc=$?
+RES test_xpub_welcome_msg 0
+__PW_DONE_116__ rc=0
+# ./test_xsub_verbose >/dev/null 2>&1; echo RES test_xsub_verbose $?; echo __PW_DONE_""117__ rc=$?
+RES test_xsub_verbose 0
+__PW_DONE_117__ rc=0
+# ./test_zmq_poll_fd >/dev/null 2>&1; echo RES test_zmq_poll_fd $?; echo __PW_DONE_""118__ rc=$?
+RES test_zmq_poll_fd 0
+__PW_DONE_118__ rc=0
+# ./test_zmq_ppoll_fd >/dev/null 2>&1; echo RES test_zmq_ppoll_fd $?; echo __PW_DONE_""119__ rc=$?
+RES test_zmq_ppoll_fd 0
+__PW_DONE_119__ rc=0
+# ./test_zmq_ppoll_signals >/dev/null 2>&1; echo RES test_zmq_ppoll_signals $?; echo __PW_DONE_""120__ rc=$?
+RES test_zmq_ppoll_signals 0
+__PW_DONE_120__ rc=0
+# 
