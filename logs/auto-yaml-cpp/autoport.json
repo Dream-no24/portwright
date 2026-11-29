@@ -1,0 +1,26 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 0,
+      "seconds": 167.2,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 0,
+      "seconds": 167.1,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": []
+}

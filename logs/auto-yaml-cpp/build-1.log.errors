@@ -1,0 +1,5 @@
+[54/57] Linking CXX static library lib/libgtest_main.a
+[55/57] Linking CXX static library lib/libgmock.a
+[56/57] Linking CXX static library lib/libgmock_main.a
+[57/57] Linking CXX executable test/yaml-cpp-tests
+cc: warning - lang-c++ is deprecated

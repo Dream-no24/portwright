@@ -1,0 +1,1 @@
+./yaml-cpp-tests > /tmp/t/yaml-cpp-tests.out 2>&1; echo RES yaml-cpp-tests $?; tail -3 /tmp/t/yaml-cpp-tests.out
