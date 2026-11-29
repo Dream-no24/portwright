@@ -7,7 +7,7 @@ error to a documented Linux→QNX difference, patches, rebuilds, and finally boo
 project's test suite. When no rule fits, a large language model (any OpenAI-compatible endpoint) proposes a fix;
 the fix is kept only if the next QNX build gets better, and accepted fixes become new rules.
 
-Why: developers keep opening "does it build on QNX?" issues (e.g. cpptrace #235, libzmq #4150, paho.mqtt.c #1558),
+Why: developers keep opening "does it build on QNX?" issues (e.g. cpptrace #235, spdlog #2162, paho.mqtt.c #1558),
 and the QNX open-source ecosystem grows one hand-made port at a time.
 
 ## Results (QNX SDP 8.0.0 build 141, x86_64, QEMU)
@@ -18,7 +18,7 @@ and the QNX open-source ecosystem grows one hand-made port at a time.
 | Library (stars) | Human edits to reach a QNX build | Iterations | How | Tests on QNX 8.0 | Evidence |
 |---|---|---|---|---|---|
 | cpptrace (1.5k) — upstream asks for QNX (#235) | **0** | 3 | 6 rules + 2 static hazard fixes | **155 / 155 pass** | logs/auto-cpptrace/AUTOPORT_REPORT.md, qemu-tests3.log |
-| libzmq (11k) — open QNX build issue (#4150) | **0** (LLM path, learned rules disabled) | 3 | Gemini 3.6 Flash + gpt-oss-120b (free tiers), each fix build-gated | 106 pass · 9 skipped (exit 77) · 3 fail | logs/auto-libzmq-llm2/ |
+| libzmq (11k) — CMake build fails on QNX 8.0 as shipped | **0** (LLM path, learned rules disabled) | 3 | Gemini 3.6 Flash + gpt-oss-120b (free tiers), each fix build-gated | 106 pass · 9 skipped (exit 77) · 3 fail | logs/auto-libzmq-llm2/ |
 | libzmq, rule path | 0 in the final run (2 rules were added after reading its first failure) | 2 | rules | **109 pass** · 9 skipped · 2 fail | logs/auto-libzmq/ |
 | spdlog (26k) | **0**, no new rules | 3 | 2 rules learned earlier on libzmq + 1 seed rule | example OK; **216 / 216 test cases pass when run individually**; whole-suite run crashes (open) | logs/auto-spdlog-2026-11-28-original/ (autoport + tests), logs/debug/spdlog-crash.log, logs/investigate/ |
 
