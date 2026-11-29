@@ -259,3 +259,26 @@ rules:
       `add_compile_definitions(_QNX_SOURCE)`, before the checks run.
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/devel_Conformance.html"
 
+  - id: qnx-missing-lregex
+    category: linker
+    verified: true  # 2026-11-29: SDP 8.0.0 build 141 ships target/qnx/x86_64/lib/libregex.a, regcomp is declared in <regex.h>
+    regex: "undefined reference to `(?:regcomp|regexec|regfree|regerror)'"
+    explanation: >-
+      On QNX Neutrino the POSIX regular-expression functions are not in libc; they live in
+      libregex, so programs that call regcomp/regexec fail to link without -lregex.
+    fix_recipe: >-
+      Under QNX link the target against `regex`, e.g. `if(QNX) target_link_libraries(<target> PRIVATE regex) endif()`.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/r/regcomp.html"
+
+  - id: qnx-endian-netbyte
+    category: headers
+    verified: true  # 2026-11-29: SDP 8.0.0 build 141, htobe32/be32toh found only in target/qnx/usr/include/net/netbyte.h
+    regex: "(undefined reference to `(?:htobe|htole|be|le)(?:16|32|64)(?:toh)?'|implicit declaration of function '(?:htobe|htole|be|le)(?:16|32|64)(?:toh)?')"
+    explanation: >-
+      glibc declares htobe32/be32toh and the other byte-order helpers in <endian.h>. QNX has no
+      <endian.h>; the same macros are in <net/netbyte.h>. Without it the calls are implicitly
+      declared as functions and the link fails.
+    fix_recipe: >-
+      Include <net/netbyte.h> under `#if defined(__QNX__)` where <endian.h> is used, or add
+      `-include net/netbyte.h` to the QNX compile options.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/e/endian_be32.html"

@@ -217,6 +217,29 @@ class Patcher:
             return t[:m.end()] + block + t[m.end():]
         return self._rw(top, fix, "qnx-missing-lsocket", "link libsocket on QNX (top-level CMakeLists)")
 
+    def _cmake_qnx_block(self, rule: str, comment: str, body: str, what: str) -> bool:
+        top = self.root / "CMakeLists.txt"
+        if not top.exists():
+            return False
+        def fix(t: str) -> str:
+            if f"portwright: {rule}" in t:
+                return t
+            m = re.search(r"^[ \t]*project[ \t]*\([^)]*\)[^\n]*\n", t, re.M | re.I)
+            if not m:
+                return t
+            block = f"# portwright: {rule} - {comment}\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  {body}\nendif()\n"
+            return t[:m.end()] + block + t[m.end():]
+        return self._rw(top, fix, rule, what)
+
+    def link_regex(self, _d=None) -> bool:
+        return self._cmake_qnx_block("qnx-missing-lregex", "POSIX regex lives in libregex on QNX",
+                                     "link_libraries(regex)", "link libregex on QNX (top-level CMakeLists)")
+
+    def netbyte(self, _d=None) -> bool:
+        return self._cmake_qnx_block("qnx-endian-netbyte", "htobe32/be32toh & co. are declared in <net/netbyte.h> on QNX",
+                                     "add_compile_options(-include net/netbyte.h)",
+                                     "make <net/netbyte.h> visible on QNX (top-level CMakeLists)")
+
     def qnx_source(self, _d=None) -> bool:
         top = self.root / "CMakeLists.txt"
         if not top.exists():
@@ -279,6 +302,8 @@ RECIPES = {
     "qnx-missing-lsocket": "link_socket",
     "qnx-feature-test-macros": "qnx_source",
     "qnx-probe-feature-macros": "qnx_source",
+    "qnx-missing-lregex": "link_regex",
+    "qnx-endian-netbyte": "netbyte",
 }
 
 
