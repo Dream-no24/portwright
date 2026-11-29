@@ -1,0 +1,1 @@
+LD_LIBRARY_PATH=/tmp/t ./uv_run_tests_a  > /tmp/t/uv_run_tests_a.out 2>&1; echo RES uv_run_tests_a $?; grep -aE "^\[  (PASSED|FAILED) |tests? from .* ran|tests? passed|Tests:|FAIL" /tmp/t/uv_run_tests_a.out | sed -E "s/ \([0-9.]+ m?s( total)?\)//" | head -40; tail -3 /tmp/t/uv_run_tests_a.out

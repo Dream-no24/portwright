@@ -1,0 +1,76 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 41.8,
+      "errors": 3,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "qnx-proc-self-exe",
+          "file": "src/unix/procfs-exepath.c",
+          "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 41.9,
+      "errors": 3,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "undefined reference to `__isfinite'",
+        "undefined reference to `__isinf'"
+      ]
+    },
+    {
+      "n": 3,
+      "rc": 0,
+      "seconds": 41.5,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "2 files changed, 20 insertions(+), 1 deletion(-)",
+  "edits": [
+    {
+      "rule": "qnx-proc-self-exe",
+      "file": "src/unix/procfs-exepath.c",
+      "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+    }
+  ],
+  "llm": [
+    {
+      "model": "gemini:gemini-3.6-flash",
+      "diagnosis": "On QNX Neutrino, floating-point classification functions/macros such as `isfinite` and `isinf` expand to calls to `__isfinite` and `__isinf`, which reside in the math library (`libm`). When building with CMake on QNX, `-lm` (and `-lsocket` for BSD socket functions) must be explicitly linked via `uv_libraries` so the linker can resolve these symbols.",
+      "edits": [
+        {
+          "file": "CMakeLists.txt",
+          "find": "# Qemu Build\noption(QEMU \"build for qemu\" OFF)\nif(QEMU)\n  list(APPEND uv_defines __QEMU__=1)\nendif()",
+          "replace": "# Qemu Build\noption(QEMU \"build for qemu\" OFF)\nif(QEMU)\n  list(APPEND uv_defines __QEMU__=1)\nendif()\n\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  list(APPEND uv_libraries m socket)\nendif()"
+        }
+      ],
+      "rule": {
+        "id": "qnx-libm-isfinite",
+        "regex": "undefined reference to `__is(finite|inf)'",
+        "explanation": "On QNX Neutrino, math floating-point macros (such as isfinite and isinf) resolve to internal library functions __isfinite and __isinf inside libm.so. Applications using math header macros must explicitly link against libm (-lm).",
+        "fix_recipe": "Add 'm' (and 'socket' if networking is used) to the target libraries in CMake when CMAKE_SYSTEM_NAME is QNX."
+      },
+      "provider_errors": [],
+      "accepted": true
+    }
+  ]
+}

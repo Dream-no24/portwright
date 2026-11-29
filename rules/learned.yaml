@@ -37,3 +37,15 @@ rules:
   learned_from: mbedtls-auto
   note: accepted because the next QNX build had fewer errors; confirm with on-target
     tests before trusting
+- id: qnx-libm-isfinite
+  regex: undefined reference to `__is(finite|inf)'
+  explanation: On QNX Neutrino, math floating-point macros (such as isfinite and isinf)
+    resolve to internal library functions __isfinite and __isinf inside libm.so. Applications
+    using math header macros must explicitly link against libm (-lm).
+  fix_recipe: Add 'm' (and 'socket' if networking is used) to the target libraries
+    in CMake when CMAKE_SYSTEM_NAME is QNX.
+  verified: false
+  source: llm
+  learned_from: libuv-auto
+  note: accepted because the next QNX build had fewer errors; confirm with on-target
+    tests before trusting

@@ -1,0 +1,5 @@
+[477/481] Building C object CMakeFiles/uv_run_tests_a.dir/test/test-udp-reuseport.c.o
+[478/481] Building C object CMakeFiles/uv_run_tests_a.dir/test/test-uname.c.o
+[479/481] Building C object CMakeFiles/uv_run_tests_a.dir/test/test-walk-handles.c.o
+[480/481] Building C object CMakeFiles/uv_run_tests_a.dir/test/test-watcher-cross-stop.c.o
+[481/481] Linking C executable uv_run_tests_a

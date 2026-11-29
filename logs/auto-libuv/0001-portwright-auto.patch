@@ -1,0 +1,50 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ab0413b6..c3f7f91f 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -40,6 +40,10 @@ if(QEMU)
+   list(APPEND uv_defines __QEMU__=1)
+ endif()
+ 
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  list(APPEND uv_libraries m socket)
++endif()
++
+ # Note: these are mutually exclusive.
+ option(ASAN "Enable AddressSanitizer (ASan)" OFF)
+ option(MSAN "Enable MemorySanitizer (MSan)" OFF)
+diff --git a/src/unix/procfs-exepath.c b/src/unix/procfs-exepath.c
+index 00dc021f..5e3b23e1 100644
+--- a/src/unix/procfs-exepath.c
++++ b/src/unix/procfs-exepath.c
+@@ -24,6 +24,21 @@
+ 
+ #include <stddef.h>
+ #include <unistd.h>
++#if defined(__QNX__)
++// portwright (qnx-proc-self-exe): QNX has no /proc/self/exe symlink; /proc/self/exefile holds the path as text
++#include <stdio.h>
++#include <sys/types.h>
++static inline ssize_t portwright_readlink_self_exe(char* buf, size_t n) {
++    FILE* f = fopen("/proc/self/exefile", "r");
++    if(!f) return -1;
++    size_t r = fread(buf, 1, n, f);
++    fclose(f);
++    while(r > 0 && (buf[r - 1] == '\n' || buf[r - 1] == '\0')) r--;
++    return r > 0 ? (ssize_t)r : -1;
++}
++#else
++#define portwright_readlink_self_exe(b, n) readlink("/proc/self/exe", (b), (n))
++#endif
+ 
+ int uv_exepath(char* buffer, size_t* size) {
+   ssize_t n;
+@@ -33,7 +48,7 @@ int uv_exepath(char* buffer, size_t* size) {
+ 
+   n = *size - 1;
+   if (n > 0)
+-    n = readlink("/proc/self/exe", buffer, n);
++    n = portwright_readlink_self_exe( buffer, n);
+ 
+   if (n == -1)
+     return UV__ERR(errno);

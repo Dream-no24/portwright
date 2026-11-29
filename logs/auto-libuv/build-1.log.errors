@@ -1,0 +1,11 @@
+      2 test-fs.c:(.text+0x237a): undefined reference to `__isfinite'
+      2 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test-fs.c:(.text+0x2649): undefined reference to `__isinf'
+      2 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test-fs.c:(.text+0x25f9): undefined reference to `__isinf'
+      2 /home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test-fs.c:(.text+0x24c5): undefined reference to `__isfinite'
+      1 FAILED: uv_run_tests_a 
+      1 FAILED: uv_run_tests 
+test-fs.c:(.text+0x237a): undefined reference to `__isfinite'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test-fs.c:(.text+0x24c5): undefined reference to `__isfinite'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test-fs.c:(.text+0x25f9): undefined reference to `__isinf'
+/home/vscode/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: test-fs.c:(.text+0x2649): undefined reference to `__isinf'
+ninja: build stopped: cannot make progress due to previous errors.
