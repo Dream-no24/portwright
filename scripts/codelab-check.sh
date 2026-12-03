@@ -21,4 +21,5 @@ step 4b-make-vm bash "$REPO/scripts/make-vm.sh"
 step 4c-hello-run bash -c "cd ~/cl && python3 $REPO/scripts/qemu-run.py --image ~/vm/output/disk-qemu --serve . --log hello.log 'sleep 20; cd /tmp && curl -s --retry 10 --retry-connrefused -O http://10.0.2.2:8000/hello && chmod +x hello && ./hello' 'echo end'; grep -a Hello hello.log"
 step 5-spdlog bash "$REPO/scripts/autoport.sh" spdlog https://github.com/gabime/spdlog.git v1.x "-DSPDLOG_BUILD_TESTS=ON -DSPDLOG_BUILD_EXAMPLE=ON" "example/example"
 cat $T
+[ -n "${PORTWRIGHT_PUSH_LOGS:-}" ] || { echo "done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)"; exit 0; }
 cd "$REPO" && git add logs && git commit -qm "log: codelab check on a fresh codespace" && git pull -q --rebase && git push -q && echo pushed

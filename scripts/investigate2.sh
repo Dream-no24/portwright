@@ -9,4 +9,5 @@ python3 "$REPO/scripts/qemu-run.py" --image ~/vm/output/disk-qemu --serve $S --l
   "cd /data/var/tmp/real && rm -rf logs; ./spdlog-utests > b.txt 2>&1; echo all_realdir rc=\$?; tail -3 b.txt" \
   "cd /data/var/tmp/real && ./spdlog-utests '~[rotating_logger]' > c.txt 2>&1; echo all_but_rotating rc=\$?; tail -3 c.txt" \
   "echo end"
+[ -n "${PORTWRIGHT_PUSH_LOGS:-}" ] || { echo "done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)"; exit 0; }
 cd "$REPO" && git add logs && git commit -qm "log: investigate2" && git pull -q --rebase && git push -q && echo pushed

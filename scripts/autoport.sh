@@ -21,4 +21,5 @@ if [ -n "$TGLOB" ]; then
     tr -d '\r' < "$OUT/qemu-tests.log" | grep -E "^RES |PASSED|FAILED|tests from .* ran" > "$OUT/test-results.txt"
   fi
 fi
+[ -n "${PORTWRIGHT_PUSH_LOGS:-}" ] || { echo "done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)"; exit 0; }
 cd "$REPO" && git add logs rules && git commit -qm "log: portwright autoport $NAME" && git pull -q --rebase && git push -q && echo pushed

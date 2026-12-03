@@ -17,4 +17,5 @@ python3 "$REPO/scripts/qemu-run.py" --image ~/vm/output/disk-qemu --serve $S --l
   "./spdlog-utests --order rand --rng-seed 7 -d yes > s2.txt 2>&1; echo spdlog_rand rc=\$?; tail -4 s2.txt" \
   "./spdlog-utests '~[daily_logger]' > s3.txt 2>&1; echo spdlog_nodaily rc=\$?; tail -3 s3.txt" \
   "echo end"
+[ -n "${PORTWRIGHT_PUSH_LOGS:-}" ] || { echo "done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)"; exit 0; }
 cd "$REPO" && git add logs && git commit -qm "log: investigate" && git pull -q --rebase && git push -q && echo pushed

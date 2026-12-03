@@ -14,4 +14,5 @@ if [ -x $W/build/unittest ]; then
     "sleep 20; mkdir -p /tmp/src/test/unit/lib && cd /tmp && curl -s --retry 10 --retry-connrefused --retry-delay 3 -o /tmp/src/test/unit/lib/formatting.cpp http://10.0.2.2:8000/test/unit/lib/formatting.cpp && for f in unittest demo; do curl -s --retry 5 -o \$f http://10.0.2.2:8000/build/\$f; chmod +x \$f; done" \
     "./unittest 2>&1 | grep -E \"PASSED|FAILED|tests from .* ran\"" "./demo 2>&1 | head -12"
 fi
+[ -n "${PORTWRIGHT_PUSH_LOGS:-}" ] || { echo "done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)"; exit 0; }
 cd "$REPO" && git add logs && git commit -qm "log: portwright autoport cpptrace" && git pull -q --rebase && git push -q && echo pushed

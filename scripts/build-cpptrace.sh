@@ -22,4 +22,5 @@ echo "== build tail"; tail -40 build/full-build.log
 echo "== result (ARCH=${ARCH:-x86_64})"; file build/unittest build/demo 2>&1 | cut -c1-160; find build -maxdepth 3 -type f -perm -u+x -newer CMakeLists.txt ! -name "*.so*" ! -name "*.sh" | head -20; date
 } >> "$LOG" 2>&1
 grep -c "error:" "$LOG" | sed 's/^/error_lines=/' >> "$LOG"
+[ -n "${PORTWRIGHT_PUSH_LOGS:-}" ] || { echo "done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)"; exit 0; }
 cd "$REPO" && git add logs && git commit -qm "log: cpptrace build $RUN" && git pull -q --rebase && git push -q && echo "pushed $LOG"

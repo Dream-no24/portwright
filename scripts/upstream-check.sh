@@ -39,4 +39,5 @@ libzmq)
   (cd $N && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON -DWITH_DOCS=OFF > /dev/null 2>&1 && cmake --build build -j2 > $OUT/libzmq-linux-build.log 2>&1; echo "linux_build_rc=$?" >> $OUT/libzmq-summary.txt
    cd build && timeout 1500 ctest -j2 --timeout 120 2>&1 | tail -25 > $OUT/libzmq-linux-ctest.txt); rm -f $OUT/libzmq-linux-build.log; tail -3 $OUT/libzmq-linux-ctest.txt >> $OUT/libzmq-summary.txt ;;
 esac; done
+[ -n "${PORTWRIGHT_PUSH_LOGS:-}" ] || { echo "done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)"; exit 0; }
 cd "$REPO" && git add logs && git commit -qm "log: upstream-check $WHAT" && git pull -q --rebase && git push -q && echo pushed

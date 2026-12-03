@@ -18,4 +18,5 @@ if ls $W/build/bin/test_* >/dev/null 2>&1; then
   tr -d '\r' < "$OUT/qemu-tests.log" | grep -E "^RES test_" | awk '{ if($3==0) p++; else {f++; print "FAIL", $2, $3} } END { print "RESULT pass=" p+0, "fail=" f+0 }' > "$OUT/test-results.txt"
   grep -c "TIMEOUT cmd" "$OUT/qemu-tests.log" | sed 's/^/timeouts=/' >> "$OUT/test-results.txt"
 fi
+[ -n "${PORTWRIGHT_PUSH_LOGS:-}" ] || { echo "done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)"; exit 0; }
 cd "$REPO" && git add logs && git commit -qm "log: portwright autoport libzmq" && git pull -q --rebase && git push -q && echo pushed
