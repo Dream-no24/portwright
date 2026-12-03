@@ -24,6 +24,21 @@ echo "[2/3] installing QNX SDP 8.0 baseline into $DEST"
 "$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -syncLicenseKeys || true
 # A new host must activate the license once (counts as one activation of your license; see README > GitHub Action).
 [ -n "${QNX_LICENSE_KEY:-}" ] && "$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -activateLicenseKey "$QNX_LICENSE_KEY" >/dev/null
-"$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -cleanInstall -mirrorBaseline qnx800 -installBaseline com.qnx.qnx800 -destination "$DEST"
+KEYRE='[0-9A-Z]{4}(-[0-9A-Z]{4}){4}'
+install_sdp() {  # prints the install log with license keys masked
+  "$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -cleanInstall -mirrorBaseline qnx800 -installBaseline com.qnx.qnx800 -destination "$DEST" 2>&1 \
+    | tee "$WORK/install.raw" | sed -E "s/$KEYRE/XXXX-XXXX-XXXX-XXXX-XXXX/g"
+  return "${PIPESTATUS[0]}"
+}
+if ! install_sdp; then
+  KEY=$(grep -E -o "$KEYRE" "$WORK/install.raw" | head -1)
+  if grep -q "not activated" "$WORK/install.raw" && [ -n "$KEY" ]; then
+    echo "[2b] license key is not activated on this machine: activating it (uses one activation of YOUR license)"
+    "$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -activateLicenseKey "$KEY" > /dev/null
+    install_sdp
+  else
+    echo "SDP install failed (see output above)"; exit 1
+  fi
+fi
 echo "[3/3] done. Next: source $DEST/qnxsdp-env.sh && qcc -V"
 du -sh "$DEST" || true
