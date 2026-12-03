@@ -6,7 +6,7 @@
 
 **Reproduce in one command** (needs your own free QNX license, see [docs/CODELAB.md](docs/CODELAB.md) step 1): open the Codespace, then run
 `QNX_USER=<your myQNX email> bash scripts/quickstart.sh`. It installs QNX SDP 8.0, boots QNX 8.0 in QEMU, ports cpptrace with no human edits and runs its own tests on QNX
-(about 25 minutes). Pre-recorded results of the same steps: [logs/auto-cpptrace/](logs/auto-cpptrace/) and the [port records](docs/reports/).
+(about 25 minutes). The same steps (SDP install, QEMU image, port, tests) were run end to end in a fresh 2-core Codespace on 2026-11-29 (about 18 minutes, see [logs/codelab-check/](logs/codelab-check/)); `quickstart.sh` chains them and has not yet been timed as a single script. Pre-recorded results of the same steps: [logs/auto-cpptrace/](logs/auto-cpptrace/) and the [port records](docs/reports/).
 
 You point portwright at a repository and run one command (or add the GitHub Action). Nobody touches the code
 until a reviewable patch comes out; the human's job is the final review.
