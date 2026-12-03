@@ -23,10 +23,10 @@ still() { ffmpeg -y -loglevel error -loop 1 -t ${2:-8} -i "$1" -vf "scale=$W:$SW
 still "$A/scene1_cpptrace_235.png" 7 $OUT/s1a.mp4; still "$A/scene1_paho_1558.png" 7 $OUT/s1b.mp4
 printf "file '%s'\n" $OUT/s1a.mp4 $OUT/s1b.mp4 > $OUT/s1.txt; ffmpeg -y -loglevel error -f concat -safe 0 -i $OUT/s1.txt -c copy $OUT/s1.mp4
 still "$MEDIA/command.png" 8 $OUT/s2b.mp4; still "$MEDIA/results.png" 10 $OUT/s8r.mp4; still "$MEDIA/results.png" 3 $OUT/s9r.mp4
-seg qnx_01 $OUT/s1.mp4; seg qnx_02 $OUT/s2.mp4; seg qnx_02b $OUT/s2b.mp4; seg qnx_03 $OUT/s3.mp4; seg qnx_04 $OUT/s4.mp4
+seg qnx_01 $OUT/s1.mp4; seg qnx_02c $OUT/s2c.mp4; seg qnx_02 $OUT/s2.mp4; seg qnx_03 $OUT/s3.mp4; seg qnx_04 $OUT/s4.mp4
 seg qnx_05 $OUT/s5.mp4; seg qnx_06 $OUT/s6.mp4; seg qnx_07 $OUT/s7.mp4; seg qnx_08 $OUT/s8r.mp4; PAD=1.5 seg qnx_09 $OUT/s9r.mp4
 ls $OUT/fin_*.mp4 | sed 's/.*fin_//' | sort -V >/dev/null
-for id in qnx_01 qnx_02 qnx_02b qnx_03 qnx_04 qnx_05 qnx_06 qnx_07 qnx_08 qnx_09; do echo "file '$OUT/fin_$id.mp4'"; done > $OUT/fin2.txt
+for id in qnx_01 qnx_02c qnx_02 qnx_03 qnx_04 qnx_05 qnx_06 qnx_07 qnx_08 qnx_09; do echo "file '$OUT/fin_$id.mp4'"; done > $OUT/fin2.txt
 ffmpeg -y -loglevel error -f concat -safe 0 -i $OUT/fin2.txt -c copy $OUT/video_only.mp4
 INS=(); FC=""; k=0; n=0
 while IFS=, read -r id st t ad; do INS+=(-i $MEDIA/narration/$id.flac); ms=$(python3 -c "print(int(($st+$LEAD)*1000))"); FC+="[$k:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=${ms}|${ms}[a$k];"; k=$((k+1)); done < $OUT/timing2.csv

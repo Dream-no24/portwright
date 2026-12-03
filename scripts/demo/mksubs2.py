@@ -7,7 +7,7 @@ import difflib, json, math, os, re, struct, subprocess, sys
 
 SPOKEN = [  # spoken form in the script -> written form on screen
     ("one hundred fifty-five of one hundred fifty-five", "155 of 155"),
-    ("eight point oh", "8.0"), ("Fifty", "50"), ("fourteen", "14"), ("nine", "9"),
+    ("eight point oh", "8.0"), ("four point four", "4.4"), ("Fifty", "50"), ("fourteen", "14"), ("nine", "9"),
     ("three iterations", "3 iterations"), ("Three iterations", "Three iterations"),
 ]
 

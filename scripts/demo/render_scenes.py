@@ -60,6 +60,9 @@ SCENES = {
     "s2": ("An unmodified library on QNX 8.0: cpptrace", [
         (transcript("s2_cmd1.txt"), transcript("s2_out1.txt")),
         ("cmake --build build -- -k 0 2>&1 | grep -c 'error:'", "50")]),
+    "s2c": ("One command on a fresh Ubuntu 24.04 machine (excerpt of the real run log)", [
+        ("QNX_USER=<myQNX email> bash scripts/quickstart.sh",
+         [transcript("s2c_chunk1.txt"), transcript("s2c_chunk2.txt"), transcript("s2c_chunk3.txt")])]),
     "s3": ("portwright autoport: rules first, every fix linked to QNX docs", [
         ("bash scripts/autoport.sh cpptrace-demo <cpptrace@91b6b78> ...", transcript("s3_out1.txt")),
         ("sed -n '5,20p' logs/auto-cpptrace/AUTOPORT_REPORT.md | cut -c1-86",
@@ -99,10 +102,12 @@ def build(scene, total, outdir):
         for l in wrap("$ " + cmd):
             lines.append((l, GREEN, True))
         push(0.8)
-        for l in wrap(out):
-            lines.append((l, FG, False))
-        lines.append(("", FG, False))
-        push(hold)
+        chunks = out if isinstance(out, list) else [out]
+        for ci, ch in enumerate(chunks):
+            for l in wrap(ch):
+                lines.append((l, FG, False))
+            lines.append(("", FG, False))
+            push(hold / len(chunks) * (1.4 if ci == len(chunks) - 1 else 0.8))
     lst = os.path.join(outdir, f"{scene}.txt")
     with open(lst, "w") as f:
         for i, (im, t) in enumerate(states):

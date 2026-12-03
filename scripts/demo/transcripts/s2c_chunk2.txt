@@ -1,0 +1,7 @@
+# portwright autoport report
+- final build rc: 0
+- patch: 9 files changed, 104 insertions(+), 5 deletions(-)
+| iter | build rc | errors | rules matched | edits |
+| 1 | 1 | 15 | qnx-libcxx-abi-namespace, qnx-unexpected-platform, qnx-unwind-gnu-source | 7 |
+| 2 | 1 | 2 | qnx-elf-h-location, qnx-link-h-location | 4 |
+| 3 | 0 | 0 | - | 0 |

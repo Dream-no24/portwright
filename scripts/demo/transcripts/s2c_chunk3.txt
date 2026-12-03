@@ -1,0 +1,5 @@
+[==========] 155 tests from 24 test suites ran.
+[  PASSED  ] 155 tests.
+Done. Port record: logs/auto-cpptrace/AUTOPORT_REPORT.md
+QUICKSTART_RC=0
+QUICKSTART_SECONDS=265
