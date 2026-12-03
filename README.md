@@ -2,6 +2,12 @@
 
 **One command: an unmodified Linux C/C++ library in, a QNX 8.0 port tested with the library's own tests out.**
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Dream-no24/portwright?quickstart=1)
+
+**Reproduce in one command** (needs your own free QNX license, see [docs/CODELAB.md](docs/CODELAB.md) step 1): open the Codespace, then run
+`QNX_USER=<your myQNX email> bash scripts/quickstart.sh`. It installs QNX SDP 8.0, boots QNX 8.0 in QEMU, ports cpptrace with no human edits and runs its own tests on QNX
+(about 25 minutes). Pre-recorded results of the same steps: [logs/auto-cpptrace/](logs/auto-cpptrace/) and the [port records](docs/reports/).
+
 You point portwright at a repository and run one command (or add the GitHub Action). Nobody touches the code
 until a reviewable patch comes out; the human's job is the final review.
 
