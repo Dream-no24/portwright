@@ -1,0 +1,97 @@
+{
+ "source": "https://github.com/Dream-no24/portwright/blob/main/docs/RESULTS10.md",
+ "measured": "QNX SDP 8.0.0 build 141, x86_64, QEMU. Each library's own tests. No timing values.",
+ "summary": "10 of 10 build with no human edits. 3 pass all of their own tests, 6 pass most, 1 build-only.",
+ "libraries": [
+  {
+   "library": "cpptrace",
+   "version": "91b6b78",
+   "how_it_was_fixed": "5 documented rules plus run-time /proc scans",
+   "patch_size": "9 files, +104/-5",
+   "own_tests_on_qnx_8_0": "155 / 155 pass",
+   "verdict": "success",
+   "upstream_pull_request": "https://github.com/jeremy-rifkin/cpptrace/pull/340"
+  },
+  {
+   "library": "libzmq",
+   "version": "4649337",
+   "how_it_was_fixed": "model fallback (rules switched off)",
+   "patch_size": "2 files, +6",
+   "own_tests_on_qnx_8_0": "106 pass, 9 skip, 3 fail",
+   "verdict": "partial",
+   "upstream_pull_request": "https://github.com/zeromq/libzmq/pull/4956"
+  },
+  {
+   "library": "spdlog",
+   "version": "71ab85c",
+   "how_it_was_fixed": "3 existing rules",
+   "patch_size": "1 file, +9",
+   "own_tests_on_qnx_8_0": "216 / 216 pass when run one by one; one combined run crashes",
+   "verdict": "partial",
+   "upstream_pull_request": null
+  },
+  {
+   "library": "cJSON",
+   "version": "v1.7.19",
+   "how_it_was_fixed": "nothing to fix",
+   "patch_size": "none",
+   "own_tests_on_qnx_8_0": "18 / 20 test programs pass",
+   "verdict": "partial",
+   "upstream_pull_request": null
+  },
+  {
+   "library": "fmt",
+   "version": "12.2.1",
+   "how_it_was_fixed": "rule qnx-missing-lregex",
+   "patch_size": "1 file, +4",
+   "own_tests_on_qnx_8_0": "567 / 569 pass; 2 float-formatting tests fail",
+   "verdict": "partial",
+   "upstream_pull_request": null
+  },
+  {
+   "library": "zlib-ng",
+   "version": "2.3.3",
+   "how_it_was_fixed": "nothing to fix",
+   "patch_size": "none",
+   "own_tests_on_qnx_8_0": "2 / 2 pass",
+   "verdict": "success",
+   "upstream_pull_request": null
+  },
+  {
+   "library": "yaml-cpp",
+   "version": "0.9.0",
+   "how_it_was_fixed": "nothing to fix",
+   "patch_size": "none",
+   "own_tests_on_qnx_8_0": "1007 / 1008 pass",
+   "verdict": "partial",
+   "upstream_pull_request": null
+  },
+  {
+   "library": "Mbed TLS",
+   "version": "v3.6.8",
+   "how_it_was_fixed": "rule qnx-missing-lsocket",
+   "patch_size": "1 file, +4",
+   "own_tests_on_qnx_8_0": "selftest: all pass",
+   "verdict": "success",
+   "upstream_pull_request": null
+  },
+  {
+   "library": "libuv",
+   "version": "v1.53.0",
+   "how_it_was_fixed": "model fallback added -lm, plus a /proc/self/exefile rule",
+   "patch_size": "2 files, +20/-1",
+   "own_tests_on_qnx_8_0": "434 / 472 pass; 38 fail (mostly Unix-domain pipes)",
+   "verdict": "partial",
+   "upstream_pull_request": null
+  },
+  {
+   "library": "Eclipse Paho MQTT C",
+   "version": "v1.3.16",
+   "how_it_was_fixed": "rule qnx-endian-netbyte",
+   "patch_size": "1 file, +4",
+   "own_tests_on_qnx_8_0": "not run (tests need an MQTT broker)",
+   "verdict": "build only",
+   "upstream_pull_request": null
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "brand": "Portwright Desk",
+  "networks": [
+    {
+      "name": "portwright_desk",
+      "front_man": "portwright_desk",
+      "hocon": "./portwright_desk.network.json",
+      "description": "Scan a public C/C++ repository or a failed build log for Linux-only code that breaks a QNX 8.0 port, with fixes from rules proven on ten real ports.",
+      "tags": ["agentified-website", "qnx", "porting", "embedded", "posix"],
+      "sample_queries": [
+        "Scan jeremy-rifkin/cpptrace and tell me what would break on QNX 8.0.",
+        "My QNX build says: fatal error: sys/epoll.h: No such file or directory. What do I do?",
+        "How do I know these rules work? Show me the real results.",
+        "Port my repository to QNX for me and submit the patch."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Local agents and page-local actions only." },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "portwright_desk",
+    "front_man": "portwright_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0b5cad" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "portwright_desk", "front_man": "portwright_desk", "aliases": ["portwright_desk"], "url": "portwright_desk" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["scan_repo", "match_build_log", "list_rules", "get_rule", "get_port_results"]
+  }
+}

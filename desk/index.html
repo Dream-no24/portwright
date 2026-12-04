@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portwright Desk: will it port to QNX 8.0?</title>
+<meta name="description" content="Scan a public C/C++ repository or a failed build log for Linux-only code that breaks a QNX 8.0 port. An open agentic website: agents run in your browser.">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="desk.css">
+<script type="module" src="desk-ui.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Open Agentic Web · Linux to QNX 8.0 · POSIX RTOS</p>
+  <h1>Will this library port to QNX?</h1>
+  <p class="lead">Paste a public GitHub repository. Portwright Desk reads it in your browser and shows the Linux-only code that breaks a QNX 8.0 port, with the fix for each one. The rules come from ten real libraries ported to QNX 8.0 with no human edits.</p>
+  <p class="links"><a href="https://github.com/Dream-no24/portwright">portwright, the porting tool</a> · <a href="agent-manifest.json">agent-manifest.json</a> · <a href="portwright_desk.network.json">portwright_desk.network.json</a></p>
+</header>
+<main>
+<section aria-labelledby="scan-h">
+  <h2 id="scan-h">1. Scan a repository <small>no AI key needed</small></h2>
+  <form id="scan-form" class="row">
+    <label for="repo">GitHub repository</label>
+    <input id="repo" name="repo" value="libuv/libuv" autocomplete="off" spellcheck="false" required>
+    <button type="submit">Scan</button>
+  </form>
+  <p class="try">Try: <button type="button" data-repo="jeremy-rifkin/cpptrace">cpptrace</button> <button type="button" data-repo="libuv/libuv">libuv</button> <button type="button" data-repo="zeromq/libzmq">libzmq</button> <button type="button" data-repo="gabime/spdlog">spdlog</button></p>
+  <div id="scan-out" aria-live="polite"></div>
+</section>
+<section aria-labelledby="log-h">
+  <h2 id="log-h">2. Explain a failed build <small>no AI key needed</small></h2>
+  <form id="log-form">
+    <label for="log">Paste compiler or linker output</label>
+    <textarea id="log" name="log" rows="5" spellcheck="false" placeholder="fatal error: sys/epoll.h: No such file or directory"></textarea>
+    <p><button type="submit">Match rules</button> <button type="button" id="log-sample">Use a sample log</button></p>
+  </form>
+  <div id="log-out" aria-live="polite"></div>
+</section>
+<section aria-labelledby="proof-h">
+  <h2 id="proof-h">Proof: ten real ports</h2>
+  <div id="results-out"><p>Loading…</p></div>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">3. Ask the agents</h2>
+  <p>Four agents (a front desk, a repository scanner, a fix advisor and an evidence clerk) run in your browser on the model you choose. They call the same read-only actions as the panels above, and every answer cites a rule or a measured result.</p>
+  <p class="assistant-note">Your messages and the scan results go to the LLM provider you choose in the settings below. This site pays for no model calls, and it cannot build, patch or submit anything.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The panels above still work.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main>
+<footer><p>Other agentic websites can call this network: its manifest is <a href="agent-manifest.json">here</a>, and its five read actions are shared through <a href="bridge/action-bridge.html">the bridge</a>. Results describe the ported libraries only; they are not measurements of QNX. QNX is a trademark of BlackBerry Limited; this project is not affiliated with it.</p></footer>
+</body>
+</html>
