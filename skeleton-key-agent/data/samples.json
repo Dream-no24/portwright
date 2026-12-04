@@ -1,0 +1,53 @@
+{
+ "_note": "Recorded results from reading FICTIONAL sample documents (watermarked SAMPLE). Not real people.",
+ "notices": {
+  "la": {
+   "image": "samples/sample-notice-la.png",
+   "request": "The notice asks the person to send back a Verification Form with papers that show they are doing community activities.",
+   "deadlineDate": "2026-12-24",
+   "caseId": "SAMPLE-4471-23",
+   "state": "LA",
+   "howToRespond": "The person can send the form online, by email, by fax, by mail, or in person."
+  },
+  "ne": {
+   "image": "samples/sample-notice-ne.png",
+   "request": "Complete and return the form with proof of work. Show why you are not working if that is the case.",
+   "deadlineDate": "2026-12-20",
+   "caseId": "SAMPLE-NE-80211",
+   "state": "NE",
+   "howToRespond": "Respond by scanning the QR code, online, by mail, by phone, or at a local office."
+  }
+ },
+ "documents": {
+  "paystub-1": {
+   "image": "samples/sample-paystub-1.png",
+   "facts": {
+    "workHoursThisMonth": 44,
+    "monthlyIncome": 506,
+    "memberName": "Jordan A. Sample"
+   }
+  },
+  "paystub-2": {
+   "image": "samples/sample-paystub-2.png",
+   "facts": {
+    "workHoursThisMonth": 38,
+    "monthlyIncome": 437,
+    "memberName": "Jordan A. Sample"
+   }
+  },
+  "school-enrollment": {
+   "image": "samples/sample-school-enrollment.png",
+   "facts": {
+    "educationEnrolledHalfTime": true,
+    "memberName": "Riley M. Example"
+   }
+  },
+  "volunteer-letter": {
+   "image": "samples/sample-volunteer-letter.png",
+   "facts": {
+    "communityServiceHoursThisMonth": 36,
+    "memberName": "Riley M. Example"
+   }
+  }
+ }
+}

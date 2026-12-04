@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "skeleton_key",
+      "front_man": "skeleton_key",
+      "aliases": [
+        "skeleton_key"
+      ],
+      "url": "skeleton_key"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
