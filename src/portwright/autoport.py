@@ -231,6 +231,12 @@ class Patcher:
             return t[:m.end()] + block + t[m.end():]
         return self._rw(top, fix, rule, what)
 
+    def link_libm(self, _d=None) -> bool:
+        return self._cmake_qnx_block("qnx-link-libm", "math helpers live in libm on QNX", "link_libraries(m)", "link libm on QNX (top-level CMakeLists)")
+
+    def sys_syslog_h(self, _d=None) -> bool:
+        return self._header_swap("sys/syslog.h", "syslog.h", "qnx-sys-syslog-h")
+
     def link_regex(self, _d=None) -> bool:
         return self._cmake_qnx_block("qnx-missing-lregex", "POSIX regex lives in libregex on QNX",
                                      "link_libraries(regex)", "link libregex on QNX (top-level CMakeLists)")
@@ -304,6 +310,8 @@ RECIPES = {
     "qnx-probe-feature-macros": "qnx_source",
     "qnx-missing-lregex": "link_regex",
     "qnx-endian-netbyte": "netbyte",
+    "qnx-link-libm": "link_libm",
+    "qnx-sys-syslog-h": "sys_syslog_h",
 }
 
 

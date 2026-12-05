@@ -224,7 +224,7 @@ rules:
   - id: qnx-unexpected-platform
     category: preprocessor
     verified: true  # 2026-11-29: cpptrace platform.hpp `#error "Unexpected platform"` (37 occurrences) on q++
-    regex: "(#error \"Unexpected platform\"|#error \"Unsupported (?:platform|OS)\")"
+    regex: "(#error \"Unexpected platform\"|#error \"Unsupported (?:platform|OS)\"|#error Platform not supported)"
     explanation: >-
       Many projects whitelist __linux__/__APPLE__/_WIN32. QNX defines __QNX__ (and __QNXNTO__);
       it is ELF + POSIX, so most Linux code paths apply once Linux-only APIs are handled.
@@ -236,7 +236,7 @@ rules:
   - id: qnx-feature-test-macros
     category: headers
     verified: false  # found 2026-11-29 on libzmq (134 errors); fix confirmed only after the autoport rebuild
-    regex: "('(?:::)?(?:close|unlink|rmdir|mkstemp|strdup|usleep|alarm|setenv|unsetenv|fileno|fdopen|pthread_mutexattr_settype|__inet_pton|gethostname|getpagesize)' (?:was not|has not been) declared|'PTHREAD_MUTEX_RECURSIVE' was not declared|'sockaddr_in6' does not name a type|'IPV6_[A-Z_]+' was not declared|'IN6_IS_ADDR_[A-Z_]+' was not declared)"
+    regex: "('(?:::)?(?:close|unlink|rmdir|mkstemp|strdup|usleep|alarm|setenv|unsetenv|fileno|fdopen|pthread_mutexattr_settype|__inet_pton|gethostname|getpagesize)' (?:was not|has not been) declared|'PTHREAD_MUTEX_RECURSIVE' was not declared|'(?:::)?realpath' (?:was not|has not been) declared|no matching function for call to '(?:::)?stat(?:::stat)?\\(|conflicting types for '(?:timer_settime|timer_gettime|timer_create)'|redefinition of 'struct itimerspec'|This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE|'sockaddr_in6' does not name a type|'IPV6_[A-Z_]+' was not declared|'IN6_IS_ADDR_[A-Z_]+' was not declared)"
     explanation: >-
       With a strict -std=c++NN / -std=cNN (no GNU extensions) or an explicit _POSIX_C_SOURCE, QNX 8.0
       headers hide POSIX/XSI and BSD declarations (close, mkstemp, PTHREAD_MUTEX_RECURSIVE, sockaddr_in6 ...)
@@ -282,3 +282,25 @@ rules:
       Include <net/netbyte.h> under `#if defined(__QNX__)` where <endian.h> is used, or add
       `-include net/netbyte.h` to the QNX compile options.
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/e/endian_be32.html"
+
+  - id: qnx-link-libm
+    category: linker
+    verified: false  # found on jansson v2.14 in the 2026-12-05 batch; the libm split is visible in the SDP library list (rule-probe)
+    regex: "undefined reference to `(?:__isinf|__isnan|__isfinite|__finite|floor|ceil|fmod|pow|sqrt|round|trunc)'"
+    explanation: >-
+      On QNX the math functions and some classification helpers live in libm, which is not linked automatically
+      the way glibc's is (the same fix libuv needed).
+    fix_recipe: >-
+      Link libm on QNX: `if(CMAKE_SYSTEM_NAME STREQUAL "QNX") link_libraries(m) endif()`.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/math.html"
+    auto_patch:
+      kind: cmake_link_library
+      library: m
+
+  - id: qnx-sys-syslog-h
+    category: headers
+    verified: false  # found on dlt-daemon v2.18.10 in the 2026-12-05 batch
+    regex: "(sys/syslog\\.h: No such file or directory|fatal error: 'sys/syslog\\.h' file not found)"
+    explanation: "QNX provides the POSIX header <syslog.h>; the BSD/Linux path <sys/syslog.h> does not exist in the SDP 8.0 headers."
+    fix_recipe: "Use `#if defined(__QNX__)` `#include <syslog.h>` `#else` `#include <sys/syslog.h>` `#endif`."
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/syslog.html"
