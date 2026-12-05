@@ -2,7 +2,7 @@
 # Evaluation batch: portwright autoport (rules + no model) on the pre-port upstream tags of projects that qnx-ports already ported by hand.
 # Output per project: logs/auto-<name>/ ; summary: logs/eval/results.tsv. Compared later with docs/qnx_ports_ground_truth.json.
 cd "$(dirname "$0")/../.."; mkdir -p logs/eval; : > logs/eval/results.tsv
-run() { n=$1; shift; s=$(date +%s); timeout 1200 bash scripts/autoport.sh "$n" "$@" > /tmp/eval-$n.log 2>&1; rc=$?; e=$(date +%s)
+run() { n=$1; shift; s=$(date +%s); timeout 900 bash scripts/autoport.sh "$n" "$@" > /tmp/eval-$n.log 2>&1; rc=$?; e=$(date +%s)
   r=$(grep -m1 -E "final build rc" logs/auto-$n/AUTOPORT_REPORT.md 2>/dev/null | sed 's/.*: //'); p=$(grep -m1 "^- patch" logs/auto-$n/AUTOPORT_REPORT.md 2>/dev/null | sed 's/- patch: //')
   printf "%s\tscript_rc=%s\tfinal_build_rc=%s\tpatch=%s\n" "$n" "$rc" "${r:-none}" "${p:-none}" >> logs/eval/results.tsv; }
 run glog https://github.com/google/glog.git v0.6.0 "-DBUILD_TESTING=OFF -DWITH_GFLAGS=OFF -DWITH_GTEST=OFF -DBUILD_SHARED_LIBS=OFF" ""
