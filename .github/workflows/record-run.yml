@@ -10,11 +10,14 @@ jobs:
         env:
           QNX_USER: ${{ secrets.QNX_USER }}
           QNX_PASSWORD: ${{ secrets.QNX_PASSWORD }}
-        run: bash scripts/quickstart.sh > /dev/null 2>&1; echo "rc=$?"
+        run: |
+          bash scripts/quickstart.sh > q.log 2>&1 && echo QUICKSTART_RC=0 > qs.rc || echo QUICKSTART_RC=1 > qs.rc
+          cat qs.rc
+          grep -i -E "error|fail|denied|not activated|activation|exceed|limit|invalid|Done\." q.log | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g; s/[0-9A-Za-z]{4}(-[0-9A-Za-z]{4}){2,}/KEY/g; s/(user|name)[=: ]+[^ ]+/\1=X/Ig" | tail -12
       - name: keep only the portwright logs (no installer output)
         run: |
           mkdir -p out && cp logs/auto-cpptrace/qemu-tests*.log* out/ 2>/dev/null || true
-          cp logs/auto-cpptrace/AUTOPORT_REPORT.md logs/auto-cpptrace/build-1.log.errors out/ 2>/dev/null || true
+          cp qs.rc out/; cp logs/auto-cpptrace/AUTOPORT_REPORT.md logs/auto-cpptrace/build-1.log.errors out/ 2>/dev/null || true
           ls -la out
       - uses: actions/upload-artifact@v4
         with: { name: qnx-console-timeline, path: out, retention-days: 1 }

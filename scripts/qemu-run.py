@@ -26,8 +26,7 @@ def main():
             if r:
                 d = os.read(q.stdout.fileno(), 65536)
                 if not d: return False
-                out.write(d); out.flush(); buf += d
-                tl.write(json.dumps([round(time.time() - t0, 3), d.decode('latin1')]) + '\n'); tl.flush()
+                out.write(d); out.flush(); buf += d; tl.write(json.dumps([round(time.time() - t0, 3), d.decode('latin1')]) + '\n'); tl.flush()
                 if token in buf: buf = buf[buf.index(token) + len(token):]; return True
         return False
     ok = read_until(b'Startup complete', 300); time.sleep(3)
