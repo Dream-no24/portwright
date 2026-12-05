@@ -21,7 +21,7 @@ jobs:
           test -f $HOME/qnx800/qnxsdp-env.sh && echo sdp-present || { echo "sdp missing"; exit 1; }
           bash scripts/make-vm.sh > vm.log 2>&1; test -f $HOME/vm/output/disk-qemu && echo vm-present || { tail -5 vm.log | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g'; exit 1; }
       - name: evaluation batch
-        env: { PORTWRIGHT_LLM: github, GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        env: { PORTWRIGHT_LLM: "groq", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", SKIP_PHASE_A: "1", FAILED_C_OVERRIDE: "libwebsockets libmetal pistache" }
         run: bash scripts/eval/eval-ports3.sh
       - name: collect
         run: |
