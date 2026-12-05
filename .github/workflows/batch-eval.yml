@@ -1,0 +1,30 @@
+name: batch evaluation on QNX 8.0 (qnx-ports comparison, rule probe, IPC demo)
+on: workflow_dispatch
+jobs:
+  eval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: host packages
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils cmake ninja-build meson build-essential python3-venv python3-pip openssh-client sshpass curl git
+          python3 -m venv ~/.venv-pw && ~/.venv-pw/bin/pip install -q -e . && echo "$HOME/.venv-pw/bin" >> "$GITHUB_PATH"
+          which qemu-system-x86_64 cmake ninja
+      - name: SDP and QEMU image
+        env: { QNX_USER: "${{ secrets.QNX_USER }}", QNX_PASSWORD: "${{ secrets.QNX_PASSWORD }}" }
+        run: |
+          bash scripts/setup-sdp.sh > sdp.log 2>&1 && echo SDP_OK || echo SDP_FAIL
+          test -f $HOME/qnx800/qnxsdp-env.sh && echo sdp-present || { echo "sdp missing"; exit 1; }
+          bash scripts/make-vm.sh > vm.log 2>&1; test -f $HOME/vm/output/disk-qemu && echo vm-present || { tail -5 vm.log | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g'; exit 1; }
+      - name: rule probe
+        run: bash scripts/eval/rule-probe.sh | tee rule-probe.txt
+      - name: evaluation batch
+        run: bash scripts/eval/eval-ports.sh
+      - name: IPC demo on QNX
+        run: bash scripts/eval/ipc-demo.sh
+      - name: collect
+        run: |
+          mkdir -p out && cp rule-probe.txt out/ && cp -r logs/eval logs/ipc-demo out/ && for d in logs/auto-*; do case $d in *cjson*|*glog*|*catch2*|*jansson*|*libyaml*|*check*|*g3log*|*flatbuffers*|*amqp*|*aws*|*dlt*) mkdir -p out/$d; cp $d/AUTOPORT_REPORT.md $d/autoport.json $d/*.patch $d/summary.txt $d/*.errors out/$d/ 2>/dev/null;; esac; done; ls -R out | head -60
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-output, path: out, retention-days: 2 }

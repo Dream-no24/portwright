@@ -14,7 +14,7 @@ seg() { # id input
   t=$(python3 -c "print(round(max($ad + $pad + $LEAD, $d/1.1), 2))"); f=$(python3 -c "print(max(1.0, $d/$t))")
   python3 "$HERE/mksubs2.py" $MEDIA/narration/qnx.json $id $MEDIA/narration/words/$id.json 0.0 $LEAD $OUT/sub_$id.ass $a > $OUT/sub_$id.report
   local SUBIN=(); local CH="[0:v]setpts=PTS/$f,scale=$W:$SW:force_original_aspect_ratio=decrease,pad=$W:$H:(ow-iw)/2:($SW-ih)/2:color=0x111111,fps=30,tpad=stop_mode=clone:stop_duration=$t,trim=duration=$t[b0]"; local k=0
-  while read -r ss ee pp; do k=$((k+1)); SUBIN+=(-loop 1 -t $t -i $pp); CH+=";[b$((k-1))][$k:v]overlay=0:$SW:enable='between(t,$ss,$ee)'[b$k]"; done < <(/tmp/oaw/pv/bin/python /tmp/oaw/ass2png.py $OUT/sub_$id.ass $OUT/sp_$id)
+  while read -r ss ee pp; do k=$((k+1)); SUBIN+=(-loop 1 -t $t -i $pp); CH+=";[b$((k-1))][$k:v]overlay=0:$SW:enable='between(t,$ss,$ee)'[b$k]"; done < <(python3 "$HERE/ass2png.py" $OUT/sub_$id.ass $OUT/sp_$id)
   ffmpeg -y -loglevel error -i "$in" "${SUBIN[@]}" -filter_complex "$CH" -map "[b$k]" -an $VENC $OUT/fin_$id.mp4
   t=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OUT/fin_$id.mp4)  # real video length of this scene
   echo "$id,$START,$t,$ad" >> $OUT/timing2.csv; START=$(python3 -c "print(round($START+$t,2))")
