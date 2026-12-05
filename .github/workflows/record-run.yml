@@ -9,7 +9,7 @@ jobs:
       - name: host packages (as the codelab lists them)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils cmake ninja-build meson build-essential python3-venv python3-pip openssh-client sshpass
-          python3 -m venv ~/.venv-pw && ~/.venv-pw/bin/pip install -q -e . && echo "/Users/raphaellkim/.venv-pw/bin" >> ""
+          python3 -m venv ~/.venv-pw && ~/.venv-pw/bin/pip install -q -e . && echo "$HOME/.venv-pw/bin" >> "$GITHUB_PATH"
           which qemu-system-x86_64
       - name: one command (quickstart.sh), with the QEMU console timeline recorded
         env:
