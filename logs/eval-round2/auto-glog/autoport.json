@@ -1,0 +1,112 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 10.1,
+      "errors": 3,
+      "rules": [
+        "qnx-elf-h-location",
+        "qnx-feature-test-macros",
+        "qnx-unexpected-platform"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-feature-test-macros",
+          "file": "CMakeLists.txt",
+          "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+        },
+        {
+          "rule": "qnx-elf-h-location",
+          "file": "src/symbolize.h",
+          "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+        },
+        {
+          "rule": "qnx-elf-h-location",
+          "file": "src/symbolize.cc",
+          "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+        },
+        {
+          "rule": "qnx-proc-self-maps",
+          "file": "src/symbolize.cc",
+          "what": "generate Linux-format maps from /proc/self/pmap on QNX"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 8.1,
+      "errors": 3,
+      "rules": [
+        "qnx-feature-test-macros",
+        "qnx-link-h-location",
+        "qnx-unexpected-platform"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-link-h-location",
+          "file": "src/symbolize.h",
+          "what": "use <sys/link.h> on QNX instead of <link.h>"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 9.0,
+      "errors": 2,
+      "rules": [
+        "qnx-feature-test-macros",
+        "qnx-unexpected-platform"
+      ],
+      "edits": [],
+      "unresolved": [
+        "#error Platform not supported by glog. Please consider to contribute platform information by submitting a pull request on Github.",
+        "'fdopen' has not been declared in 'std'"
+      ]
+    }
+  ],
+  "diffstat": "3 files changed, 48 insertions(+), 1 deletion(-)",
+  "edits": [
+    {
+      "rule": "qnx-feature-test-macros",
+      "file": "CMakeLists.txt",
+      "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+    },
+    {
+      "rule": "qnx-elf-h-location",
+      "file": "src/symbolize.h",
+      "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+    },
+    {
+      "rule": "qnx-elf-h-location",
+      "file": "src/symbolize.cc",
+      "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+    },
+    {
+      "rule": "qnx-proc-self-maps",
+      "file": "src/symbolize.cc",
+      "what": "generate Linux-format maps from /proc/self/pmap on QNX"
+    },
+    {
+      "rule": "qnx-link-h-location",
+      "file": "src/symbolize.h",
+      "what": "use <sys/link.h> on QNX instead of <link.h>"
+    }
+  ],
+  "llm": [
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "gemini: GEMINI_API_KEY not set",
+        "groq: GROQ_API_KEY not set",
+        "gemini-lite: GEMINI_API_KEY not set"
+      ]
+    }
+  ]
+}

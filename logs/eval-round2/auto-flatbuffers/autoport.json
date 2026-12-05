@@ -1,0 +1,40 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 75.1,
+      "errors": 2,
+      "rules": [
+        "qnx-feature-test-macros"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-feature-test-macros",
+          "file": "CMakeLists.txt",
+          "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 0,
+      "seconds": 77.6,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "1 file changed, 5 insertions(+)",
+  "edits": [
+    {
+      "rule": "qnx-feature-test-macros",
+      "file": "CMakeLists.txt",
+      "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+    }
+  ],
+  "llm": []
+}

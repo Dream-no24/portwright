@@ -1,0 +1,14 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 39b9ad3..7cf7c2c 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,5 +1,9 @@
+ cmake_minimum_required (VERSION 3.1)
+ project(jansson C)
++# portwright: qnx-link-libm - math helpers live in libm on QNX
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  link_libraries(m)
++endif()
+ 
+ # Options
+ option(JANSSON_BUILD_SHARED_LIBS "Build shared libraries." OFF)

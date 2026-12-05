@@ -1,0 +1,30 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 2.4,
+      "errors": 5,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}",
+        "redefinition of 'struct itimerspec'"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "gemini: GEMINI_API_KEY not set",
+        "groq: GROQ_API_KEY not set",
+        "gemini-lite: GEMINI_API_KEY not set"
+      ]
+    }
+  ]
+}

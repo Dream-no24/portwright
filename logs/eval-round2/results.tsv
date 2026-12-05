@@ -1,0 +1,15 @@
+glog	script_rc=0	final_build_rc=1	patch=3 files changed, 48 insertions(+), 1 deletion(-)
+catch2	script_rc=0	final_build_rc=0	patch=none
+jansson	script_rc=0	final_build_rc=0	patch=1 file changed, 4 insertions(+)
+libyaml	script_rc=0	final_build_rc=0	patch=none
+check	script_rc=0	final_build_rc=1	patch=1 file changed, 5 insertions(+)
+g3log	script_rc=0	final_build_rc=1	patch=none
+flatbuffers	script_rc=0	final_build_rc=0	patch=1 file changed, 5 insertions(+)
+amqp-cpp	script_rc=0	final_build_rc=0	patch=1 file changed, 16 insertions(+), 1 deletion(-)
+aws-c-common	script_rc=0	final_build_rc=1	patch=1 file changed, 5 insertions(+)
+dlt-daemon	script_rc=0	final_build_rc=1	patch=none
+cjson	script_rc=0	final_build_rc=0	patch=none
+libxml2	script_rc=0	final_build_rc=0	patch=none
+zenoh-pico	script_rc=0	final_build_rc=1	patch=2 files changed, 7 insertions(+), 10 deletions(-)
+restbed	script_rc=0	final_build_rc=1	patch=none
+capnproto	script_rc=0	final_build_rc=1	patch=none

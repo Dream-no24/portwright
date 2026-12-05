@@ -1,0 +1,25 @@
+     18 value.c:(.text+0xaf2): undefined reference to `__isinf'
+     18 value.c:(.text+0xa64): undefined reference to `__isinf'
+      1 FAILED: [code=1] bin/test_unpack 
+      1 FAILED: [code=1] bin/test_sprintf 
+      1 FAILED: [code=1] bin/test_simple 
+      1 FAILED: [code=1] bin/test_pack 
+      1 FAILED: [code=1] bin/test_object 
+      1 FAILED: [code=1] bin/test_number 
+      1 FAILED: [code=1] bin/test_memory_funcs 
+      1 FAILED: [code=1] bin/test_loadb 
+      1 FAILED: [code=1] bin/test_load_callback 
+      1 FAILED: [code=1] bin/test_load 
+      1 FAILED: [code=1] bin/test_fixed_size 
+      1 FAILED: [code=1] bin/test_equal 
+      1 FAILED: [code=1] bin/test_dump_callback 
+      1 FAILED: [code=1] bin/test_dump 
+      1 FAILED: [code=1] bin/test_copy 
+      1 FAILED: [code=1] bin/test_chaos 
+      1 FAILED: [code=1] bin/test_array 
+      1 FAILED: [code=1] bin/json_process 
+/home/runner/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: lib/libjansson.a(value.c.o): in function `json_real':
+value.c:(.text+0xa64): undefined reference to `__isinf'
+/home/runner/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: lib/libjansson.a(value.c.o): in function `json_real_set':
+value.c:(.text+0xaf2): undefined reference to `__isinf'
+ninja: build stopped: cannot make progress due to previous errors.

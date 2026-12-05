@@ -1,0 +1,5 @@
+cc: warning - lang-c++ is deprecated
+[107/109] Building CXX object src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_string.cpp.o
+cc: warning - lang-c++ is deprecated
+[108/109] Linking CXX static library src/libCatch2.a
+[109/109] Linking CXX static library src/libCatch2Main.a

@@ -1,0 +1,5 @@
+[5/9] Building C object CMakeFiles/yaml.dir/src/reader.c.o
+[6/9] Building C object CMakeFiles/yaml.dir/src/emitter.c.o
+[7/9] Building C object CMakeFiles/yaml.dir/src/writer.c.o
+[8/9] Building C object CMakeFiles/yaml.dir/src/scanner.c.o
+[9/9] Linking C static library libyaml.a

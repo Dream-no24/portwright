@@ -1,0 +1,5 @@
+[42/44] Linking CXX static library libflatbuffers.a
+[43/44] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/ts_generator.cc.o
+cc: warning - lang-c++ is deprecated
+[44/44] Linking CXX executable flatc
+cc: warning - lang-c++ is deprecated

@@ -1,0 +1,40 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 3.3,
+      "errors": 1,
+      "rules": [
+        "qnx-link-libm"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-link-libm",
+          "file": "CMakeLists.txt",
+          "what": "link libm on QNX (top-level CMakeLists)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 0,
+      "seconds": 3.3,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "1 file changed, 4 insertions(+)",
+  "edits": [
+    {
+      "rule": "qnx-link-libm",
+      "file": "CMakeLists.txt",
+      "what": "link libm on QNX (top-level CMakeLists)"
+    }
+  ],
+  "llm": []
+}

@@ -1,0 +1,29 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 2.9,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "undefined reference to `__isinf'"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "gemini: GEMINI_API_KEY not set",
+        "groq: GROQ_API_KEY not set",
+        "gemini-lite: GEMINI_API_KEY not set"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 66.9,
+      "errors": 2,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "'realpath' was not declared in this scope",
+        "no matching function for call to 'stat::stat(const char*&, stat*)'"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "gemini: GEMINI_API_KEY not set",
+        "groq: GROQ_API_KEY not set",
+        "gemini-lite: GEMINI_API_KEY not set"
+      ]
+    }
+  ]
+}

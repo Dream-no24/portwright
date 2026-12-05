@@ -1,0 +1,29 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 0.3,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "-- Configuring incomplete, errors occurred!"
+      ]
+    }
+  ],
+  "diffstat": "2 files changed, 7 insertions(+), 10 deletions(-)",
+  "edits": [],
+  "llm": [
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "gemini: GEMINI_API_KEY not set",
+        "groq: GROQ_API_KEY not set",
+        "gemini-lite: GEMINI_API_KEY not set"
+      ]
+    }
+  ]
+}

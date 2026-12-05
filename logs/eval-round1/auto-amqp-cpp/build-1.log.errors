@@ -1,0 +1,5 @@
+[18/20] Building CXX object CMakeFiles/amqpcpp.dir/src/throttle.cpp.o
+cc: warning - lang-c++ is deprecated
+[19/20] Building CXX object CMakeFiles/amqpcpp.dir/src/watchable.cpp.o
+cc: warning - lang-c++ is deprecated
+[20/20] Linking CXX static library bin/libamqpcpp.a

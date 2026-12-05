@@ -4,7 +4,7 @@ import fs from 'node:fs'; import path from 'node:path';
 const dir = process.argv[2];
 const MAP = { glog:['glog','google/glog'], catch2:['Catch2','catchorg/Catch2'], jansson:['jansson','akheron/jansson'], libyaml:['libyaml','yaml/libyaml'], check:['check','libcheck/check'],
   g3log:['g3log','KjellKod/g3log'], flatbuffers:['flatbuffers','google/flatbuffers'], 'amqp-cpp':['AMQP-CPP','CopernicaMarketingSoftware/AMQP-CPP'], 'aws-c-common':['aws-c-common','awslabs/aws-c-common'],
-  'dlt-daemon':['dlt-daemon','COVESA/dlt-daemon'], cjson:['cJSON','DaveGamble/cJSON'] };
+  'dlt-daemon':['dlt-daemon','COVESA/dlt-daemon'], cjson:['cJSON','DaveGamble/cJSON'], libxml2:['libxml2','GNOME/libxml2'], 'zenoh-pico':['zenoh-pico','eclipse-zenoh/zenoh-pico'], restbed:['restbed','Corvusoft/restbed'], capnproto:['capnproto','capnproto/capnproto'] };
 const gt = JSON.parse(fs.readFileSync(new URL('../../docs/qnx_ports_ground_truth.json', import.meta.url)));
 const H = { Accept: 'application/vnd.github+json', 'User-Agent': 'pw', ...(process.env.GH_TOKEN ? { Authorization: 'Bearer ' + process.env.GH_TOKEN } : {}) };
 const isTest = (f) => /(^|\/)(tests?|testing|docs?|examples?|samples?|\.github)(\/|$)|README|\.md$/i.test(f);

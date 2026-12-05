@@ -1,0 +1,9 @@
+      2 /home/runner/work/flatbuffers-auto/src/util.cpp:357:29: error: 'realpath' was not declared in this scope
+      2 /home/runner/work/flatbuffers-auto/src/util.cpp:239:40: error: no matching function for call to 'stat::stat(const char*&, stat*)'
+      1 FAILED: [code=1] CMakeFiles/flatc.dir/src/util.cpp.o 
+      1 FAILED: [code=1] CMakeFiles/flatbuffers.dir/src/util.cpp.o 
+[41/44] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/swift_generator.cc.o
+cc: warning - lang-c++ is deprecated
+[42/44] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/ts_generator.cc.o
+cc: warning - lang-c++ is deprecated
+ninja: build stopped: cannot make progress due to previous errors.

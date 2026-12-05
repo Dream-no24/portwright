@@ -1,0 +1,11 @@
+glog	script_rc=0	final_build_rc=1	patch=3 files changed, 48 insertions(+), 1 deletion(-)
+catch2	script_rc=0	final_build_rc=0	patch=none
+jansson	script_rc=0	final_build_rc=1	patch=none
+libyaml	script_rc=0	final_build_rc=0	patch=none
+check	script_rc=0	final_build_rc=1	patch=none
+g3log	script_rc=0	final_build_rc=1	patch=none
+flatbuffers	script_rc=0	final_build_rc=1	patch=none
+amqp-cpp	script_rc=0	final_build_rc=0	patch=1 file changed, 16 insertions(+), 1 deletion(-)
+aws-c-common	script_rc=0	final_build_rc=1	patch=none
+dlt-daemon	script_rc=0	final_build_rc=1	patch=none
+cjson	script_rc=0	final_build_rc=0	patch=none

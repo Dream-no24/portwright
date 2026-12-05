@@ -1,0 +1,55 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 3.0,
+      "errors": 5,
+      "rules": [
+        "qnx-feature-test-macros"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-feature-test-macros",
+          "file": "CMakeLists.txt",
+          "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 3.2,
+      "errors": 5,
+      "rules": [
+        "qnx-feature-test-macros"
+      ],
+      "edits": [],
+      "unresolved": [
+        "conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}",
+        "redefinition of 'struct itimerspec'"
+      ]
+    }
+  ],
+  "diffstat": "1 file changed, 5 insertions(+)",
+  "edits": [
+    {
+      "rule": "qnx-feature-test-macros",
+      "file": "CMakeLists.txt",
+      "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+    }
+  ],
+  "llm": [
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "gemini: GEMINI_API_KEY not set",
+        "groq: GROQ_API_KEY not set",
+        "gemini-lite: GEMINI_API_KEY not set"
+      ]
+    }
+  ]
+}

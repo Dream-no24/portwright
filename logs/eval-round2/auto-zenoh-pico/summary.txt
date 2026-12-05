@@ -1,0 +1,1 @@
+{"final_rc": 1, "diffstat": "2 files changed, 7 insertions(+), 10 deletions(-)"}

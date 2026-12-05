@@ -1,0 +1,56 @@
+== qnx-no-epoll: epoll headers/symbols
+ls: cannot access '/home/runner/qnx800/target/qnx/usr/include/sys/epoll.h': No such file or directory
+/home/runner/qnx800/target/qnx/usr/include/python3.13/pyconfig.h
+/home/runner/qnx800/target/qnx/usr/include/valgrind/vki/vki-scnums-amd64-linux.h
+/home/runner/qnx800/target/qnx/usr/include/valgrind/vki/vki-scnums-mips64-linux.h
+(none above = no epoll in the SDP headers)
+== qnx-map-anonymous: MAP_ANON / MAP_ANONYMOUS in sys/mman.h
+24:#ifndef __MMAN_H_INCLUDED
+27:#ifndef __PLATFORM_H_INCLUDED
+29:#endif
+31:#if defined(__SIZE_T)
+34:#endif
+36:#if defined(__MODE_T)
+39:#endif
+41:#if defined(__OFF_T)
+44:#endif
+46:#if defined(__OFF64_T)
+49:#endif
+51:#if !defined(__EXT_POSIX1_199309) && (defined(__EXT_POSIX1_198808) || defined(__EXT_POSIX1_199009))
+53:#endif
+60:#if defined(__EXT_QNX)
+63:#endif
+65:#if defined(__EXT_QNX)
+68:#endif
+74:#if defined(__EXT_QNX)
+77:#endif
+79:#if defined(__EXT_QNX)
+87:#endif
+88:#if defined(__EXT_UNIX_MISC) || defined(__EXT_QNX)
+89:# define MAP_ANON       0x00080000  /*!< Anonymous memory       */
+90:# define MAP_ANONYMOUS  MAP_ANON
+91:#endif
+93:#if defined(__EXT_QNX)
+125:#endif
+128:#if defined(__EXT_QNX)
+130:#endif
+133:#if defined(__EXT_UNIX_MISC) || defined(__EXT_QNX)
+ls: cannot access '/home/runner/qnx800/target/qnx/usr/include/sys/syslog.h': No such file or directory
+/home/runner/qnx800/target/qnx/usr/include/syslog.h
+== qnx-no-so-peercred: SO_PEERCRED / LOCAL_PEEREID / getpeereid
+/home/runner/qnx800/target/qnx/usr/include/unistd.h:543:extern int getpeereid(int, uid_t *, gid_t *);
+== qnx-dl-pthread-in-libc: libdl / libpthread in the target libraries
+libc.a libc.so libc.so.6 libc.so.6.sym libm.a libm.so libm.so.3 libm.so.3.sym libregex.a libregex.so libregex.so.1 libregex.so.1.sym libsocket.so libsocket.so.4 libsocket.so.4.sym 
+63:extern void	*dlopen(const char *__pathname, int __mode);
+== qnx-progname-gnu-source: __progname / getprogname
+/home/runner/qnx800/target/qnx/usr/include/sys/process.h:84:extern char const *getprogname(void);
+/home/runner/qnx800/target/qnx/usr/include/qh/log.h:602: * - @e QH_LOG_CONFIG_CTX_CL__<i>progname</i> (@c __progname)
+/home/runner/qnx800/target/qnx/usr/include/qcrypto/qcrypto_keys.h:141: *                  tag (@e __progname).
+/home/runner/qnx800/target/qnx/usr/include/qcrypto/qcrypto.h:136: *          <a href="../../com.qnx.doc.neutrino.lib_ref/topic/p/__progname.html"> __progname</a>.
+== qnx-feature-test-macros: _QNX_SOURCE default
+/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:176:#if __STDC__-0 > 0 || defined(_QNX_SOURCE) || defined(_POSIX_SOURCE) || defined(_XOPEN_SOURCE) || (_POSIX_C_SOURCE+0 > 0) || defined(__EXT)
+/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:209:#if defined(_QNX_SOURCE) || defined(_POSIX_SOURCE) || defined(_XOPEN_SOURCE) || (_POSIX_C_SOURCE+0 > 0) || defined(__EXT)
+/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:214:#if defined(_QNX_SOURCE) || defined(_XOPEN_SOURCE) || (_POSIX_C_SOURCE+0 >= 199309) || (defined(__EXT) && !defined(_POSIX_SOURCE) && (_POSIX_C_SOURCE+0 <= 0))
+/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:218:#if defined(_QNX_SOURCE) || defined(_XOPEN_SOURCE) || (_POSIX_C_SOURCE+0 >= 199506) || (defined(__EXT) && !defined(_POSIX_SOURCE) && (_POSIX_C_SOURCE+0 <= 0))
+== qnx-pthread-setname-np: declaration
+251:extern int pthread_setname_np(pthread_t __thr, const char *__name);

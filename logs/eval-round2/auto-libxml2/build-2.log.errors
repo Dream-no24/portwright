@@ -1,0 +1,5 @@
+[41/45] Building C object CMakeFiles/LibXml2.dir/xmlschemas.c.o
+[42/45] Building C object CMakeFiles/LibXml2.dir/xpath.c.o
+[43/45] Building C object CMakeFiles/LibXml2.dir/xzlib.c.o
+[44/45] Building C object CMakeFiles/LibXml2.dir/xpointer.c.o
+[45/45] Linking C static library libxml2.a

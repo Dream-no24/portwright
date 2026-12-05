@@ -1,0 +1,16 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f7f388f8..6cd6136d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -7,6 +7,11 @@ include(CMake/Version.cmake)
+ project(FlatBuffers
+         VERSION ${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}
+         LANGUAGES CXX)
++# portwright: qnx-feature-test-macros - expose the full POSIX/QNX API under strict -std modes
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  add_compile_definitions(_QNX_SOURCE)
++  list(APPEND CMAKE_REQUIRED_DEFINITIONS -D_QNX_SOURCE)  # configure-time symbol checks must see the same API
++endif()
+ 
+ # generate compile_commands.json
+ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

@@ -1,0 +1,5 @@
+[45/49] Linking C executable bin/test_simple
+[46/49] Linking C executable bin/test_sprintf
+[47/49] Linking C executable bin/test_unpack
+[48/49] Linking C executable bin/test_memory_funcs
+[49/49] Linking C executable bin/json_process
