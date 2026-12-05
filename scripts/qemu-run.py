@@ -18,6 +18,7 @@ def main():
         '-snapshot', '-netdev', 'user,id=n0', '-device', 'virtio-net-pci,netdev=n0', '-nographic', '-monitor', 'none'],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     out = open(a.log, 'wb'); buf = b''
+    import json; tl = open(a.log + '.timeline', 'w'); t0 = time.time()  # real console timing, for replay videos
     def read_until(token, tmo):
         nonlocal buf; end = time.time() + tmo
         while time.time() < end:
@@ -26,6 +27,7 @@ def main():
                 d = os.read(q.stdout.fileno(), 65536)
                 if not d: return False
                 out.write(d); out.flush(); buf += d
+                tl.write(json.dumps([round(time.time() - t0, 3), d.decode('latin1')]) + '\n'); tl.flush()
                 if token in buf: buf = buf[buf.index(token) + len(token):]; return True
         return False
     ok = read_until(b'Startup complete', 300); time.sleep(3)

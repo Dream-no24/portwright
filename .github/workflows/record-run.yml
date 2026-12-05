@@ -1,0 +1,20 @@
+name: record a real QNX 8.0 run (console timeline)
+on: workflow_dispatch
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: one command (quickstart.sh), with the QEMU console timeline recorded
+        env:
+          QNX_USER: ${{ secrets.QNX_USER }}
+          QNX_PASSWORD: ${{ secrets.QNX_PASSWORD }}
+        run: bash scripts/quickstart.sh > /dev/null 2>&1; echo "rc=$?"
+      - name: keep only the portwright logs (no installer output)
+        run: |
+          mkdir -p out && cp logs/auto-cpptrace/qemu-tests*.log* out/ 2>/dev/null || true
+          cp logs/auto-cpptrace/AUTOPORT_REPORT.md logs/auto-cpptrace/build-1.log.errors out/ 2>/dev/null || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: qnx-console-timeline, path: out, retention-days: 1 }
