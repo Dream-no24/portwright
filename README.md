@@ -28,6 +28,8 @@ Demo video (about 2 minutes): https://youtu.be/XhD30UfW4FY
 Why: developers keep opening "does it build on QNX?" issues (e.g. cpptrace #235, spdlog #2162, paho.mqtt.c #1558),
 and the QNX open-source ecosystem grows one hand-made port at a time.
 
+- Rule evidence: [docs/RULES_STATUS.md](docs/RULES_STATUS.md) (14 of 22 rules confirmed on the SDP or target, 3 more by official docs or a real port, 5 only documented alternatives).
+
 ## Results (QNX SDP 8.0.0 build 141, x86_64, QEMU)
 
 > Pass/fail counts below come from each ported library's own test suite (our software running on QNX 8.0).
