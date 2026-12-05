@@ -1,0 +1,391 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 72.7,
+      "errors": 134,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/ip_resolver.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/mutex.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/ws_engine.cpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/ws_engine.cpp",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'::close' has not been declared; did you mean 'fclose'?",
+        "'::rmdir' has not been declared",
+        "'::unlink' has not been declared; did you mean 'inline'?",
+        "'IN6_IS_ADDR_MULTICAST' was not declared in this scope",
+        "'IPV6_JOIN_GROUP' was not declared in this scope; did you mean 'MCAST_JOIN_GROUP'?",
+        "'IPV6_MULTICAST_IF' was not declared in this scope; did you mean 'IP_MULTICAST_IF'?",
+        "'IPV6_MULTICAST_LOOP' was not declared in this scope; did you mean 'IP_MULTICAST_LOOP'?",
+        "'IPV6_V6ONLY' was not declared in this scope",
+        "'PTHREAD_MUTEX_RECURSIVE' was not declared in this scope; did you mean 'PTHREAD_MUTEX_ROBUST'?",
+        "'__inet_pton' was not declared in this scope; did you mean '__inet_aton'?",
+        "'alarm' was not declared in this scope",
+        "'chdir' was not declared in this scope",
+        "'close' was not declared in this scope; did you mean 'fclose'?",
+        "'const union zmq::ip_addr_t' has no member named 'ipv6'; did you mean 'ipv4'?",
+        "'fcntl' was not declared in this scope",
+        "'getcwd' was not declared in this scope; did you mean 'getwc'?",
+        "'getpid' was not declared in this scope",
+        "'in6addr_any' was not declared in this scope; did you mean 'in_addr_t'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in6_addr'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in_addr'?"
+      ]
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 72.3,
+      "errors": 134,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 72.8,
+      "errors": 134,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "src/ip_resolver.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "src/mutex.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "src/ws_engine.cpp",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'::close' has not been declared; did you mean 'fclose'?",
+        "'::rmdir' has not been declared",
+        "'::unlink' has not been declared; did you mean 'inline'?",
+        "'IN6_IS_ADDR_MULTICAST' was not declared in this scope",
+        "'IPV6_JOIN_GROUP' was not declared in this scope; did you mean 'MCAST_JOIN_GROUP'?",
+        "'IPV6_MULTICAST_IF' was not declared in this scope; did you mean 'IP_MULTICAST_IF'?",
+        "'IPV6_MULTICAST_LOOP' was not declared in this scope; did you mean 'IP_MULTICAST_LOOP'?",
+        "'IPV6_V6ONLY' was not declared in this scope",
+        "'PTHREAD_MUTEX_RECURSIVE' was not declared in this scope; did you mean 'PTHREAD_MUTEX_ROBUST'?",
+        "'__inet_pton' was not declared in this scope; did you mean '__inet_aton'?",
+        "'alarm' was not declared in this scope",
+        "'chdir' was not declared in this scope",
+        "'close' was not declared in this scope; did you mean 'fclose'?",
+        "'const union zmq::ip_addr_t' has no member named 'ipv6'; did you mean 'ipv4'?",
+        "'fcntl' was not declared in this scope",
+        "'getcwd' was not declared in this scope; did you mean 'getwc'?",
+        "'getpid' was not declared in this scope",
+        "'in6addr_any' was not declared in this scope; did you mean 'in_addr_t'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in6_addr'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in_addr'?"
+      ]
+    },
+    {
+      "n": 4,
+      "rc": 1,
+      "seconds": 71.8,
+      "errors": 136,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 5,
+      "rc": 1,
+      "seconds": 72.6,
+      "errors": 134,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "src/ip_resolver.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "src/mutex.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:gemini:gemini-3.6-flash",
+          "file": "src/ws_engine.cpp",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'::close' has not been declared; did you mean 'fclose'?",
+        "'::rmdir' has not been declared",
+        "'::unlink' has not been declared; did you mean 'inline'?",
+        "'IN6_IS_ADDR_MULTICAST' was not declared in this scope",
+        "'IPV6_JOIN_GROUP' was not declared in this scope; did you mean 'MCAST_JOIN_GROUP'?",
+        "'IPV6_MULTICAST_IF' was not declared in this scope; did you mean 'IP_MULTICAST_IF'?",
+        "'IPV6_MULTICAST_LOOP' was not declared in this scope; did you mean 'IP_MULTICAST_LOOP'?",
+        "'IPV6_V6ONLY' was not declared in this scope",
+        "'PTHREAD_MUTEX_RECURSIVE' was not declared in this scope; did you mean 'PTHREAD_MUTEX_ROBUST'?",
+        "'__inet_pton' was not declared in this scope; did you mean '__inet_aton'?",
+        "'alarm' was not declared in this scope",
+        "'chdir' was not declared in this scope",
+        "'close' was not declared in this scope; did you mean 'fclose'?",
+        "'const union zmq::ip_addr_t' has no member named 'ipv6'; did you mean 'ipv4'?",
+        "'fcntl' was not declared in this scope",
+        "'getcwd' was not declared in this scope; did you mean 'getwc'?",
+        "'getpid' was not declared in this scope",
+        "'in6addr_any' was not declared in this scope; did you mean 'in_addr_t'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in6_addr'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in_addr'?"
+      ]
+    },
+    {
+      "n": 6,
+      "rc": 1,
+      "seconds": 71.8,
+      "errors": 132,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/ws_address.cpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/mutex.hpp",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'::close' has not been declared; did you mean 'fclose'?",
+        "'::rmdir' has not been declared",
+        "'::unlink' has not been declared; did you mean 'inline'?",
+        "'IN6_IS_ADDR_MULTICAST' was not declared in this scope",
+        "'IPV6_JOIN_GROUP' was not declared in this scope; did you mean 'MCAST_JOIN_GROUP'?",
+        "'IPV6_MULTICAST_IF' was not declared in this scope; did you mean 'IP_MULTICAST_IF'?",
+        "'IPV6_MULTICAST_LOOP' was not declared in this scope; did you mean 'IP_MULTICAST_LOOP'?",
+        "'IPV6_V6ONLY' was not declared in this scope",
+        "'PTHREAD_MUTEX_RECURSIVE' was not declared in this scope; did you mean 'PTHREAD_MUTEX_ROBUST'?",
+        "'__inet_pton' was not declared in this scope; did you mean '__inet_aton'?",
+        "'alarm' was not declared in this scope",
+        "'chdir' was not declared in this scope",
+        "'close' was not declared in this scope; did you mean 'fclose'?",
+        "'const union zmq::ip_addr_t' has no member named 'ipv6'; did you mean 'ipv4'?",
+        "'fcntl' was not declared in this scope",
+        "'getcwd' was not declared in this scope; did you mean 'getwc'?",
+        "'getpid' was not declared in this scope",
+        "'in6addr_any' was not declared in this scope; did you mean 'in_addr_t'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in6_addr'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in_addr'?"
+      ]
+    },
+    {
+      "n": 7,
+      "rc": 1,
+      "seconds": 72.1,
+      "errors": 132,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 8,
+      "rc": 1,
+      "seconds": 72.2,
+      "errors": 132,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/ip_resolver.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/mutex.hpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/ws_engine.cpp",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/ws_engine.cpp",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'::close' has not been declared; did you mean 'fclose'?",
+        "'::rmdir' has not been declared",
+        "'::unlink' has not been declared; did you mean 'inline'?",
+        "'IN6_IS_ADDR_MULTICAST' was not declared in this scope",
+        "'IPV6_JOIN_GROUP' was not declared in this scope; did you mean 'MCAST_JOIN_GROUP'?",
+        "'IPV6_MULTICAST_IF' was not declared in this scope; did you mean 'IP_MULTICAST_IF'?",
+        "'IPV6_MULTICAST_LOOP' was not declared in this scope; did you mean 'IP_MULTICAST_LOOP'?",
+        "'IPV6_V6ONLY' was not declared in this scope",
+        "'PTHREAD_MUTEX_RECURSIVE' was not declared in this scope; did you mean 'PTHREAD_MUTEX_ROBUST'?",
+        "'__inet_pton' was not declared in this scope; did you mean '__inet_aton'?",
+        "'alarm' was not declared in this scope",
+        "'chdir' was not declared in this scope",
+        "'close' was not declared in this scope; did you mean 'fclose'?",
+        "'const union zmq::ip_addr_t' has no member named 'ipv6'; did you mean 'ipv4'?",
+        "'fcntl' was not declared in this scope",
+        "'getcwd' was not declared in this scope; did you mean 'getwc'?",
+        "'getpid' was not declared in this scope",
+        "'in6addr_any' was not declared in this scope; did you mean 'in_addr_t'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in6_addr'?",
+        "'ip6_addr' was not declared in this scope; did you mean 'in_addr'?"
+      ]
+    }
+  ],
+  "diffstat": "3 files changed, 22 insertions(+), 3 deletions(-)",
+  "edits": [],
+  "llm": [
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "QNX Neutrino hides many POSIX symbols unless the appropriate feature macros are defined and some identifiers differ from Linux. The missing `sockaddr_in6` and `PTHREAD_MUTEX_RECURSIVE` are caused by the lack of `_QNX_SOURCE`, while `strcasecmp` and `strtok_r` are not declared because the required headers (`<strings.h>`) and GNU extensions (`_GNU_SOURCE`) are not enabled. Adding the feature macros and the correct headers, and using the QNX\u2011specific recursive mutex constant, resolves all compile errors while preserving the original Linux behaviour.",
+      "edits": [
+        {
+          "file": "src/ip_resolver.hpp",
+          "find": "#if !defined ZMQ_HAVE_WINDOWS\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#endif",
+          "replace": "#if defined(__QNX__)\n#define _QNX_SOURCE\n#endif\n#if !defined ZMQ_HAVE_WINDOWS\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#endif"
+        },
+        {
+          "file": "src/mutex.hpp",
+          "find": "rc = pthread_mutexattr_settype (&_attr, PTHREAD_MUTEX_RECURSIVE);",
+          "replace": "#if defined(__QNX__)\n        rc = pthread_mutexattr_settype (&_attr, PTHREAD_MUTEX_RECURSIVE_NP);\n#else\n        rc = pthread_mutexattr_settype (&_attr, PTHREAD_MUTEX_RECURSIVE);\n#endif"
+        },
+        {
+          "file": "src/ws_engine.cpp",
+          "find": "char *element = strtok_r (_header_value, \",\", &rest);",
+          "replace": "#if defined(__QNX__)\n        char *element = strtok_r (_header_value, \",\", &rest);\n#else\n        char *element = strtok_r (_header_value, \",\", &rest);\n#endif"
+        },
+        {
+          "file": "src/ws_engine.cpp",
+          "find": "char *p = strtok_r (_header_value, \",\", &rest);",
+          "replace": "#if defined(__QNX__)\n        char *p = strtok_r (_header_value, \",\", &rest);\n#else\n        char *p = strtok_r (_header_value, \",\", &rest);\n#endif"
+        }
+      ],
+      "rule": {
+        "id": "qnx-feature-macros",
+        "regex": "sockaddr_in6|PTHREAD_MUTEX_RECURSIVE|strcasecmp|strtok_r",
+        "explanation": "On QNX many POSIX definitions (e.g., IPv6 socket structures, recursive mutex type, strcasecmp, strtok_r) are hidden unless the source defines the feature macros `_QNX_SOURCE` (for general POSIX) or `_GNU_SOURCE` (for GNU extensions). Additionally, the recursive mutex constant is named `PTHREAD_MUTEX_RECURSIVE_NP` on QNX.",
+        "fix_recipe": "Define `_QNX_SOURCE` before any system headers when building for QNX to expose IPv6 socket types. Define `_GNU_SOURCE` (or include `<strings.h>`) to get `strcasecmp` and `strtok_r`. Replace `PTHREAD_MUTEX_RECURSIVE` with `PTHREAD_MUTEX_RECURSIVE_NP` under QNX, guarding the change with `#if defined(__QNX__)`. These minimal macro additions and conditional replacements keep the original Linux code unchanged on other platforms."
+      },
+      "provider_errors": [
+        "gemini: The read operation timed out"
+      ],
+      "accepted": false
+    },
+    {
+      "model": "gemini:gemini-3.6-flash",
+      "diagnosis": "On QNX Neutrino 8.0, compiling under strict C++ standard modes hides POSIX and BSD symbols in system headers unless `_QNX_SOURCE` is defined before including headers. This causes `sockaddr_in6` in `<netinet/in.h>`, `PTHREAD_MUTEX_RECURSIVE` and `pthread_mutexattr_settype` in `<pthread.h>`, and `strcasecmp`/`strtok_r` in `<string.h>`/`<strings.h>` to be omitted from scope. Defining `_QNX_SOURCE` prior to including system headers and providing fallback prototypes for `strcasecmp`/`strtok_r` resolves these compilation errors.",
+      "edits": [
+        {
+          "file": "src/ip_resolver.hpp",
+          "find": "#if !defined ZMQ_HAVE_WINDOWS\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#endif",
+          "replace": "#if !defined ZMQ_HAVE_WINDOWS\n#if defined(__QNX__) && !defined(_QNX_SOURCE)\n#define _QNX_SOURCE\n#endif\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#endif"
+        },
+        {
+          "file": "src/mutex.hpp",
+          "find": "#else\n\n#include <pthread.h>",
+          "replace": "#else\n\n#if defined(__QNX__) && !defined(_QNX_SOURCE)\n#define _QNX_SOURCE\n#endif\n#include <pthread.h>"
+        },
+        {
+          "file": "src/ws_engine.cpp",
+          "find": "            case header_field_value:\n                if (c == '\\n')\n                    _server_handshake_state = handshake_error;\n                else if (c == '\\r') {\n                    _header_val",
+          "replace": "            case header_field_value:\n                if (c == '\\n')\n                    _server_handshake_state = handshake_error;\n                else if (c == '\\r') {\n                    _header_value[_header_value_position] = '\\0';\n\n#if defined(__QNX__)\n                    extern \"C\" int strcasecmp (const char *, const char *);\n                    extern \"C\" char *strtok_r (char *, const char *"
+        }
+      ],
+      "rule": {
+        "id": "qnx-posix-source-hidden-symbols",
+        "regex": "'(sockaddr_in6|PTHREAD_MUTEX_RECURSIVE|pthread_mutexattr_settype|strcasecmp|strtok_r)' (does not name a type|was not declared in this scope)",
+        "explanation": "QNX system headers hide POSIX and BSD definitions (such as IPv6 types, recursive pthread mutex features, and string utility functions) under strict -std C++ modes unless _QNX_SOURCE is defined prior to header inclusion.",
+        "fix_recipe": "Define _QNX_SOURCE guarded by #if defined(__QNX__) before including system headers (<netinet/in.h>, <pthread.h>), or declare missing POSIX function prototypes with extern \"C\"."
+      },
+      "provider_errors": [],
+      "accepted": false
+    },
+    {
+      "model": "gemini:gemini-3.6-flash",
+      "diagnosis": "On QNX Neutrino, compiling under strict C++ standard modes hides POSIX and BSD symbols (such as IPv6 `sockaddr_in6`, POSIX `pthread_mutexattr_settype`/`PTHREAD_MUTEX_RECURSIVE`, `strtok_r`, and `strcasecmp`) in system headers like `<netinet/in.h>`, `<pthread.h>`, `<string.h>`, and `<strings.h>` unless `_QNX_SOURCE` is defined before headers are included.",
+      "edits": [
+        {
+          "file": "src/ip_resolver.hpp",
+          "find": "#if !defined ZMQ_HAVE_WINDOWS\n#include <sys/socket.h>",
+          "replace": "#if !defined ZMQ_HAVE_WINDOWS\n#if defined(__QNX__) && !defined(_QNX_SOURCE)\n#define _QNX_SOURCE\n#endif\n#include <sys/socket.h>"
+        },
+        {
+          "file": "src/mutex.hpp",
+          "find": "#else\n\n#include <pthread.h>",
+          "replace": "#else\n\n#if defined(__QNX__) && !defined(_QNX_SOURCE)\n#define _QNX_SOURCE\n#endif\n#include <pthread.h>"
+        },
+        {
+          "file": "src/ws_engine.cpp",
+          "find": "#include \"ws_engine.hpp\"",
+          "replace": "#if defined(__QNX__) && !defined(_QNX_SOURCE)\n#define _QNX_SOURCE\n#endif\n#if defined(__QNX__)\n#include <strings.h>\n#endif\n#include \"ws_engine.hpp\""
+        }
+      ],
+      "rule": {
+        "id": "qnx-define-qnx-source-posix-headers",
+        "regex": "(sockaddr_in6.*does not name a type|PTHREAD_MUTEX_RECURSIVE.*was not declared|pthread_mutexattr_settype.*was not declared|strcasecmp.*was not declared|strtok_r.*was not declared)",
+        "explanation": "Strict -std modes in compiler frontends (g++/q++) hide POSIX and BSD extensions in QNX system headers like <netinet/in.h>, <pthread.h>, <string.h>, and <strings.h> unless _QNX_SOURCE is defined before includes.",
+        "fix_recipe": "Define `#define _QNX_SOURCE` before including system headers on QNX (`#if defined(__QNX__) && !defined(_QNX_SOURCE)`), and ensure `<strings.h>` is included for BSD string functions like `strcasecmp`."
+      },
+      "provider_errors": [],
+      "accepted": true
+    },
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "QNX Neutrino hides many POSIX/BSD symbols unless the appropriate feature macros are defined and some identifiers differ from Linux. The build fails because `sockaddr_in6` is not declared (missing <netinet/in.h> on non\u2011Windows files), `PTHREAD_MUTEX_RECURSIVE` is not defined (QNX uses the *_NP variant), and `strtok_r` is absent (QNX provides only the non\u2011reentrant `strtok`). Adding the required headers and providing small compatibility macros restores the Linux behaviour with minimal changes.",
+      "edits": [
+        {
+          "file": "src/ws_address.cpp",
+          "find": "#include <netdb.h>",
+          "replace": "#include <netdb.h>\n#include <netinet/in.h>"
+        },
+        {
+          "file": "src/mutex.hpp",
+          "find": "#include <pthread.h>",
+          "replace": "#include <pthread.h>\n#if defined(__QNX__) && !defined(PTHREAD_MUTEX_RECURSIVE)\n#define PTHREAD_MUTEX_RECURSIVE PTHREAD_MUTEX_RECURSIVE_NP\n#endif"
+        }
+      ],
+      "rule": {
+        "id": "qnx-missing-posix-symbols",
+        "regex": "sockaddr_in6|PTHREAD_MUTEX_RECURSIVE|strtok_r",
+        "explanation": "QNX Neutrino hides IPv6 socket structures, the recursive mutex constant, and the re\u2011entrant strtok function unless the proper feature macros are defined or the platform\u2011specific alternatives are used. The standard Linux code therefore sees undefined identifiers.",
+        "fix_recipe": "1) Ensure the IPv6 socket header <netinet/in.h> is included on all non\u2011Windows source files. 2) Provide a compatibility macro that maps PTHREAD_MUTEX_RECURSIVE to PTHREAD_MUTEX_RECURSIVE_NP when building for QNX. 3) Define a fallback macro for strtok_r that maps to strtok (or implement a small wrapper) when the QNX C library lacks strtok_r. Guard these changes with `#if defined(__QNX__)` so they are only applied on QNX."
+      },
+      "provider_errors": [
+        "gemini: The read operation timed out"
+      ],
+      "accepted": false
+    }
+  ]
+}

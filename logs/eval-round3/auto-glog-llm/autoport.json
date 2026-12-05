@@ -1,0 +1,185 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 9.8,
+      "errors": 3,
+      "rules": [
+        "qnx-elf-h-location",
+        "qnx-feature-test-macros",
+        "qnx-unexpected-platform"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-feature-test-macros",
+          "file": "CMakeLists.txt",
+          "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+        },
+        {
+          "rule": "qnx-elf-h-location",
+          "file": "src/symbolize.cc",
+          "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+        },
+        {
+          "rule": "qnx-elf-h-location",
+          "file": "src/symbolize.h",
+          "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+        },
+        {
+          "rule": "qnx-proc-self-maps",
+          "file": "src/symbolize.cc",
+          "what": "generate Linux-format maps from /proc/self/pmap on QNX"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 6.8,
+      "errors": 3,
+      "rules": [
+        "qnx-feature-test-macros",
+        "qnx-link-h-location",
+        "qnx-unexpected-platform"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-link-h-location",
+          "file": "src/symbolize.h",
+          "what": "use <sys/link.h> on QNX instead of <link.h>"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 7.4,
+      "errors": 2,
+      "rules": [
+        "qnx-feature-test-macros",
+        "qnx-unexpected-platform"
+      ],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/glog/platform.h",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/logging.cc",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "#error Platform not supported by glog. Please consider to contribute platform information by submitting a pull request on Github.",
+        "'fdopen' has not been declared in 'std'"
+      ]
+    },
+    {
+      "n": 4,
+      "rc": 1,
+      "seconds": 8.0,
+      "errors": 1,
+      "rules": [
+        "qnx-elf-h-location"
+      ],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/symbolize.cc",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "sys/exec_elf.h: No such file or directory"
+      ]
+    },
+    {
+      "n": 5,
+      "rc": 0,
+      "seconds": 9.9,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "5 files changed, 52 insertions(+), 3 deletions(-)",
+  "edits": [
+    {
+      "rule": "qnx-feature-test-macros",
+      "file": "CMakeLists.txt",
+      "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+    },
+    {
+      "rule": "qnx-elf-h-location",
+      "file": "src/symbolize.cc",
+      "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+    },
+    {
+      "rule": "qnx-elf-h-location",
+      "file": "src/symbolize.h",
+      "what": "use <sys/elf.h> on QNX instead of <elf.h>"
+    },
+    {
+      "rule": "qnx-proc-self-maps",
+      "file": "src/symbolize.cc",
+      "what": "generate Linux-format maps from /proc/self/pmap on QNX"
+    },
+    {
+      "rule": "qnx-link-h-location",
+      "file": "src/symbolize.h",
+      "what": "use <sys/link.h> on QNX instead of <link.h>"
+    }
+  ],
+  "llm": [
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "The build fails because glog does not recognize QNX as a supported platform, triggering the generic #error, and because the code incorrectly tries to import fdopen from the std namespace (fdopen is a C library function in the global namespace). Both issues can be fixed with small, platform\u2011specific guards.",
+      "edits": [
+        {
+          "file": "src/glog/platform.h",
+          "find": "#elif defined(__OpenBSD__)",
+          "replace": "#elif defined(__OpenBSD__)\n#elif defined(__QNX__)\n#define GLOG_OS_QNX"
+        },
+        {
+          "file": "src/logging.cc",
+          "find": "using std::fdopen;",
+          "replace": "using ::fdopen;"
+        }
+      ],
+      "rule": {
+        "id": "qnx-platform-detect",
+        "regex": "(#error Platform not supported by glog)|(using std::fdopen;)",
+        "explanation": "On QNX the predefined macro __QNX__ is not checked in glog's platform detection, causing the generic #error. Additionally, fdopen is declared in <stdio.h> in the global namespace, not in std, so 'using std::fdopen' is invalid on QNX (and on any POSIX system).",
+        "fix_recipe": "Add a QNX branch to platform.h that defines a platform macro (e.g., GLOG_OS_QNX) before the final #else, and change the fdopen import to refer to the global namespace (using ::fdopen) or simply call ::fdopen directly. This keeps the original Linux behaviour unchanged while allowing the code to compile on QNX."
+      },
+      "provider_errors": [],
+      "accepted": true
+    },
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "The source unconditionally includes <sys/exec_elf.h> when GLOG_OS_OPENBSD is defined. On QNX this header does not exist, causing a \"sys/exec_elf.h: No such file or directory\" error. The code already includes the correct QNX header <sys/elf.h> later, so the OpenBSD include must be suppressed on QNX.",
+      "edits": [
+        {
+          "file": "src/symbolize.cc",
+          "find": "#if defined(GLOG_OS_OPENBSD)",
+          "replace": "#if defined(GLOG_OS_OPENBSD) && !defined(__QNX__)"
+        }
+      ],
+      "rule": {
+        "id": "qnx-include-elf",
+        "regex": "sys/exec_elf\\.h: No such file or directory",
+        "explanation": "QNX Neutrino does not provide the OpenBSD-specific header <sys/exec_elf.h>. The correct ELF definitions are in <sys/elf.h>. Including the OpenBSD header on QNX leads to a missing\u2011file compile error.",
+        "fix_recipe": "Guard the OpenBSD include with an additional check for __QNX__ (or replace it with <sys/elf.h> for QNX). This keeps the original Linux/OpenBSD behaviour unchanged while allowing the code to compile on QNX."
+      },
+      "provider_errors": [],
+      "accepted": true
+    }
+  ]
+}

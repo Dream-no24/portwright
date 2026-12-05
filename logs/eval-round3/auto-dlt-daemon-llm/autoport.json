@@ -1,0 +1,56 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 5.4,
+      "errors": 1,
+      "rules": [
+        "qnx-sys-syslog-h"
+      ],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "src/offlinelogstorage/dlt_offline_logstorage.c",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "sys/syslog.h: No such file or directory"
+      ]
+    },
+    {
+      "n": 2,
+      "rc": 0,
+      "seconds": 5.5,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "1 file changed, 2 insertions(+)",
+  "edits": [],
+  "llm": [
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "The source includes <sys/syslog.h>, which exists on Linux but not on QNX Neutrino. QNX provides the syslog API via <syslog.h> only, so the compiler cannot find the header and aborts the build.",
+      "edits": [
+        {
+          "file": "src/offlinelogstorage/dlt_offline_logstorage.c",
+          "find": "#include <sys/syslog.h>",
+          "replace": "#if !defined(__QNX__)\n#include <sys/syslog.h>\n#endif"
+        }
+      ],
+      "rule": {
+        "id": "qnx-syslog-header",
+        "regex": ".*sys/syslog\\.h: No such file or directory.*",
+        "explanation": "On QNX the syslog API is exposed through <syslog.h> only; the Linux\u2011specific <sys/syslog.h> path does not exist. Including the Linux header unconditionally therefore fails on QNX.",
+        "fix_recipe": "Guard the inclusion of <sys/syslog.h> with a QNX check (e.g., `#if !defined(__QNX__)`) or replace it entirely with <syslog.h>. Keep the existing <syslog.h> include for QNX. This minimal change preserves the original Linux behaviour while allowing the code to compile on QNX."
+      },
+      "provider_errors": [],
+      "accepted": true
+    }
+  ]
+}

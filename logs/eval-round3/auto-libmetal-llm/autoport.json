@@ -1,0 +1,72 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "lib/system/CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "-- Configuring incomplete, errors occurred!"
+      ]
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 0.3,
+      "errors": 3,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "-- Configuring incomplete, errors occurred!"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "CMake fails because the variable PROJECT_SYSTEM is not defined on QNX, so the line `add_subdirectory (${PROJECT_SYSTEM})` expands to an empty argument and CMake aborts with a configuration error.",
+      "edits": [
+        {
+          "file": "lib/system/CMakeLists.txt",
+          "find": "add_subdirectory (${PROJECT_SYSTEM})",
+          "replace": "if (NOT CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n    add_subdirectory (${PROJECT_SYSTEM})\nendif ()"
+        }
+      ],
+      "rule": {
+        "id": "qnx-cmake-add-subdirectory",
+        "regex": "add_subdirectory\\s*\\(\\s*\\$\\{PROJECT_SYSTEM\\}\\s*\\)",
+        "explanation": "On QNX the build system does not set PROJECT_SYSTEM, so the add_subdirectory command receives an empty directory name, which CMake treats as a syntax error. Guarding the call with a check for the target OS prevents the invalid invocation while leaving the Linux build unchanged.",
+        "fix_recipe": "Wrap any add_subdirectory that depends on PROJECT_SYSTEM (or other OS\u2011specific variables) in a CMake conditional that excludes QNX, e.g. `if (NOT CMAKE_SYSTEM_NAME STREQUAL \"QNX\") \u2026 endif()`. This keeps the original behaviour on Linux and other platforms."
+      },
+      "provider_errors": [],
+      "accepted": false
+    },
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "groq: HTTP Error 429: Too Many Requests"
+      ]
+    }
+  ]
+}

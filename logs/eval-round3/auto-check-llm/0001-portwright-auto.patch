@@ -1,0 +1,16 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 71893e7..8b819bb 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -44,6 +44,11 @@ endif()
+ project(Check
+   DESCRIPTION "Unit Testing Framework for C"
+   LANGUAGES C)
++# portwright: qnx-feature-test-macros - expose the full POSIX/QNX API under strict -std modes
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  add_compile_definitions(_QNX_SOURCE)
++  list(APPEND CMAKE_REQUIRED_DEFINITIONS -D_QNX_SOURCE)  # configure-time symbol checks must see the same API
++endif()
+ 
+ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake")
+ 

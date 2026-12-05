@@ -1,0 +1,45 @@
+     17 /home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+      7 /home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:174:24: error: '_POSIX_PATH_MAX' was not declared in this scope
+      7 /home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:37:43: error: 'strlcat' was not declared in this scope; did you mean 'strncat'?
+      4 /home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:36:40: error: 'strlcpy' was not declared in this scope; did you mean 'strncpy'?
+      2 /home/runner/work/pistache-llm-auto/src/../include/pistache/pst_errno.h:27:10: fatal error: sys/errno.h: No such file or directory
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/server/router.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/server/listener.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/server/endpoint.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/utils.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/transport.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/timer_pool.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/tcp.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/stream.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/reactor.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/ps_basename.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_syslog.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_strerror_r.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_check.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/peer.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/os.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/net.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/mime.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/http_header.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/http.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/eventmeth.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/description.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/cookie.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/client/client.cc.o 
+      1 /home/runner/work/pistache-llm-auto/src/common/ps_basename.cc:108:24: error: 'basename' was not declared in this scope; did you mean 'bname'?
+      1 /home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:673:19: error: 'gIdentBuff' was not declared in this scope
+      1 /home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:627:10: error: 'gIdentBuff' was not declared in this scope
+      1 /home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:584:9: error: 'readlink' was not declared in this scope
+      1 /home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:573:5: error: 'prog_path' was not declared in this scope
+      1 /home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:1246:18: error: 'gIdentBuff' was not declared in this scope
+      1 /home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:1150:43: error: 'bname_buff' was not declared in this scope
+      1 /home/runner/work/pistache-llm-auto/src/common/pist_check.cc:33:10: fatal error: execinfo.h: No such file or directory
+      1 /home/runner/work/pistache-llm-auto/src/common/net.cc:473:71: error: invalid application of 'sizeof' to incomplete type 'Pistache::Address::init(const std::__2::string&, Pistache::Port)::sockaddr_in6'
+      1 /home/runner/work/pistache-llm-auto/src/common/net.cc:406:77: error: invalid application of 'sizeof' to incomplete type 'Pistache::Address::Address(Pistache::IP, Pistache::Port)::sockaddr_in6'
+      1 /home/runner/work/pistache-llm-auto/src/common/net.cc:372:20: error: invalid application of 'sizeof' to incomplete type 'Pistache::Address::Address()::sockaddr_in6'
+      1 /home/runner/work/pistache-llm-auto/src/common/net.cc:299:39: error: 'normalized_addr' was not declared in this scope
+/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+   28 | #include <sys/eventfd.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: cannot make progress due to previous errors.

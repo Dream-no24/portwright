@@ -1,0 +1,14 @@
+      7 /home/runner/work/glog-llm-auto/src/glog/platform.h:55:2: error: #error Platform not supported by glog. Please consider to contribute platform information by submitting a pull request on Github.
+      1 FAILED: [code=1] CMakeFiles/glogbase.dir/src/vlog_is_on.cc.o 
+      1 FAILED: [code=1] CMakeFiles/glogbase.dir/src/utilities.cc.o 
+      1 FAILED: [code=1] CMakeFiles/glogbase.dir/src/symbolize.cc.o 
+      1 FAILED: [code=1] CMakeFiles/glogbase.dir/src/signalhandler.cc.o 
+      1 FAILED: [code=1] CMakeFiles/glogbase.dir/src/raw_logging.cc.o 
+      1 FAILED: [code=1] CMakeFiles/glogbase.dir/src/logging.cc.o 
+      1 FAILED: [code=1] CMakeFiles/glogbase.dir/src/demangle.cc.o 
+      1 /home/runner/work/glog-llm-auto/src/logging.cc:98:12: error: 'fdopen' has not been declared in 'std'
+                 from /home/runner/work/glog-llm-auto/src/signalhandler.cc:34:
+/home/runner/work/glog-llm-auto/src/glog/platform.h:55:2: error: #error Platform not supported by glog. Please consider to contribute platform information by submitting a pull request on Github.
+   55 | #error Platform not supported by glog. Please consider to contribute platform information by submitting a pull request on Github.
+      |  ^~~~~
+ninja: build stopped: cannot make progress due to previous errors.

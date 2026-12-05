@@ -1,0 +1,61 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 9.2,
+      "errors": 37,
+      "rules": [
+        "qnx-backtrace-libbacktrace",
+        "qnx-feature-test-macros",
+        "qnx-libcxx-abi-namespace",
+        "qnx-no-eventfd-timerfd"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-feature-test-macros",
+          "file": "CMakeLists.txt",
+          "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+        },
+        {
+          "rule": "qnx-proc-self-exe",
+          "file": "src/common/pist_syslog.cc",
+          "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 10.4,
+      "errors": 4,
+      "rules": [
+        "qnx-backtrace-libbacktrace",
+        "qnx-no-eventfd-timerfd"
+      ],
+      "edits": [],
+      "unresolved": [
+        "'portwright_readlink_self_exe' was not declared in this scope",
+        "execinfo.h: No such file or directory",
+        "sys/errno.h: No such file or directory",
+        "sys/eventfd.h: No such file or directory"
+      ]
+    }
+  ],
+  "diffstat": "2 files changed, 21 insertions(+), 1 deletion(-)",
+  "edits": [
+    {
+      "rule": "qnx-feature-test-macros",
+      "file": "CMakeLists.txt",
+      "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+    },
+    {
+      "rule": "qnx-proc-self-exe",
+      "file": "src/common/pist_syslog.cc",
+      "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+    }
+  ],
+  "llm": []
+}

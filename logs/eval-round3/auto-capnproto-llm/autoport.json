@@ -1,0 +1,68 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 0.7,
+      "errors": 0,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 0.4,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 0.4,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "On QNX the BSD socket symbols (e.g. socket, bind, connect) are provided by the separate libsocket library, but the top\u2011level CMakeLists does not add -lsocket to the link line. This leads to unresolved symbols at link time (no source locations are shown because the errors come from the linker, not the compiler). Adding the required library globally for QNX fixes the build without touching individual source files.",
+      "edits": [
+        {
+          "file": "CMakeLists.txt",
+          "find": "project(\"Cap'n Proto Root\" CXX)",
+          "replace": "project(\"Cap'n Proto Root\" CXX)\n\n# QNX needs the socket library linked explicitly\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\" OR DEFINED __QNX__)\n    # Append -lsocket to the link flags for all targets\n    set(CMAKE_EXE_LINKER_FLAGS \"${CMAKE_EXE_LINKER_FLAGS} -lsocket\")\n    set(CMAKE_SHARED_LINKER_FLAGS \"${CMAKE_SHARED_LINKER_FLAGS} -lsocket\")\nendif()"
+        }
+      ],
+      "rule": {
+        "id": "qnx-missing-socket-lib",
+        "regex": "undefined reference to `.*socket.*`",
+        "explanation": "QNX does not place the BSD socket API in the standard C library; it is in libsocket. The linker therefore cannot resolve socket\u2011related symbols unless -lsocket is supplied. Linux links these symbols automatically, so the same code builds there without extra flags.",
+        "fix_recipe": "When building for QNX, add -lsocket to the link flags (or link libsocket to each target). The most maintainable way is to modify the top\u2011level CMakeLists to append -lsocket to CMAKE_EXE_LINKER_FLAGS and CMAKE_SHARED_LINKER_FLAGS inside a QNX\u2011specific conditional."
+      },
+      "provider_errors": [],
+      "accepted": false
+    },
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "groq: HTTP Error 429: Too Many Requests"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 0.3,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "-- Configuring incomplete, errors occurred!"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": []
+}

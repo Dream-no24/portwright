@@ -1,0 +1,101 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 2.4,
+      "errors": 5,
+      "rules": [
+        "qnx-feature-test-macros"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-feature-test-macros",
+          "file": "CMakeLists.txt",
+          "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 2.4,
+      "errors": 5,
+      "rules": [
+        "qnx-feature-test-macros"
+      ],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}",
+        "redefinition of 'struct itimerspec'"
+      ]
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 11,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 4,
+      "rc": 1,
+      "seconds": 2.3,
+      "errors": 5,
+      "rules": [
+        "qnx-feature-test-macros"
+      ],
+      "edits": [],
+      "unresolved": [
+        "conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}",
+        "redefinition of 'struct itimerspec'"
+      ]
+    }
+  ],
+  "diffstat": "1 file changed, 5 insertions(+)",
+  "edits": [
+    {
+      "rule": "qnx-feature-test-macros",
+      "file": "CMakeLists.txt",
+      "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+    }
+  ],
+  "llm": [
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "On QNX the system headers already provide `struct itimerspec`, `struct timespec` and the POSIX timer functions. The libcompat layer unconditionally defines these types and prototypes because the configure step incorrectly leaves the macros `STRUCT_ITIMERSPEC_DEFINITION_MISSING` (and `STRUCT_TIMESPEC_DEFINITION_MISSING`) defined. The resulting duplicate definitions cause redefinition of the struct and a conflicting declaration of `timer_settime`.",
+      "edits": [
+        {
+          "file": "CMakeLists.txt",
+          "find": "project(Check",
+          "replace": "project(Check\n  # QNX already supplies POSIX timer types/functions \u2013 make sure libcompat does not try to redefine them\n  if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n    add_compile_options(-USTRUCT_ITIMERSPEC_DEFINITION_MISSING -USTRUCT_TIMESPEC_DEFINITION_MISSING)\n  endif()"
+        }
+      ],
+      "rule": {
+        "id": "qnx-duplicate-posix-definitions",
+        "regex": "redefinition of 'struct itimerspec'|conflicting types for 'timer_settime'",
+        "explanation": "QNX's libc already defines the POSIX timer structures and functions. When libcompat's fallback code is compiled it re\u2011defines them, leading to duplicate\u2011definition errors. The guard macros (`STRUCT_ITIMERSPEC_DEFINITION_MISSING`, `STRUCT_TIMESPEC_DEFINITION_MISSING`) must be undefined on QNX so the fallback code is skipped.",
+        "fix_recipe": "In the build system, detect the QNX platform and add `-USTRUCT_ITIMERSPEC_DEFINITION_MISSING -USTRUCT_TIMESPEC_DEFINITION_MISSING` to the compiler flags (or otherwise ensure those macros are not defined). This prevents libcompat from redefining the already\u2011present POSIX types and prototypes, restoring the original Linux behaviour without per\u2011file changes."
+      },
+      "provider_errors": [],
+      "accepted": false
+    },
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "groq: HTTP Error 429: Too Many Requests"
+      ]
+    }
+  ]
+}

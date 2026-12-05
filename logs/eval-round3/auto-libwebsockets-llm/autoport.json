@@ -1,0 +1,28 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 7.3,
+      "errors": 2,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "'ETHER_ADDR_LEN' undeclared (first use in this function); did you mean 'LWS_ETHER_ADDR_LEN'?",
+        "'TCPCTL_KEEPCNT' undeclared (first use in this function); did you mean 'TCPCTL_KEEPINIT'?"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "groq: HTTP Error 429: Too Many Requests"
+      ]
+    }
+  ]
+}

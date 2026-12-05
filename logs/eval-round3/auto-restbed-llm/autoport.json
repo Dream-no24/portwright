@@ -1,0 +1,162 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "cmake/Findasio.cmake",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "-- Configuring incomplete, errors occurred!"
+      ]
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "cmake/Findasio.cmake",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "-- Configuring incomplete, errors occurred!"
+      ]
+    },
+    {
+      "n": 4,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 5,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "cmake/Findasio.cmake",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "-- Configuring incomplete, errors occurred!"
+      ]
+    },
+    {
+      "n": 6,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 7,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "-- Configuring incomplete, errors occurred!"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "CMake cannot find the ASIO header on QNX because the default hint directories do not include the location where QNX installs third\u2011party headers (e.g. /usr/include/asio). The find_path call therefore fails and triggers the fatal error, aborting configuration.",
+      "edits": [
+        {
+          "file": "cmake/Findasio.cmake",
+          "find": "find_path( asio_INCLUDE asio.hpp HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\" )",
+          "replace": "find_path( asio_INCLUDE asio.hpp HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\" \"/usr/include/asio\" )"
+        }
+      ],
+      "rule": {
+        "id": "qnx-cmake-find-path",
+        "regex": "Failed to locate ASIO dependency\\.",
+        "explanation": "On QNX the standard include directories differ from Linux; third\u2011party headers are often placed under a sub\u2011directory (e.g. /usr/include/asio). The CMake find_path call only searches a Linux\u2011style set of directories, so it does not locate the header and aborts configuration.",
+        "fix_recipe": "Add QNX\u2011specific include paths to the HINTS list (or use CMAKE_PREFIX_PATH) when calling find_path, guarding the addition with `#if defined(__QNX__)` if the CMake script is generated from C++. This keeps the original Linux behaviour unchanged while allowing QNX builds to locate the dependency."
+      },
+      "provider_errors": [],
+      "accepted": false
+    },
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "CMake cannot locate the ASIO header on QNX because the Findasio.cmake script only searches a fixed set of directories that do not include the QNX\u2011specific installation path (e.g. /usr/include/asio). As a result `find_path` fails and triggers a fatal error, stopping the configuration.",
+      "edits": [
+        {
+          "file": "cmake/Findasio.cmake",
+          "find": "find_path( asio_INCLUDE asio.hpp HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\" )",
+          "replace": "find_path( asio_INCLUDE asio.hpp HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\" \"/usr/include/asio\" )"
+        }
+      ],
+      "rule": {
+        "id": "qnx-asio-path",
+        "regex": "Failed to locate ASIO dependency",
+        "explanation": "On QNX the standalone ASIO headers are installed under /usr/include/asio, which is not part of the default hint list used by the Findasio.cmake module. The missing hint causes `find_path` to fail, aborting the CMake configuration.",
+        "fix_recipe": "Add the QNX\u2011specific include directory (e.g. /usr/include/asio) to the HINTS list in the find_path call, or make the hint list conditional on __QNX__ so that the correct path is searched only on QNX systems."
+      },
+      "provider_errors": [],
+      "accepted": false
+    },
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "The CMake Findasio.cmake script only searches a hard\u2011coded list of include directories that does not contain the location where QNX Neutrino 8.0 installs the ASIO headers (e.g. /usr/include/asio). Consequently find_path fails, triggering the fatal error and aborting configuration.",
+      "edits": [
+        {
+          "file": "cmake/Findasio.cmake",
+          "find": "find_path( asio_INCLUDE asio.hpp HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\" )",
+          "replace": "find_path( asio_INCLUDE asio.hpp HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\" \"/usr/include/asio\" )"
+        }
+      ],
+      "rule": {
+        "id": "qnx-asio-include",
+        "regex": "Failed to locate ASIO dependency\\.",
+        "explanation": "On QNX the ASIO headers are installed under /usr/include/asio, which is not part of the default hint list used by the Findasio.cmake script. The script therefore cannot locate asio.hpp and aborts configuration.",
+        "fix_recipe": "Add the QNX\u2011specific include directory (e.g. /usr/include/asio) to the HINTS list in the find_path call, or make the path configurable via a CMake variable. This change preserves the original Linux behaviour because the added directory is harmless on other platforms where it does not exist."
+      },
+      "provider_errors": [],
+      "accepted": false
+    },
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "groq: HTTP Error 429: Too Many Requests"
+      ]
+    }
+  ]
+}

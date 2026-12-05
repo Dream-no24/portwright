@@ -1,0 +1,72 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 0.3,
+      "errors": 1,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:groq:openai/gpt-oss-120b",
+          "file": "CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "The following variables are used in this project, but they are set to NOTFOUND."
+      ]
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 0.3,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 0.3,
+      "errors": 1,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "The following variables are used in this project, but they are set to NOTFOUND."
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": "groq:openai/gpt-oss-120b",
+      "diagnosis": "On QNX the BSD socket library is not part of the default C runtime and CMake fails to locate it, leaving variables such as SOCKET_LIBRARY (or similar) set to NOTFOUND, which later cause undefined reference linker errors with no source location.",
+      "edits": [
+        {
+          "file": "CMakeLists.txt",
+          "find": "project(g3log CXX)",
+          "replace": "project(g3log CXX)\n\n# QNX specific fixes \u2013 link the socket library and enable QNX extensions\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\" OR DEFINED __QNX__)\n    # Ensure POSIX extensions are visible\n    add_definitions(-D_QNX_SOURCE)\n    # The BSD socket functions live in libsocket on QNX\n    set(SOCKET_LIBRARY socket)\n    # Append the socket library to the link line for all targets\n    set(CMAKE_EXE_LINK"
+        }
+      ],
+      "rule": {
+        "id": "qnx-link-socket",
+        "regex": "undefined reference to `.*socket.*'|variable .* NOTFOUND",
+        "explanation": "QNX does not provide BSD socket symbols in the standard C library; they reside in libsocket which must be linked explicitly. CMake's FindSocket module does not work on QNX, so the corresponding CMake variable remains NOTFOUND, leading to linker errors.",
+        "fix_recipe": "Detect the QNX platform in CMake (using CMAKE_SYSTEM_NAME == \"QNX\" or __QNX__) and manually set the socket library variable (e.g., SOCKET_LIBRARY) to \"socket\" and add -lsocket to the link flags. Also define _QNX_SOURCE to expose the required POSIX symbols."
+      },
+      "provider_errors": [],
+      "accepted": false
+    },
+    {
+      "model": null,
+      "edits": [],
+      "provider_errors": [
+        "groq: no applicable edits"
+      ]
+    }
+  ]
+}

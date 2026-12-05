@@ -1,0 +1,45 @@
+     80 /home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/xml_parser.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/uuid.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/uri.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/thread_shared.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/thread_scheduler.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/task_scheduler.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/system_info.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/string.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/statistics.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/ring_buffer.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/ref_count.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/process_common.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/priority_queue.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/time.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/thread.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/system_resource_utils.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/system_info.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/rw_lock.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/process.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/mutex.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/file.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/environment.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/device_random.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/cross_process_lock.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/condition_variable.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/posix/clock.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/platform_fallback_stubs/system_info.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/memtrace.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/math.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/lru_cache.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/logging.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/log_writer.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/log_formatter.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/log_channel.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/linked_hash_table.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/lifo_cache.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/json.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/host_utils.c.o 
+      1 FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/hash_table.c.o 
+                 from /home/runner/work/aws-c-common-llm-auto/source/arch/intel/encoding_avx2.c:6:
+/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+  161 |                         #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+      |                          ^~~~~
+ninja: build stopped: cannot make progress due to previous errors.

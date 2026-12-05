@@ -1,0 +1,16 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 2be49eb2..fb9406ba 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -7,6 +7,11 @@ cmake_minimum_required(VERSION 3.9...3.31)
+ option(ALLOW_CROSS_COMPILED_TESTS "Allow tests to be compiled via cross compile, for use with qemu" OFF)
+ 
+ project(aws-c-common LANGUAGES C VERSION 0.1.0)
++# portwright: qnx-feature-test-macros - expose the full POSIX/QNX API under strict -std modes
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  add_compile_definitions(_QNX_SOURCE)
++  list(APPEND CMAKE_REQUIRED_DEFINITIONS -D_QNX_SOURCE)  # configure-time symbol checks must see the same API
++endif()
+ 
+ message(STATUS "CMake ${CMAKE_VERSION}")
+ 

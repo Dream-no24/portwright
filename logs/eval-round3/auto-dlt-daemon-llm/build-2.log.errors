@@ -1,0 +1,5 @@
+[75/79] Linking C executable src/tests/dlt-test-fork-handler
+[76/79] Linking C executable src/tests/dlt-test-init-free
+[77/79] Linking C executable src/tests/dlt-test-preregister-context
+[78/79] Linking C executable src/tests/dlt-test-filetransfer
+[79/79] Linking C executable src/tests/dlt-test-non-verbose

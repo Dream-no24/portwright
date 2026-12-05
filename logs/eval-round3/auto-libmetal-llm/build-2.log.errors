@@ -1,0 +1,16 @@
+      4 /home/runner/work/libmetal-llm-auto/build/lib/include/metal/assert.h:15:10: fatal error: metal/system/qnx/assert.h: No such file or directory
+      2 /home/runner/work/libmetal-llm-auto/build/lib/include/metal/log.h:114:10: fatal error: metal/system/qnx/log.h: No such file or directory
+      2 /home/runner/work/libmetal-llm-auto/build/lib/include/metal/irq.h:96:10: fatal error: metal/system/qnx/irq.h: No such file or directory
+      1 FAILED: [code=1] lib/CMakeFiles/metal-static.dir/softirq.c.o 
+      1 FAILED: [code=1] lib/CMakeFiles/metal-static.dir/shmem.c.o 
+      1 FAILED: [code=1] lib/CMakeFiles/metal-static.dir/log.c.o 
+      1 FAILED: [code=1] lib/CMakeFiles/metal-static.dir/irq.c.o 
+      1 FAILED: [code=1] lib/CMakeFiles/metal-static.dir/io.c.o 
+      1 FAILED: [code=1] lib/CMakeFiles/metal-static.dir/init.c.o 
+      1 FAILED: [code=1] lib/CMakeFiles/metal-static.dir/dma.c.o 
+      1 FAILED: [code=1] lib/CMakeFiles/metal-static.dir/device.c.o 
+   96 | #include <metal/system/qnx/irq.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+[9/10] Building C object lib/CMakeFiles/metal-static.dir/version.c.o
+ninja: build stopped: cannot make progress due to previous errors.

@@ -1,0 +1,5 @@
+[32/36] Linking C static library libbrotlidec.a
+[33/36] Building C object CMakeFiles/brotlienc.dir/c/enc/metablock.c.o
+[34/36] Linking C static library libbrotlienc.a
+[35/36] Building C object CMakeFiles/brotli.dir/c/tools/brotli.c.o
+[36/36] Linking C executable brotli

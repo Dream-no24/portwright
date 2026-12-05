@@ -1,0 +1,7 @@
+     10 CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+      1 ninja: error: loading 'build.ninja': No such file or directory
+CMake Error: Could not find cmake module file: CMakeDetermineQNXCompiler.cmake
+CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+CMake Error: Could not find cmake module file: /home/runner/work/check-llm-auto/build/CMakeFiles/3.31.6/CMakeQNXCompiler.cmake
+ninja: error: loading 'build.ninja': No such file or directory

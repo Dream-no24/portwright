@@ -1,0 +1,14 @@
+diff --git a/src/offlinelogstorage/dlt_offline_logstorage.c b/src/offlinelogstorage/dlt_offline_logstorage.c
+index bddd968..100e224 100644
+--- a/src/offlinelogstorage/dlt_offline_logstorage.c
++++ b/src/offlinelogstorage/dlt_offline_logstorage.c
+@@ -22,7 +22,9 @@
+ #include <stdlib.h>
+ #include <limits.h>
+ #include <ctype.h>
++#if !defined(__QNX__)
+ #include <sys/syslog.h>
++#endif
+ #include <syslog.h>
+ #include <sys/stat.h>
+ #include <sys/stat.h>

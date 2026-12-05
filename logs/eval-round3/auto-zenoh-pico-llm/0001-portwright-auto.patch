@@ -1,0 +1,53 @@
+diff --git a/include/zenoh-pico.h b/include/zenoh-pico.h
+index 62b219e0..68a85cd6 100644
+--- a/include/zenoh-pico.h
++++ b/include/zenoh-pico.h
+@@ -17,11 +17,11 @@
+ #ifndef ZENOH_PICO_H
+ #define ZENOH_PICO_H
+ 
+-#define ZENOH_PICO "1.2.1.0"
++#define ZENOH_PICO "1.5.0"
+ #define ZENOH_PICO_MAJOR 1
+-#define ZENOH_PICO_MINOR 2
+-#define ZENOH_PICO_PATCH 1
+-#define ZENOH_PICO_TWEAK 0
++#define ZENOH_PICO_MINOR 5
++#define ZENOH_PICO_PATCH 0
++#define ZENOH_PICO_TWEAK 
+ 
+ #include "zenoh-pico/api/constants.h"
+ #include "zenoh-pico/api/encoding.h"
+diff --git a/library.json b/library.json
+index 59d84849..4d7e8a6a 100644
+--- a/library.json
++++ b/library.json
+@@ -1,6 +1,6 @@
+ {
+     "name": "zenoh-pico",
+-    "version": "1.2.1.0",
++    "version": "1.5.0.",
+     "description": "The Eclipse Zenoh: Zero Overhead Pub/sub, Store/Query and Compute. It unifies data in motion, data in-use, data at rest and computations. It carefully blends traditional pub/sub with geo-distributed storages, queries and computations, while retaining a level of time and space efficiency that is well beyond any of the mainstream stacks. Zenoh-Pico is the implementation able to scale down to extremely constrainded devices and networks.",
+     "keywords": [
+         "pubsub",
+@@ -23,12 +23,9 @@
+     "license": "Apache-2.0 OR EPL-2.0",
+     "frameworks": [
+         "arduino",
+-        "libopencm3",
+-        "stm32cube",
+         "espidf",
+         "mbed",
+-        "zephyr",
+-        "spl"
++        "zephyr"
+     ],
+     "headers": [
+         "zenoh-pico.h"
+@@ -43,4 +40,4 @@
+     "build": {
+         "extraScript": "extra_script.py"
+     }
+-}
+\ No newline at end of file
++}

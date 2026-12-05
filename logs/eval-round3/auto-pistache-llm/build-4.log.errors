@@ -1,0 +1,26 @@
+     11 /home/runner/work/pistache-llm-auto/src/../include/pistache/http.h:29:10: fatal error: sys/timerfd.h: No such file or directory
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/server/router.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/server/listener.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/server/endpoint.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/utils.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/transport.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/timer_pool.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/tcp.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_check.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/peer.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/os.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/mime.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/http_header.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/http.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/common/description.cc.o 
+      1 FAILED: [code=1] src/CMakeFiles/pistache.dir/client/client.cc.o 
+      1 /home/runner/work/pistache-llm-auto/src/common/transport.cc:42:10: fatal error: sys/timerfd.h: No such file or directory
+      1 /home/runner/work/pistache-llm-auto/src/common/timer_pool.cc:23:10: fatal error: sys/timerfd.h: No such file or directory
+      1 /home/runner/work/pistache-llm-auto/src/common/pist_check.cc:146:19: error: 'backtrace' was not declared in this scope
+      1 /home/runner/work/pistache-llm-auto/src/common/os.cc:27:10: fatal error: sys/epoll.h: No such file or directory
+      1 /home/runner/work/pistache-llm-auto/src/common/net.cc: In static member function 'static Pistache::Error Pistache::Error::system(const char*)':
+/home/runner/work/pistache-llm-auto/src/../include/pistache/http.h:29:10: fatal error: sys/timerfd.h: No such file or directory
+   29 | #include <sys/timerfd.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: cannot make progress due to previous errors.

@@ -1,0 +1,5 @@
+[24/28] Building C object lib/CMakeFiles/nghttp2.dir/nghttp2_debug.c.o
+[25/28] Building C object lib/CMakeFiles/nghttp2.dir/nghttp2_session.c.o
+[26/28] Building C object lib/CMakeFiles/nghttp2.dir/sfparse.c.o
+[27/28] Linking C shared library lib/libnghttp2.so.14.28.3
+[28/28] Creating library symlink lib/libnghttp2.so.14 lib/libnghttp2.so

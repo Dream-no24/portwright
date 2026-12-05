@@ -1,0 +1,16 @@
+heldout-rules-only	libwebsockets	script_rc=0	final_build_rc=1	seconds=18	patch=none
+heldout-rules-only	libmetal	script_rc=0	final_build_rc=1	seconds=1	patch=none
+heldout-rules-only	nghttp2	script_rc=0	final_build_rc=0	seconds=14	patch=none
+heldout-rules-only	pistache	script_rc=0	final_build_rc=1	seconds=20	patch=2 files changed, 21 insertions(+), 1 deletion(-)
+heldout-rules-only	brotli	script_rc=0	final_build_rc=0	seconds=19	patch=none
+model-assisted	glog-llm	script_rc=0	final_build_rc=1	seconds=27	patch=3 files changed, 48 insertions(+), 1 deletion(-)
+model-assisted	check-llm	script_rc=0	final_build_rc=1	seconds=7	patch=1 file changed, 5 insertions(+)
+model-assisted	g3log-llm	script_rc=0	final_build_rc=1	seconds=2	patch=none
+model-assisted	aws-c-common-llm	script_rc=0	final_build_rc=1	seconds=7	patch=1 file changed, 5 insertions(+)
+model-assisted	dlt-daemon-llm	script_rc=0	final_build_rc=1	seconds=9	patch=none
+model-assisted	zenoh-pico-llm	script_rc=0	final_build_rc=1	seconds=2	patch=2 files changed, 7 insertions(+), 10 deletions(-)
+model-assisted	restbed-llm	script_rc=0	final_build_rc=1	seconds=15	patch=none
+model-assisted	capnproto-llm	script_rc=0	final_build_rc=1	seconds=3	patch=none
+model-assisted	libwebsockets-llm	script_rc=0	final_build_rc=1	seconds=17	patch=none
+model-assisted	libmetal-llm	script_rc=0	final_build_rc=1	seconds=0	patch=none
+model-assisted	pistache-llm	script_rc=0	final_build_rc=1	seconds=19	patch=2 files changed, 21 insertions(+), 1 deletion(-)
