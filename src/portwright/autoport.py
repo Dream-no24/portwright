@@ -210,7 +210,7 @@ class Patcher:
                  if not any(s in p.parts for s in SKIP_DIRS)
                  and "windows" not in str(p).lower()
                  and re.search(r"^[ \t]*project\s*\(", p.read_text(errors="replace"), re.M | re.I)]
-        cands.sort(key=lambda p: (0 if "posix" in str(p).lower() else 1, len(p.parts)))
+        cands.sort(key=lambda p: (0 if "posix" in str(p).lower() else 1, len(p.parts), len(str(p))))
         return cands[0] if cands else None
 
     def link_socket(self, _d=None) -> bool:
