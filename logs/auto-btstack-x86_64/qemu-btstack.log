@@ -1,0 +1,80 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAF60+7EF0AF60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+
+QNX v1.2d Boot Loader: [10;35H ..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+sleep 15; mkdir -p /tmp/bt && cd /tmp/bt && curl -s --retry 10 --retry-connrefused --retry-delay 2 -O http://10.0.2.2:8000/tests.txt; for f in $(cat tests.txt); do curl -s -o $f http://10.0.2.2:8000/$f && chmod +x $f; done; ls -la; echo __PW_DONE_""0__ rc=$?
+total 2586
+drwxr-xr-x  2 root root   4096 2026-12-08 05:41 .
+drwxrwxrwt  3 root root   4096 2026-12-08 05:41 ..
+-rwxr-xr-x  1 root root  98784 2026-12-08 05:41 aes_ccm_test
+-rwxr-xr-x  1 root root  31608 2026-12-08 05:41 aes_cmac_test
+-rwxr-xr-x  1 root root  38000 2026-12-08 05:41 aestest
+-rwxr-xr-x  1 root root  51072 2026-12-08 05:41 ecc_micro_ecc
+-rwxr-xr-x  1 root root 539408 2026-12-08 05:41 gatt_counter
+-rwxr-xr-x  1 root root 556912 2026-12-08 05:41 spp_counter
+-rwxr-xr-x  1 root root     84 2026-12-08 05:41 tests.txt
+__PW_DONE_0__ rc=0
+# ./aes_ccm_test >/tmp/aes_ccm_test.out 2>&1; echo RES aes_ccm_test $?; tail -5 /tmp/aes_ccm_test.out; echo __PW_DONE_""1__ rc=$?
+RES aes_ccm_test 0
+      ciphertext: 94 E9 98 B4 08 1F 5A 73 08 CE 3E DB B3 B0 6C DE CD 02 
+          NetMIC: 8E 30 7F 1C 
+btstack_crypto:
+      ciphertext: 94 E9 98 B4 08 1F 5A 73 08 CE 3E DB B3 B0 6C DE CD 02 
+          NetMIC: 8E 30 7F 1C 
+__PW_DONE_1__ rc=0
+# ./aestest >/tmp/aestest.out 2>&1; echo RES aestest $?; tail -5 /tmp/aestest.out; echo __PW_DONE_""2__ rc=$?
+RES aestest 0
+66 E9 4B D4 EF 8A 2C 3B 88 4C FA 59 CA 34 2B 2E 
+__PW_DONE_2__ rc=0
+# ./ecc_micro_ecc >/tmp/ecc_micro_ecc.out 2>&1; echo RES ecc_micro_ecc $?; tail -5 /tmp/ecc_micro_ecc.out; echo __PW_DONE_""3__ rc=$?
+RES ecc_micro_ecc 0
+d: 2B021DB4AC041D60AF19FF10FD6C7970135F1E1BACE5DA5A1DAD1FAA6504DC00
+X: 6DB0287920C53A75D466EB8036A7601E7720878177BD06662568B59438832F95
+Y: 7720878177BD06662568B59438832F957A80EF9CF2F89055EF0165824C66549C
+__PW_DONE_3__ rc=0
+# ./aes_cmac_test >/tmp/aes_cmac_test.out 2>&1; echo RES aes_cmac_test $?; tail -5 /tmp/aes_cmac_test.out; echo __PW_DONE_""4__ rc=$?
+RES aes_cmac_test 0
+2D 9A E1 02 E7 6D C9 1C E8 D3 A9 E2 80 B1 63 99 
+CMAC correct!
+-- verify h7
+FB 17 35 97 C6 A3 C0 EC D2 99 8C 2A 75 A5 70 11 
+CMAC correct!
+__PW_DONE_4__ rc=0
+# ./gatt_counter -h >/tmp/gc.out 2>&1; echo RES gatt_counter_help $?; head -5 /tmp/gc.out; echo __PW_DONE_""5__ rc=$?
+RES gatt_counter_help 255
+usage:
+	./gatt_counter [options]
+valid options:
+--help                | -h              		print (this) help.
+--logfile             | -l  LOGFILE     		set file to store debug output and HCI trace.
+__PW_DONE_5__ rc=0

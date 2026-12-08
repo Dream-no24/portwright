@@ -1,0 +1,5 @@
+-rwxr-xr-x 1 runner runner 540K Dec  8 05:40 /home/runner/work/btstack-arm64/build/gatt_counter
+-rw-r--r-- 1 runner runner 4.0M Dec  8 05:40 /home/runner/work/btstack-arm64/build/libbtstack.a
+-rwxr-xr-x 1 runner runner 557K Dec  8 05:40 /home/runner/work/btstack-arm64/build/spp_counter
+/home/runner/work/btstack-arm64/build/gatt_counter: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=1a3757203ba5c39ceb5ef12dc980fdb3, with debug_info, not stripped
+/home/runner/work/btstack-arm64/build/spp_counter:  ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=7c9c2965d5a5f8b09f73b5e7b2f4daff, with debug_info, not stripped

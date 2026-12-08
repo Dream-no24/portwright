@@ -1,0 +1,5 @@
+./aes_ccm_test >/tmp/aes_ccm_test.out 2>&1; echo RES aes_ccm_test $?; tail -5 /tmp/aes_ccm_test.out
+./aestest >/tmp/aestest.out 2>&1; echo RES aestest $?; tail -5 /tmp/aestest.out
+./ecc_micro_ecc >/tmp/ecc_micro_ecc.out 2>&1; echo RES ecc_micro_ecc $?; tail -5 /tmp/ecc_micro_ecc.out
+./aes_cmac_test >/tmp/aes_cmac_test.out 2>&1; echo RES aes_cmac_test $?; tail -5 /tmp/aes_cmac_test.out
+./gatt_counter -h >/tmp/gc.out 2>&1; echo RES gatt_counter_help $?; head -5 /tmp/gc.out

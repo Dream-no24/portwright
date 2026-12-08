@@ -1,0 +1,78 @@
+diff --git a/platform/posix/btstack_network_posix.c b/platform/posix/btstack_network_posix.c
+index d7fc7f3..d2bd12d 100644
+--- a/platform/posix/btstack_network_posix.c
++++ b/platform/posix/btstack_network_posix.c
+@@ -67,7 +67,7 @@
+ #include <string.h>
+ #include <unistd.h>
+ 
+-#if defined(__APPLE__) || defined(__FreeBSD__)
++#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__QNX__)
+ #include <net/if.h>
+ #include <net/if_types.h>
+ #include <netinet/if_ether.h>
+@@ -84,7 +84,7 @@ static uint8_t network_buffer[BNEP_MTU_MIN];
+ static size_t  network_buffer_len = 0;
+ static char tap_dev_name[16];
+ 
+-#if defined(__APPLE__) || defined(__FreeBSD__)
++#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__QNX__)
+ // tuntaposx provides fixed set of tapX devices
+ static const char * tap_dev = "/dev/tap0";
+ static const char * tap_dev_name_template = "tap0";
+@@ -181,7 +181,7 @@ int btstack_network_up(bd_addr_t network_address){
+     }  
+     strcpy(tap_dev_name, ifr.ifr_name);
+ #endif
+-#if defined(__APPLE__) || defined(__FreeBSD__)
++#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__QNX__)
+     strcpy(tap_dev_name, tap_dev_name_template);
+ #endif    
+ 
+diff --git a/platform/posix/btstack_run_loop_posix.c b/platform/posix/btstack_run_loop_posix.c
+index 7c39d0b..6a6eaec 100644
+--- a/platform/posix/btstack_run_loop_posix.c
++++ b/platform/posix/btstack_run_loop_posix.c
+@@ -55,7 +55,11 @@
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
++#if defined(__QNX__)
++#include <errno.h>
++#else
+ #include <sys/errno.h>
++#endif
+ #include <sys/select.h>
+ #include <sys/time.h>
+ #include <time.h>
+diff --git a/platform/posix/btstack_uart_posix.c b/platform/posix/btstack_uart_posix.c
+index 6dc481c..ebd2b12 100644
+--- a/platform/posix/btstack_uart_posix.c
++++ b/platform/posix/btstack_uart_posix.c
+@@ -49,6 +49,10 @@
+ #include "btstack_debug.h"
+ 
+ #include <termios.h>  /* POSIX terminal control definitions */
++#if defined(__QNX__) && !defined(CRTSCTS)
++/* portwright: qnx-termios-crtscts: QNX <termios.h> uses IHFLOW | OHFLOW */
++#define CRTSCTS (IHFLOW | OHFLOW)
++#endif
+ #include <fcntl.h>    /* File control definitions */
+ #include <unistd.h>   /* UNIX standard function definitions */
+ #include <string.h>
+diff --git a/port/posix-h4/CMakeLists.txt b/port/posix-h4/CMakeLists.txt
+index c99083e..7af9d79 100644
+--- a/port/posix-h4/CMakeLists.txt
++++ b/port/posix-h4/CMakeLists.txt
+@@ -234,5 +234,10 @@ foreach(EXAMPLE ${EXAMPLES})
+         message("example ${EXAMPLE}")
+     endif()
+     add_executable(${EXAMPLE} ${SOURCES_EXAMPLE})
+-    target_link_libraries(${EXAMPLE} btstack pthread)
++    # portwright: qnx-dl-pthread-in-libc - pthread/dl are built into libc on QNX
++    if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++      target_link_libraries(${EXAMPLE} btstack c)
++    else()
++      target_link_libraries(${EXAMPLE} btstack pthread)
++    endif()
+ endforeach(EXAMPLE)

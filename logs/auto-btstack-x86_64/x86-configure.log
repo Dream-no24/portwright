@@ -1,0 +1,80 @@
+-- The C compiler identification is QCC 12.2.0
+-- The CXX compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/runner/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/runner/qnx800/host/linux/x86_64/usr/bin/q++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python3: /home/runner/.venv-pw/bin/python3.12 (found version "3.12.3") found components: Interpreter
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'portaudio-2.0'
+--   Package 'portaudio-2.0', required by 'virtual:world', not found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+CC256x: Download cc256xc_bt_sp_v1.5.zip
+CC256x: Extract cc256xc_bt_sp_v1.5.zip
+CC256x: bluetooth_init_cc2564C_1.5.c <- CC256XC_v1.5/v1.5/initscripts-TIInit_6.12.26.bts CC256XC_v1.5/v1.5/initscripts-TIInit_6.12.26_ble_add-on.bts
+Downloading PatchRAM CYW55500A1_001.002.032.0211.0125.hcd from https://github.com/Ezurio/ifx_flasher/raw/d36466a5a6dbcaee0c175af932cf88344edde8a2/files/if310/firmware
+example audio_duplex
+example audio_player
+example led_counter
+example mod_player
+example sine_player
+example a2dp_sink_demo
+example a2dp_source_demo
+example avrcp_browsing_client
+example dut_mode_classic
+example gap_dedicated_bonding
+example gap_inquiry
+example gap_link_keys
+example hfp_ag_demo
+example hfp_hf_demo
+example hid_host_demo
+example hid_keyboard_demo
+example hid_mouse_demo
+example hsp_ag_demo
+example hsp_hs_demo
+example pbap_client_demo
+example sdp_bnep_query
+example sdp_general_query
+example sdp_rfcomm_query
+example spp_counter
+example spp_streamer
+example spp_streamer_client
+example ublox_spp_le_counter -- with GATT DB
+example ancs_client_demo -- with GATT DB
+example att_delayed_response -- with GATT DB
+example gap_le_advertisements
+example gatt_battery_query -- with GATT DB
+example gatt_browser -- with GATT DB
+example gatt_counter -- with GATT DB
+example gatt_device_information_query -- with GATT DB
+example gatt_heart_rate_client
+example gatt_streamer_server -- with GATT DB
+example hog_boot_host_demo
+example hog_host_demo -- with GATT DB
+example hog_keyboard_demo -- with GATT DB
+example hog_mouse_demo -- with GATT DB
+example le_credit_based_flow_control_mode_client
+example le_credit_based_flow_control_mode_server -- with GATT DB
+example le_mitm
+example le_streamer_client
+example nordic_spp_le_counter -- with GATT DB
+example nordic_spp_le_streamer -- with GATT DB
+example sm_pairing_central -- with GATT DB
+example sm_pairing_peripheral -- with GATT DB
+example le_audio_broadcast_sink_lite
+example le_audio_broadcast_source_lite
+example le_audio_unicast_gateway_lite
+example le_audio_unicast_headset_lite
+example spp_and_gatt_counter -- with GATT DB
+example spp_and_gatt_streamer -- with GATT DB
+-- Configuring done (2.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/runner/work/btstack-x86/src-repo/build-x86

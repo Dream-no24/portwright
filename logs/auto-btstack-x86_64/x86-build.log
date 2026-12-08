@@ -1,0 +1,342 @@
+[1/242] Generating bluetooth_init_cc2564C_1.5.c
+Main file: CC256XC_v1.5/v1.5/initscripts-TIInit_6.12.26.bts
+Add-on file: CC256XC_v1.5/v1.5/initscripts-TIInit_6.12.26_ble_add-on.bts
+- AKA TIInit_6.12.26.bts
+- LMP Subversion: 0x9a1a
+Creating bluetooth_init_cc2564C_1.5.c
+- parsing CC256XC_v1.5/v1.5/initscripts-TIInit_6.12.26.bts
+- parsing CC256XC_v1.5/v1.5/initscripts-TIInit_6.12.26_ble_add-on.bts
+- part 1, size 6771
+- total size 6771
+- added HCI_VS_SET_POWER_VECTOR(GFSK) template
+- added HCI_VS_SET_POWER_VECTOR(EDR2) template
+- added HCI_VS_SET_POWER_VECTOR(EDR3) template
+- added HCI_VS_SET_CLASS2_SINGLE_POWER template
+[2/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/alloc.c.o
+[3/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/bitalloc-sbc.c.o
+[4/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/bitstream-decode.c.o
+[5/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-oina.c.o
+[6/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/bitalloc.c.o
+[7/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c.o
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c: In function 'OI_SBC_ReadScalefactors':
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:188:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  188 |             *scale_factor++ = HIGH(f = *b++);
+      |                             ^
+In file included from /home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc_private.h:67,
+                 from /home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:36:
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset 16 into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:189:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  189 |             *scale_factor++ = LOW(f);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset 17 into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:188:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  188 |             *scale_factor++ = HIGH(f = *b++);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [18, 34] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:189:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  189 |             *scale_factor++ = LOW(f);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [19, 35] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:188:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  188 |             *scale_factor++ = HIGH(f = *b++);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [20, 36] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:189:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  189 |             *scale_factor++ = LOW(f);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [21, 37] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:188:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  188 |             *scale_factor++ = HIGH(f = *b++);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [22, 38] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:189:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  189 |             *scale_factor++ = LOW(f);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [23, 39] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:188:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  188 |             *scale_factor++ = HIGH(f = *b++);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [24, 40] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:189:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  189 |             *scale_factor++ = LOW(f);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [25, 41] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:188:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  188 |             *scale_factor++ = HIGH(f = *b++);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [26, 42] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:189:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  189 |             *scale_factor++ = LOW(f);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [27, 43] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:188:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  188 |             *scale_factor++ = HIGH(f = *b++);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [28, 44] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-private.c:189:29: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  189 |             *scale_factor++ = LOW(f);
+      |                             ^
+/home/runner/work/btstack-x86/src-repo/port/posix-h4/../../3rd-party/bluedroid/decoder/include/oi_codec_sbc.h:163:13: note: at offset [29, 45] into destination object 'scale_factor' of size 16
+  163 |     OI_INT8 scale_factor[SBC_MAX_CHANNELS*SBC_MAX_BANDS];
+      |             ^~~~~~~~~~~~
+[8/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/dequant.c.o
+[9/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/framing-sbc.c.o
+[10/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/decoder-sbc.c.o
+[11/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/framing.c.o
+[12/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/oi_codec_version.c.o
+[13/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/synthesis-dct8.c.o
+[14/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/synthesis-8-generated.c.o
+[15/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/decoder/srce/synthesis-sbc.c.o
+[16/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/encoder/srce/sbc_dct.c.o
+[17/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/encoder/srce/sbc_dct_coeffs.c.o
+[18/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/encoder/srce/sbc_analysis.c.o
+[19/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/encoder/srce/sbc_enc_bit_alloc_mono.c.o
+[20/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/encoder/srce/sbc_enc_coeffs.c.o
+[21/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/encoder/srce/sbc_enc_bit_alloc_ste.c.o
+[22/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/encoder/srce/sbc_encoder.c.o
+[23/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/bluedroid/encoder/srce/sbc_packing.c.o
+[24/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/hxcmod-player/hxcmod.c.o
+[25/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/attdet.c.o
+[26/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/bits.c.o
+[27/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/hxcmod-player/mods/mod.c.o
+[28/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/energy.c.o
+[29/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/bwdet.c.o
+[30/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/lc3.c.o
+[31/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/ltpf.c.o
+[32/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/plc.c.o
+[33/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/mdct.c.o
+[34/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/spec.c.o
+[35/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/tables.c.o
+[36/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/sns.c.o
+[37/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/md5/md5.c.o
+[38/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/lc3-google/src/tns.c.o
+[39/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/micro-ecc/uECC.c.o
+[40/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/rijndael/rijndael.c.o
+[41/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/yxml/yxml.c.o
+[42/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/bcm/btstack_chipset_bcm.c.o
+[43/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/3rd-party/qr-code-generator/qrcodegen.c.o
+[44/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/bcm/btstack_chipset_bcm_download_firmware.c.o
+[45/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/csr/btstack_chipset_csr.c.o
+[46/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/em9301/0000000_META_hci_patches_v7.c.o
+[47/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/em9301/btstack_chipset_em9301.c.o
+[48/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/csr/csr_set_bd_addr.c.o
+[49/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/stlc2500d/btstack_chipset_stlc2500d.c.o
+[50/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/tc3566x/btstack_chipset_tc3566x.c.o
+[51/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/zephyr/btstack_chipset_zephyr.c.o
+[52/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/example/audio_player_demo_util.c.o
+[53/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/realtek/btstack_chipset_realtek.c.o
+[54/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/example/le_audio_demo_util_sink.c.o
+[55/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/example/le_audio_demo_util_source.c.o
+[56/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_audio_portaudio.c.o
+[57/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_audio_sdl2.c.o
+[58/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/example/sco_demo_util.c.o
+[59/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_link_key_db_fs.c.o
+[60/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_main_config.c.o
+[61/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_network_posix.c.o
+[62/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_run_loop_posix.c.o
+[63/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_signal.c.o
+[64/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_sco_transport_posix_i2s_test_bridge.c.o
+[65/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_stdin_posix.c.o
+[66/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_tlv_posix.c.o
+[67/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/btstack_uart_posix.c.o
+[68/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/hci_dump_posix_fs.c.o
+[69/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/hci_dump_posix_stdout.c.o
+[70/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/platform/posix/wav_util.c.o
+[71/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ad_parser.c.o
+[72/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/att_db_util.c.o
+[73/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/att_dispatch.c.o
+[74/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/att_db.c.o
+[75/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/att_server.c.o
+[76/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/ancs_client.c.o
+[77/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/battery_service_server.c.o
+[78/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/battery_service_client.c.o
+[79/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/bond_management_service_server.c.o
+[80/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/battery_service_v1_server.c.o
+[81/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/cycling_speed_and_cadence_service_server.c.o
+[82/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/device_information_service_client.c.o
+[83/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/cycling_power_service_server.c.o
+[84/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/heart_rate_service_server.c.o
+[85/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/device_information_service_server.c.o
+[86/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/hids_device.c.o
+[87/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/immediate_alert_service_client.c.o
+[88/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/immediate_alert_service_server.c.o
+[89/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/link_loss_service_client.c.o
+[90/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/hids_host.c.o
+[91/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/link_loss_service_server.c.o
+[92/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/nordic_spp_service_server.c.o
+[93/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/object_transfer_service_server.c.o
+[94/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/object_transfer_service_client.c.o
+[95/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/scan_parameters_service_server.c.o
+[96/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/scan_parameters_service_client.c.o
+[97/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/tx_power_service_server.c.o
+[98/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/tx_power_service_client.c.o
+[99/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt-service/ublox_spp_service_server.c.o
+[100/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt_service_client.c.o
+[101/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/le_device_db_tlv.c.o
+[102/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/gatt_client.c.o
+[103/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_audio.c.o
+[104/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_audio_generator.c.o
+[105/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_audio_player.c.o
+[106/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_audio_song.c.o
+[107/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_base64_decoder.c.o
+[108/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_base64_encoder.c.o
+[109/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_chunk_buffer.c.o
+[110/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/ble/sm.c.o
+[111/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_fsm.c.o
+[112/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_hid.c.o
+[113/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_crypto.c.o
+[114/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_hsm.c.o
+[115/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_lc3.c.o
+[116/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_hid_parser.c.o
+[117/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_lc3plus_fraunhofer.c.o
+[118/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_lc3_google.c.o
+[119/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_linked_queue.c.o
+[120/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_linked_list.c.o
+[121/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_ltv_builder.c.o
+[122/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_memory_pool.c.o
+[123/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_resample.c.o
+[124/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_ring_buffer.c.o
+[125/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_run_loop.c.o
+[126/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_memory.c.o
+[127/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_run_loop_base.c.o
+[128/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_slip.c.o
+[129/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_tlv.c.o
+[130/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_sample_rate_compensation.c.o
+[131/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_tlv_none.c.o
+[132/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_tlv_builder.c.o
+[133/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_uart_slip_wrapper.c.o
+[134/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/btstack_util.c.o
+[135/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/a2dp.c.o
+[136/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/a2dp_sink.c.o
+[137/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/a2dp_source.c.o
+[138/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avdtp_acceptor.c.o
+[139/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avdtp_initiator.c.o
+[140/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avdtp.c.o
+[141/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avdtp_sink.c.o
+[142/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avdtp_source.c.o
+[143/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avrcp.c.o
+[144/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avdtp_util.c.o
+[145/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avrcp_browsing.c.o
+[146/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avrcp_browsing_controller.c.o
+[147/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avrcp_browsing_target.c.o
+[148/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avrcp_cover_art_client.c.o
+[149/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avrcp_media_item_iterator.c.o
+[150/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avrcp_target.c.o
+[151/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/avrcp_controller.c.o
+[152/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/bnep.c.o
+[153/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/btstack_link_key_db_memory.c.o
+[154/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/btstack_link_key_db_static.c.o
+[155/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/btstack_link_key_db_tlv.c.o
+[156/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/btstack_cvsd_plc.c.o
+[157/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/btstack_sbc_bluedroid.c.o
+[158/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/btstack_sbc_encoder_bluedroid.c.o
+[159/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/btstack_sbc_decoder_bluedroid.c.o
+[160/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/device_id_server.c.o
+[161/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/gatt_sdp.c.o
+[162/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/btstack_sbc_plc.c.o
+[163/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/goep_server.c.o
+[164/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/goep_client.c.o
+[165/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hfp.c.o
+[166/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hfp_codec.c.o
+[167/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hfp_gsm_model.c.o
+[168/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hfp_ag.c.o
+[169/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hfp_msbc.c.o
+[170/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hid_device.c.o
+[171/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hfp_hf.c.o
+[172/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hid_host.c.o
+[173/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hsp_ag.c.o
+[174/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/hsp_hs.c.o
+[175/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/obex_iterator.c.o
+[176/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/obex_parser.c.o
+[177/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/obex_srm_client.c.o
+[178/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/obex_message_builder.c.o
+[179/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/obex_srm_server.c.o
+[180/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/pan.c.o
+[181/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/pbap_client.c.o
+[182/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/rfcomm.c.o
+[183/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/sdp_client.c.o
+[184/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/sdp_client_rfcomm.c.o
+[185/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/sdp_server.c.o
+[186/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/spp_server.c.o
+[187/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/classic/sdp_util.c.o
+[188/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_cmd.c.o
+[189/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_dump.c.o
+[190/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_dump_buffered.c.o
+[191/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_dump_dispatch.c.o
+[192/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_event.c.o
+[193/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_event_builder.c.o
+[194/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_transport_em9304_spi.c.o
+[195/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_transport_h4.c.o
+[196/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci_transport_h5.c.o
+[197/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/l2cap.c.o
+[198/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/l2cap_signaling.c.o
+[199/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/le-audio/broadcast_audio_uri_builder.c.o
+[200/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/le-audio/le_audio_base_builder.c.o
+[201/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/le-audio/le_audio_base_parser.c.o
+[202/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/le-audio/le_audio_util.c.o
+[203/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/hci.c.o
+[204/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/adv_bearer.c.o
+[205/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/beacon.c.o
+[206/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/gatt_bearer.c.o
+[207/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh.c.o
+[208/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_access.c.o
+[209/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_configuration_client.c.o
+[210/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_crypto.c.o
+[211/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_foundation.c.o
+[212/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_configuration_server.c.o
+[213/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_generic_default_transition_time_client.c.o
+[214/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_generic_default_transition_time_server.c.o
+[215/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_generic_level_client.c.o
+[216/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_generic_on_off_client.c.o
+[217/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_generic_level_server.c.o
+[218/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_generic_on_off_server.c.o
+[219/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_iv_index_seq_number.c.o
+[220/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_health_server.c.o
+[221/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_keys.c.o
+[222/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_lower_transport.c.o
+[223/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_node.c.o
+[224/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_network.c.o
+[225/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_peer.c.o
+[226/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_proxy.c.o
+[227/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_virtual_addresses.c.o
+[228/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/mesh_upper_transport.c.o
+[229/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/pb_adv.c.o
+[230/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/provisioning.c.o
+[231/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/pb_gatt.c.o
+[232/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/provisioning_device.c.o
+[233/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/src/mesh/provisioning_provisioner.c.o
+[234/242] Building C object CMakeFiles/btstack.dir/home/runner/work/btstack-x86/src-repo/chipset/cc256x/btstack_chipset_cc256x.c.o
+[235/242] Building C object CMakeFiles/btstack.dir/bluetooth_init_cc2564C_1.5.c.o
+[236/242] Building C object CMakeFiles/btstack.dir/main.c.o
+[237/242] Building C object CMakeFiles/spp_counter.dir/home/runner/work/btstack-x86/src-repo/example/spp_counter.c.o
+[238/242] Linking C static library libbtstack.a
+[239/242] Linking C executable spp_counter
+[240/242] Generating gatt_counter.h
+[241/242] Building C object CMakeFiles/gatt_counter.dir/home/runner/work/btstack-x86/src-repo/example/gatt_counter.c.o
+[242/242] Linking C executable gatt_counter

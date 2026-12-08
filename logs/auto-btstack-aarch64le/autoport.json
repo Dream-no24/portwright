@@ -1,0 +1,84 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 22.6,
+      "errors": 8,
+      "rules": [
+        "qnx-freebsd-netif-guard",
+        "qnx-sys-errno-h",
+        "qnx-termios-crtscts"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-freebsd-netif-guard",
+          "file": "platform/posix/btstack_network_posix.c",
+          "what": "include __QNX__ in FreeBSD io-sock network guards"
+        },
+        {
+          "rule": "qnx-sys-errno-h",
+          "file": "platform/posix/btstack_run_loop_posix.c",
+          "what": "use <errno.h> on QNX instead of <sys/errno.h>"
+        },
+        {
+          "rule": "qnx-termios-crtscts",
+          "file": "platform/posix/btstack_uart_posix.c",
+          "what": "map CRTSCTS to QNX IHFLOW|OHFLOW after <termios.h>"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 20.8,
+      "errors": 1,
+      "rules": [
+        "qnx-dl-pthread-in-libc"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-dl-pthread-in-libc",
+          "file": "port/posix-h4/CMakeLists.txt",
+          "what": "omit -lpthread/-ldl on QNX (port/posix-h4/CMakeLists.txt)"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 0,
+      "seconds": 21.9,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "4 files changed, 17 insertions(+), 4 deletions(-)",
+  "edits": [
+    {
+      "rule": "qnx-freebsd-netif-guard",
+      "file": "platform/posix/btstack_network_posix.c",
+      "what": "include __QNX__ in FreeBSD io-sock network guards"
+    },
+    {
+      "rule": "qnx-sys-errno-h",
+      "file": "platform/posix/btstack_run_loop_posix.c",
+      "what": "use <errno.h> on QNX instead of <sys/errno.h>"
+    },
+    {
+      "rule": "qnx-termios-crtscts",
+      "file": "platform/posix/btstack_uart_posix.c",
+      "what": "map CRTSCTS to QNX IHFLOW|OHFLOW after <termios.h>"
+    },
+    {
+      "rule": "qnx-dl-pthread-in-libc",
+      "file": "port/posix-h4/CMakeLists.txt",
+      "what": "omit -lpthread/-ldl on QNX (port/posix-h4/CMakeLists.txt)"
+    }
+  ],
+  "llm": []
+}
