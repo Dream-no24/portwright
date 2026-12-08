@@ -251,6 +251,22 @@ class Patcher:
     def sys_errno_h(self, _d=None) -> bool:
         return self._header_swap("sys/errno.h", "errno.h", "qnx-sys-errno-h")
 
+    def dl_pthread_in_libc(self, _d=None) -> bool:
+        top = self._top_cmake()
+        if not top:
+            return False
+        def fix(t: str) -> str:
+            if "portwright: qnx-dl-pthread-in-libc" in t:
+                return t
+            pat = re.compile(r"^([ \t]*)(target_link_libraries[ \t]*\([^)\n]*\b(?:pthread|dl)\b[^)\n]*\))([^\n]*)$", re.M)
+            def sub(m):
+                indent, call, rest = m.group(1), m.group(2), m.group(3)
+                qnx_call = re.sub(r"\b(?:pthread|dl)\b", "c", call)
+                return (f"{indent}# portwright: qnx-dl-pthread-in-libc - pthread/dl are built into libc on QNX\n"
+                        f"{indent}if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n{indent}  {qnx_call}\n{indent}else()\n{indent}  {call}\n{indent}endif(){rest}")
+            return pat.sub(sub, t)
+        return self._rw(top, fix, "qnx-dl-pthread-in-libc", f"omit -lpthread/-ldl on QNX ({top.relative_to(self.root)})")
+
     def termios_crtscts(self, diag=None) -> bool:
         guard = (
             "#if defined(__QNX__) && !defined(CRTSCTS)\n"
@@ -358,6 +374,7 @@ RECIPES = {
     "qnx-sys-errno-h": "sys_errno_h",
     "qnx-termios-crtscts": "termios_crtscts",
     "qnx-freebsd-netif-guard": "freebsd_netif_guard",
+    "qnx-dl-pthread-in-libc": "dl_pthread_in_libc",
 }
 
 
