@@ -202,9 +202,20 @@ class Patcher:
     def elf_h(self, _d=None) -> bool:
         return self._header_swap("elf.h", "sys/elf.h", "qnx-elf-h-location")
 
-    def link_socket(self, _d=None) -> bool:
+    def _top_cmake(self) -> Path | None:
         top = self.root / "CMakeLists.txt"
-        if not top.exists():
+        if top.exists():
+            return top
+        cands = [p for p in sorted(self.root.rglob("CMakeLists.txt"), key=lambda x: len(x.parts))
+                 if not any(s in p.parts for s in SKIP_DIRS)
+                 and "windows" not in str(p).lower()
+                 and re.search(r"^[ \t]*project\s*\(", p.read_text(errors="replace"), re.M | re.I)]
+        cands.sort(key=lambda p: (0 if "posix" in str(p).lower() else 1, len(p.parts)))
+        return cands[0] if cands else None
+
+    def link_socket(self, _d=None) -> bool:
+        top = self._top_cmake()
+        if not top:
             return False
         def fix(t: str) -> str:
             if "portwright: qnx-missing-lsocket" in t:
@@ -215,11 +226,11 @@ class Patcher:
             block = ("# portwright: qnx-missing-lsocket - BSD socket API lives in libsocket on QNX\n"
                      "if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  link_libraries(socket)\nendif()\n")
             return t[:m.end()] + block + t[m.end():]
-        return self._rw(top, fix, "qnx-missing-lsocket", "link libsocket on QNX (top-level CMakeLists)")
+        return self._rw(top, fix, "qnx-missing-lsocket", f"link libsocket on QNX ({top.relative_to(self.root)})")
 
     def _cmake_qnx_block(self, rule: str, comment: str, body: str, what: str) -> bool:
-        top = self.root / "CMakeLists.txt"
-        if not top.exists():
+        top = self._top_cmake()
+        if not top:
             return False
         def fix(t: str) -> str:
             if f"portwright: {rule}" in t:
@@ -236,6 +247,38 @@ class Patcher:
 
     def sys_syslog_h(self, _d=None) -> bool:
         return self._header_swap("sys/syslog.h", "syslog.h", "qnx-sys-syslog-h")
+
+    def sys_errno_h(self, _d=None) -> bool:
+        return self._header_swap("sys/errno.h", "errno.h", "qnx-sys-errno-h")
+
+    def termios_crtscts(self, diag=None) -> bool:
+        guard = (
+            "#if defined(__QNX__) && !defined(CRTSCTS)\n"
+            "/* portwright: qnx-termios-crtscts: QNX <termios.h> uses IHFLOW | OHFLOW */\n"
+            "#define CRTSCTS (IHFLOW | OHFLOW)\n"
+            "#endif\n"
+        )
+        targets = [p for p in [self._resolve(getattr(diag, "file", None))] if p] or list(source_files(self.root))
+        changed = False
+        for p in targets:
+            def fix(t: str) -> str:
+                if "portwright: qnx-termios-crtscts" in t or "CRTSCTS" not in t:
+                    return t
+                m = re.search(r"^[ \t]*#[ \t]*include[ \t]*<termios\.h>[^\n]*\n", t, re.M)
+                if not m:
+                    return t
+                return t[:m.end()] + guard + t[m.end():]
+            changed |= self._rw(p, fix, "qnx-termios-crtscts", "map CRTSCTS to QNX IHFLOW|OHFLOW after <termios.h>")
+        return changed
+
+    def freebsd_netif_guard(self, diag=None) -> bool:
+        path = self._resolve(getattr(diag, "file", None))
+        if not path:
+            return False
+        def fix(t: str) -> str:
+            pat = re.compile(r"defined\(__FreeBSD__\)(?![^\n]*__QNX__)")
+            return pat.sub("defined(__FreeBSD__) || defined(__QNX__)", t)
+        return self._rw(path, fix, "qnx-freebsd-netif-guard", "include __QNX__ in FreeBSD io-sock network guards")
 
     def link_regex(self, _d=None) -> bool:
         return self._cmake_qnx_block("qnx-missing-lregex", "POSIX regex lives in libregex on QNX",
@@ -312,6 +355,9 @@ RECIPES = {
     "qnx-endian-netbyte": "netbyte",
     "qnx-link-libm": "link_libm",
     "qnx-sys-syslog-h": "sys_syslog_h",
+    "qnx-sys-errno-h": "sys_errno_h",
+    "qnx-termios-crtscts": "termios_crtscts",
+    "qnx-freebsd-netif-guard": "freebsd_netif_guard",
 }
 
 

@@ -304,3 +304,27 @@ rules:
     explanation: "QNX provides the POSIX header <syslog.h>; the BSD/Linux path <sys/syslog.h> does not exist in the SDP 8.0 headers."
     fix_recipe: "Use `#if defined(__QNX__)` `#include <syslog.h>` `#else` `#include <sys/syslog.h>` `#endif`."
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/syslog.html"
+
+  - id: qnx-sys-errno-h
+    category: headers
+    verified: true  # 2026-12-08: verified against QNX SDP 8.0.0 build 141 on bluekitchen/btstack
+    regex: "(sys/errno\\.h: No such file or directory|fatal error: 'sys/errno\\.h' file not found)"
+    explanation: "QNX provides the POSIX header <errno.h>; the Linux/BSD path <sys/errno.h> is absent in SDP 8.0."
+    fix_recipe: "Use `#if defined(__QNX__)` `#include <errno.h>` `#else` `#include <sys/errno.h>` `#endif`."
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/e/errno.html"
+
+  - id: qnx-termios-crtscts
+    category: headers-io
+    verified: true  # 2026-12-08: verified against QNX SDP 8.0.0 build 141 on bluekitchen/btstack
+    regex: "'CRTSCTS' undeclared"
+    explanation: "QNX Neutrino <termios.h> uses IHFLOW | OHFLOW for hardware RTS/CTS flow control rather than Linux/BSD CRTSCTS."
+    fix_recipe: "Define `#if defined(__QNX__) && !defined(CRTSCTS) \\n #define CRTSCTS (IHFLOW | OHFLOW) \\n #endif` after <termios.h>."
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html"
+
+  - id: qnx-freebsd-netif-guard
+    category: headers-io
+    verified: false  # 2026-12-08: triggered by bluekitchen/btstack btstack_network_posix.c on QNX 8.0
+    regex: "(?:storage size of 'ifr' isn't known|'IFF_UP' undeclared|linux/if_tun\\.h: No such file or directory)"
+    explanation: "QNX 8.0 io-sock uses a FreeBSD-derived network stack (<net/if.h>, <net/if_types.h>), whereas Linux-only guards omit __QNX__."
+    fix_recipe: "Extend `defined(__FreeBSD__)` platform guards in the failing file with `|| defined(__QNX__)`."
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.user_guide/topic/iosock_about.html"
