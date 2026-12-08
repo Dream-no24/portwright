@@ -55,6 +55,8 @@ Every number links to a log in `logs/`. Details: `targets/ports/*/PORT_STATUS.md
 
 **Scale-out:** 10 popular C/C++ libraries, 10 / 10 build for QNX 8.0 with no human edits, 3 pass all of their own tests on QNX, 6 pass most, 1 untested. Full table with every failure listed: [docs/RESULTS10.md](docs/RESULTS10.md).
 
+**Community follow-up (2026-12-08):** After a `r/QNX` suggestion (`u/JohnAtQNX`) asking about Bluetooth on Raspberry Pi 4/5, `portwright` cross-built `bluekitchen/btstack` (`port/posix-h4`) for QNX 8.0 `aarch64le` in 3 iterations with zero hand edits (`libbtstack.a`, `gatt_counter`, `spp_counter` — [logs/auto-btstack-aarch64le](logs/auto-btstack-aarch64le/AUTOPORT_REPORT.md)), and verified 242 targets plus BTstack crypto tests in QNX 8.0 `x86_64` QEMU ([logs/auto-btstack-x86_64](logs/auto-btstack-x86_64/qemu-btstack.log)).
+
 ## Upstream status
 
 - cpptrace: [jeremy-rifkin/cpptrace#340](https://github.com/jeremy-rifkin/cpptrace/pull/340), a hand-minimized version of the port (7 files, +71/-2), closes the "Are we gonna support qnx?" issue #235.
