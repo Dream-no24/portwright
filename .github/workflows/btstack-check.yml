@@ -1,0 +1,77 @@
+name: btstack QNX 8.0 check (aarch64le port + x86_64 QEMU unit tests)
+on: workflow_dispatch
+jobs:
+  btstack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: host packages
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils cmake ninja-build build-essential python3-venv python3-pip openssh-client sshpass curl git
+          python3 -m venv ~/.venv-pw && ~/.venv-pw/bin/pip install -q -e . && echo "$HOME/.venv-pw/bin" >> "$GITHUB_PATH"
+      - name: SDP and QEMU image
+        env:
+          QNX_USER: "${{ secrets.QNX_USER }}"
+          QNX_PASSWORD: "${{ secrets.QNX_PASSWORD }}"
+        run: |
+          bash scripts/setup-sdp.sh > sdp.log 2>&1 && echo SDP_OK || { echo SDP_FAIL; tail -20 sdp.log | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g; s/[0-9A-Za-z]{4}(-[0-9A-Za-z]{4}){2,}/KEY/g"; exit 1; }
+          bash scripts/make-vm.sh > vm.log 2>&1 && echo VM_OK || { tail -20 vm.log | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g'; exit 1; }
+      - name: autoport btstack for aarch64le (Raspberry Pi 4/5 architecture)
+        env:
+          PORTWRIGHT_LLM: "groq,gemini"
+          GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"
+        run: |
+          set -o pipefail
+          source "$HOME/qnx800/qnxsdp-env.sh" >/dev/null
+          REPO="$PWD"
+          OUT="$REPO/logs/auto-btstack-aarch64le"
+          mkdir -p "$OUT" "$HOME/work"
+          git clone -q --depth 1 https://github.com/bluekitchen/btstack.git "$HOME/work/btstack-arm64"
+          git -C "$HOME/work/btstack-arm64" rev-parse HEAD > "$OUT/upstream-commit.txt"
+          BUILD="rm -rf build && cmake -S port/posix-h4 -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=$REPO/toolchains/qnx-aarch64le.cmake -DCMAKE_BUILD_TYPE=Release > build-configure.log 2>&1; cat build-configure.log | grep -iE 'error|fatal' | head -20; cmake --build build -j2 --target btstack gatt_counter spp_counter -- -k 0"
+          PYTHONPATH=src "$HOME/.venv-pw/bin/python" -m portwright.autoport --src "$HOME/work/btstack-arm64" --build "$BUILD" --out "$OUT" --max-iter 8 | tee "$OUT/summary.txt" || true
+          git -C "$HOME/work/btstack-arm64" diff > "$OUT/port-aarch64le.patch" || true
+          ls -lh "$HOME/work/btstack-arm64/build/libbtstack.a" "$HOME/work/btstack-arm64/build/gatt_counter" "$HOME/work/btstack-arm64/build/spp_counter" 2>&1 | tee "$OUT/artifacts.txt" || true
+          file "$HOME/work/btstack-arm64/build/gatt_counter" "$HOME/work/btstack-arm64/build/spp_counter" 2>&1 | tee -a "$OUT/artifacts.txt" || true
+      - name: x86_64 build & QEMU crypto + host-stack verification
+        run: |
+          set -o pipefail
+          source "$HOME/qnx800/qnxsdp-env.sh" >/dev/null
+          REPO="$PWD"
+          OUT="$REPO/logs/auto-btstack-x86_64"
+          mkdir -p "$OUT" "$HOME/work/btstack-x86/qnx-tests"
+          git clone -q --depth 1 https://github.com/bluekitchen/btstack.git "$HOME/work/btstack-x86/src-repo"
+          BT="$HOME/work/btstack-x86/src-repo"
+          TDIR="$HOME/work/btstack-x86/qnx-tests"
+          if [ -s "$REPO/logs/auto-btstack-aarch64le/port-aarch64le.patch" ]; then
+            git -C "$BT" apply "$REPO/logs/auto-btstack-aarch64le/port-aarch64le.patch" || true
+          fi
+          cmake -S "$BT/port/posix-h4" -B "$BT/build-x86" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/toolchains/qnx-x86_64.cmake" -DCMAKE_BUILD_TYPE=Release > "$OUT/x86-configure.log" 2>&1 || true
+          cmake --build "$BT/build-x86" -j2 --target btstack gatt_counter spp_counter > "$OUT/x86-build.log" 2>&1 || true
+          cmake -S "$BT/test/crypto" -B "$BT/build-crypto" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/toolchains/qnx-x86_64.cmake" -DCMAKE_BUILD_TYPE=Release > "$OUT/crypto-configure.log" 2>&1 || true
+          cmake --build "$BT/build-crypto" -j2 > "$OUT/crypto-build.log" 2>&1 || true
+          for b in "$BT/build-x86/gatt_counter" "$BT/build-x86/spp_counter" "$BT/build-crypto/aes_ccm_test" "$BT/build-crypto/aestest" "$BT/build-crypto/ecc_micro_ecc" "$BT/build-crypto/aes_cmac_test"; do
+            [ -x "$b" ] && cp "$b" "$TDIR/"
+          done
+          ls -1 "$TDIR" > "$TDIR/tests.txt"
+          : > "$OUT/cmds.txt"
+          for t in aes_ccm_test aestest ecc_micro_ecc aes_cmac_test; do
+            if [ -x "$TDIR/$t" ]; then
+              echo "./$t >/tmp/$t.out 2>&1; echo RES $t \$?; tail -5 /tmp/$t.out" >> "$OUT/cmds.txt"
+            fi
+          done
+          if [ -x "$TDIR/gatt_counter" ]; then
+            echo "./gatt_counter -h >/tmp/gc.out 2>&1; echo RES gatt_counter_help \$?; head -5 /tmp/gc.out" >> "$OUT/cmds.txt"
+          fi
+          if [ -s "$OUT/cmds.txt" ]; then
+            python3 "$REPO/scripts/qemu-run.py" --image "$HOME/vm/output/disk-qemu" --serve "$TDIR" --log "$OUT/qemu-btstack.log" --timeout 360 --per-cmd-timeout 60 \
+              "sleep 15; mkdir -p /tmp/bt && cd /tmp/bt && curl -s --retry 10 --retry-connrefused --retry-delay 2 -O http://10.0.2.2:8000/tests.txt; for f in \$(cat tests.txt); do curl -s -o \$f http://10.0.2.2:8000/\$f && chmod +x \$f; done; ls -la" \
+              --cmd-file "$OUT/cmds.txt" || true
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: btstack-qnx-logs
+          path: logs/auto-btstack-*
+          retention-days: 2
+
