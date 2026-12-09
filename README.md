@@ -26,7 +26,7 @@ CMake logic reached through include() sub-files joins the LLM context. When no r
 proposals are reverted and recorded so the next attempt sees that history, and the loop stops after two
 consecutive unproductive proposals. Accepted fixes become new rules.
 
-Demo video (about 2 minutes): https://youtu.be/XhD30UfW4FY
+Demo video (about 3 minutes): https://youtu.be/xZn2WSgm6Ic
 
 Why: developers keep opening "does it build on QNX?" issues (e.g. cpptrace #235, spdlog #2162, paho.mqtt.c #1558),
 and the QNX open-source ecosystem grows one hand-made port at a time.
@@ -63,6 +63,7 @@ Every number links to a log in `logs/`. Details: `targets/ports/*/PORT_STATUS.md
 ## Upstream status
 
 - cpptrace: [jeremy-rifkin/cpptrace#340](https://github.com/jeremy-rifkin/cpptrace/pull/340), a hand-minimized version of the port (7 files, +71/-2), closes the "Are we gonna support qnx?" issue #235.
+- qnx-ports/build-files: [qnx-ports/build-files#366](https://github.com/qnx-ports/build-files/pull/366), `ports/cpptrace/` QNX SDP 8.0 contribution (`x86_64` QEMU 155/155 + `aarch64le` 177/177 targets).
 - libzmq: [zeromq/libzmq#4956](https://github.com/zeromq/libzmq/pull/4956), a 7-line CMake fix for QNX 8.0.
 - spdlog: not sent upstream. Its maintainer declined QNX support in [gabime/spdlog#3568](https://github.com/gabime/spdlog/pull/3568); we respect that, and keep the spdlog patch here as an externally maintained patch.
 
