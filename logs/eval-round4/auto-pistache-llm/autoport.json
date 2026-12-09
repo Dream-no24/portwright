@@ -1,0 +1,258 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 7.1,
+      "errors": 37,
+      "rules": [
+        "qnx-backtrace-libbacktrace",
+        "qnx-feature-test-macros",
+        "qnx-libcxx-abi-namespace",
+        "qnx-no-eventfd-timerfd",
+        "qnx-proc-self-exe",
+        "qnx-sys-errno-h"
+      ],
+      "edits": [
+        {
+          "rule": "qnx-feature-test-macros",
+          "file": "CMakeLists.txt",
+          "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+        },
+        {
+          "rule": "qnx-proc-self-exe",
+          "file": "src/common/pist_syslog.cc",
+          "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 7.2,
+      "errors": 4,
+      "rules": [
+        "qnx-backtrace-libbacktrace",
+        "qnx-libcxx-abi-namespace",
+        "qnx-no-eventfd-timerfd",
+        "qnx-sys-errno-h"
+      ],
+      "edits": [
+        {
+          "rule": "llm:nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "file": "include/pistache/eventmeth.h",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "file": "include/pistache/eventmeth.h",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "file": "include/pistache/pst_errno.h",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "file": "src/common/pist_check.cc",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "file": "src/common/pist_syslog.cc",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'portwright_readlink_self_exe' was not declared in this scope",
+        "execinfo.h: No such file or directory",
+        "sys/errno.h: No such file or directory",
+        "sys/eventfd.h: No such file or directory"
+      ]
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 9.2,
+      "errors": 5,
+      "rules": [
+        "qnx-no-epoll",
+        "qnx-no-eventfd-timerfd"
+      ],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 4,
+      "rc": 1,
+      "seconds": 7.3,
+      "errors": 4,
+      "rules": [
+        "qnx-backtrace-libbacktrace",
+        "qnx-libcxx-abi-namespace",
+        "qnx-no-eventfd-timerfd",
+        "qnx-sys-errno-h"
+      ],
+      "edits": [
+        {
+          "rule": "llm:openrouter:nvidia/nemotron-3.5-super-vl:free",
+          "file": "include/pistache/pst_errno.h",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:openrouter:nvidia/nemotron-3.5-super-vl:free",
+          "file": "include/pistache/eventmeth.h",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:openrouter:nvidia/nemotron-3.5-super-vl:free",
+          "file": "src/common/pist_check.cc",
+          "what": "LLM-proposed edit"
+        },
+        {
+          "rule": "llm:openrouter:nvidia/nemotron-3.5-super-vl:free",
+          "file": "src/common/pist_syslog.cc",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "'portwright_readlink_self_exe' was not declared in this scope",
+        "execinfo.h: No such file or directory",
+        "sys/errno.h: No such file or directory",
+        "sys/eventfd.h: No such file or directory"
+      ]
+    },
+    {
+      "n": 5,
+      "rc": 1,
+      "seconds": 8.9,
+      "errors": 7,
+      "rules": [
+        "qnx-libcxx-abi-namespace",
+        "qnx-no-epoll",
+        "qnx-no-eventfd-timerfd"
+      ],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 6,
+      "rc": 1,
+      "seconds": 7.3,
+      "errors": 4,
+      "rules": [
+        "qnx-backtrace-libbacktrace",
+        "qnx-libcxx-abi-namespace",
+        "qnx-no-eventfd-timerfd",
+        "qnx-sys-errno-h"
+      ],
+      "edits": [],
+      "unresolved": [
+        "'portwright_readlink_self_exe' was not declared in this scope",
+        "execinfo.h: No such file or directory",
+        "sys/errno.h: No such file or directory",
+        "sys/eventfd.h: No such file or directory"
+      ]
+    }
+  ],
+  "diffstat": "2 files changed, 21 insertions(+), 1 deletion(-)",
+  "edits": [
+    {
+      "rule": "qnx-feature-test-macros",
+      "file": "CMakeLists.txt",
+      "what": "define _QNX_SOURCE on QNX (top-level CMakeLists)"
+    },
+    {
+      "rule": "qnx-proc-self-exe",
+      "file": "src/common/pist_syslog.cc",
+      "what": "read /proc/self/exefile instead of readlink(/proc/self/exe) on QNX"
+    }
+  ],
+  "llm": [
+    {
+      "model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "diagnosis": "QNX Neutrino 8.0 lacks several Linux-specific interfaces that Pistache unconditionally uses outside the _IS_WINDOWS branch: sys/eventfd.h (no eventfd), sys/errno.h (errno lives in errno.h), execinfo.h (no backtrace), and /proc/self/exe (use /proc/self/exefile). The CMake already adds _QNX_SOURCE after project(), but the source still falls through to Linux-only include and code paths.",
+      "edits": [
+        {
+          "file": "include/pistache/eventmeth.h",
+          "find": "#ifndef _USE_LIBEVENT\n#include <sys/eventfd.h>\n#endif",
+          "replace": "#ifndef _USE_LIBEVENT\n#if !defined(__QNX__)\n#include <sys/eventfd.h>\n#endif\n#endif"
+        },
+        {
+          "file": "include/pistache/eventmeth.h",
+          "find": "#elif defined(__linux__) && defined(__GNUC__)\n\n#define WRITE_EFD(__fd__, __val__)              \\\n    ::eventfd_write(__fd__, __val__)\n#define READ_EFD(__fd__, __val_ptr__)           \\",
+          "replace": "#elif defined(__linux__) && defined(__GNUC__)\n\n#define WRITE_EFD(__fd__, __val__)              \\\n    ::eventfd_write(__fd__, __val__)\n#define READ_EFD(__fd__, __val_ptr__)           \\\n#elif defined(__QNX__)\n// QNX Neutrino has no eventfd; emulate with a plain pipe fd using read/write.\n#define WRITE_EFD(__fd__, __val__)              \\\n    (::write(__fd__, &(__val__), sizeof(uint64_t)) == sizeof(uin"
+        },
+        {
+          "file": "include/pistache/pst_errno.h",
+          "find": "#ifdef _IS_WINDOWS\n#include <errno.h>\n#else\n#include <sys/errno.h>\n#endif",
+          "replace": "#ifdef _IS_WINDOWS\n#include <errno.h>\n#elif defined(__QNX__)\n#include <errno.h>\n#else\n#include <sys/errno.h>\n#endif"
+        },
+        {
+          "file": "src/common/pist_check.cc",
+          "find": "#else\n#include <cxxabi.h> // for abi::__cxa_demangle\n#include <execinfo.h>\n#include <dlfcn.h> // Dl_info\n#endif",
+          "replace": "#else\n#include <cxxabi.h> // for abi::__cxa_demangle\n#if !defined(__QNX__)\n#include <execinfo.h>\n#endif\n#include <dlfcn.h> // Dl_info\n#endif"
+        },
+        {
+          "file": "src/common/pist_syslog.cc",
+          "find": "    #else\n    if (portwright_readlink_self_exe( &(prog_path[0]), PST_MAXPATHLEN) == -1)\n        return(std::string());\n    #endif",
+          "replace": "    #elif defined(__QNX__)\n    {\n        /* QNX Neutrino has no /proc/self/exe symlink; read /proc/self/exefile */\n        FILE *f = ::fopen(\"/proc/self/exefile\", \"r\");\n        if (!f)\n            return(std::string());\n        if (!::fgets(&(prog_path[0]), PST_MAXPATHLEN, f))\n        {\n            ::fclose(f);\n            return(std::string());\n        }\n        ::fclose(f);\n    }\n    #else\n    i"
+        }
+      ],
+      "rule": {
+        "id": "qnx-missing-linux-apis",
+        "regex": "(sys/eventfd\\.h|sys/errno\\.h|execinfo\\.h): No such file or directory|'portwright_readlink_self_exe' was not declared in this scope",
+        "explanation": "QNX Neutrino 8.0 does not provide sys/eventfd.h, sys/errno.h, or execinfo.h, and /proc/self/exe does not exist (use /proc/self/exefile). errno is in errno.h, eventfd/backtrace are unavailable, and the /proc/self/exe symlink is absent.",
+        "fix_recipe": "Guard Linux-only includes with #if !defined(__QNX__), add __QNX__ branches to errno include selection and /proc/self/exe resolution, and provide QNX-specific implementations (pipe emulation for eventfd, fopen/fgets on /proc/self/exefile) so Linux behaviour is unchanged elsewhere."
+      },
+      "provider_errors": [
+        "nvidia:z-ai/glm-5.3-flash: The read operation timed out",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b: The read operation timed out"
+      ],
+      "accepted": false
+    },
+    {
+      "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+      "diagnosis": "QNX Neutrino 8.0 lacks Linux-only headers and interfaces that Pistache unconditionally uses outside the _IS_WINDOWS branch: sys/eventfd.h and execinfo.h do not exist, errno lives in <errno.h> not <sys/errno.h>, and /proc/self/exe is absent (use /proc/self/exefile). The four failures share this root cause: missing QNX guards around Linux-specific includes and the /proc/self/exe readlink path.",
+      "edits": [
+        {
+          "file": "include/pistache/pst_errno.h",
+          "find": "#ifdef _IS_WINDOWS\n#include <errno.h>\n#else\n#include <sys/errno.h>\n#endif",
+          "replace": "#ifdef _IS_WINDOWS\n#include <errno.h>\n#elif defined(__QNX__)\n#include <errno.h>\n#else\n#include <sys/errno.h>\n#endif"
+        },
+        {
+          "file": "include/pistache/eventmeth.h",
+          "find": "#ifndef _USE_LIBEVENT\n#include <sys/eventfd.h>\n#endif",
+          "replace": "#ifndef _USE_LIBEVENT\n#if !defined(__QNX__)\n#include <sys/eventfd.h>\n#endif\n#endif"
+        },
+        {
+          "file": "src/common/pist_check.cc",
+          "find": "#else\n#include <cxxabi.h> // for abi::__cxa_demangle\n#include <execinfo.h>\n#include <dlfcn.h> // Dl_info\n#endif",
+          "replace": "#else\n#include <cxxabi.h> // for abi::__cxa_demangle\n#if !defined(__QNX__)\n#include <execinfo.h>\n#endif\n#include <dlfcn.h> // Dl_info\n#endif"
+        },
+        {
+          "file": "src/common/pist_syslog.cc",
+          "find": "    #elif defined _IS_WINDOWS\n    if (GetModuleFileNameA(nullptr, // NULL->executable file of current process\n                           &(prog_path[0]), PST_MAXPATHLEN) == 0)\n        return(std::stri",
+          "replace": "    #elif defined _IS_WINDOWS\n    if (GetModuleFileNameA(nullptr, // NULL->executable file of current process\n                           &(prog_path[0]), PST_MAXPATHLEN) == 0)\n        return(std::string()); // GetModuleFileNameA returns strlen on success\n    #elif defined(__QNX__)\n    // QNX Neutrino: /proc/self/exe does not exist; read /proc/self/exefile instead\n    {\n        int fd = ::open(\"/pr"
+        }
+      ],
+      "rule": {
+        "id": "qnx-missing-linux-only-headers",
+        "regex": "(sys/eventfd\\.h|execinfo\\.h|sys/errno\\.h): No such file or directory",
+        "explanation": "QNX Neutrino does not provide sys/eventfd.h, execinfo.h, or sys/errno.h; <errno.h> is used instead of <sys/errno.h>, and eventfd/execinfo are absent. Linux-only code paths must be excluded on __QNX__.",
+        "fix_recipe": "Guard each offending include with #if !defined(__QNX__) (or add a __QNX__ branch using <errno.h>). For /proc/self/exe, add a __QNX__ branch that opens and reads /proc/self/exefile instead of calling readlink/portwright_readlink_self_exe."
+      },
+      "provider_errors": [
+        "nvidia:z-ai/glm-5.3-flash: The read operation timed out",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b: The read operation timed out",
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out",
+        "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: expected string or bytes-like object, got 'NoneType'"
+      ],
+      "accepted": false
+    }
+  ],
+  "blocked_reason": "blocked: 2 consecutive LLM proposals failed to reduce errors and were reverted; stopping before the fixer burns more attempts"
+}

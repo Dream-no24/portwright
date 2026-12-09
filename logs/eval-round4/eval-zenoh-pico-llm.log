@@ -1,0 +1,4 @@
+{"final_rc": 1, "diffstat": "4 files changed, 9 insertions(+), 12 deletions(-)"}
+grep: write error: Broken pipe
+grep: write error: Broken pipe
+done (set PORTWRIGHT_PUSH_LOGS=1 to commit and push the logs)

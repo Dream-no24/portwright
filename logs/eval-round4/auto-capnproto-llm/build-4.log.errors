@@ -1,0 +1,13 @@
+119:FAILED: [code=1] c++/src/kj/libkj.a 
+287:ninja: build stopped: cannot make progress due to previous errors.
+--- last 10 lines ---
+[81/96] Building CXX object c++/src/capnp/CMakeFiles/capnp_tool.dir/compiler/capnp.c++.o
+cc: warning - lang-c++ is deprecated
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+[82/96] Building CXX object c++/src/capnp/CMakeFiles/capnpc_cpp.dir/compiler/capnpc-c++.c++.o
+cc: warning - lang-c++ is deprecated
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+[83/96] Building CXX object c++/src/capnp/CMakeFiles/capnpc_capnp.dir/compiler/capnpc-capnp.c++.o
+cc: warning - lang-c++ is deprecated
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+ninja: build stopped: cannot make progress due to previous errors.

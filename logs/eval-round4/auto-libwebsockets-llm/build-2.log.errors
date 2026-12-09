@@ -1,0 +1,11 @@
+--- last 10 lines ---
+/home/runner/qnx800/target/qnx/usr/include/netinet/tcp.h:215: note: this is the location of the previous definition
+  215 | #define TCP_KEEPIDLE    256     /* L,N,X start keeplives after this period */
+      | 
+/home/runner/work/libwebsockets-llm-auto/lib/plat/unix/./private-lib-plat-unix.h:152: warning: "TCP_KEEPCNT" redefined
+  152 | # define TCP_KEEPCNT   TCPCTL_KEEPINIT
+      | 
+/home/runner/qnx800/target/qnx/usr/include/netinet/tcp.h:217: note: this is the location of the previous definition
+  217 | #define TCP_KEEPCNT     1024    /* L,N number of keepalives before close */
+      | 
+[95/95] Linking C static library lib/libwebsockets.a

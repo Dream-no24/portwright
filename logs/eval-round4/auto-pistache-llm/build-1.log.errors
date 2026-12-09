@@ -1,0 +1,91 @@
+70:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/cookie.cc.o 
+76:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+81:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/description.cc.o 
+88:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+93:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/eventmeth.cc.o 
+97:/home/runner/work/pistache-llm-auto/src/../include/pistache/pst_errno.h:27:10: fatal error: sys/errno.h: No such file or directory
+102:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/http.cc.o 
+106:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+113:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/http_header.cc.o 
+118:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+125:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/mime.cc.o 
+130:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+169:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/os.cc.o 
+174:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+179:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/peer.cc.o 
+185:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+190:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_check.cc.o 
+193:/home/runner/work/pistache-llm-auto/src/common/pist_check.cc:33:10: fatal error: execinfo.h: No such file or directory
+210:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/net.cc.o 
+214:/home/runner/work/pistache-llm-auto/src/common/net.cc:110:72: error: invalid use of incomplete type 'struct Pistache::IP::IP(uint16_t, uint16_t, uint16_t, uint16_t, uint16_t, uint16_t, uint16_t, uint16_t)::sockaddr_in6'
+221:/home/runner/work/pistache-llm-auto/src/common/net.cc:134:23: error: invalid use of incomplete type 'struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+227:/home/runner/work/pistache-llm-auto/src/common/net.cc:134:48: error: invalid use of incomplete type 'const struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+233:/home/runner/work/pistache-llm-auto/src/common/net.cc:135:23: error: invalid use of incomplete type 'struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+239:/home/runner/work/pistache-llm-auto/src/common/net.cc:135:48: error: invalid use of incomplete type 'const struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+245:/home/runner/work/pistache-llm-auto/src/common/net.cc:136:23: error: invalid use of incomplete type 'struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+251:/home/runner/work/pistache-llm-auto/src/common/net.cc:136:48: error: invalid use of incomplete type 'const struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+257:/home/runner/work/pistache-llm-auto/src/common/net.cc:137:35: error: invalid use of incomplete type 'struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+263:/home/runner/work/pistache-llm-auto/src/common/net.cc:137:63: error: invalid use of incomplete type 'const struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+269:/home/runner/work/pistache-llm-auto/src/common/net.cc:137:101: error: invalid use of incomplete type 'struct Pistache::IP::IP(const sockaddr*)::sockaddr_in6'
+279:/home/runner/work/pistache-llm-auto/src/common/net.cc:191:78: error: invalid use of incomplete type 'const struct Pistache::IP::getPort() const::sockaddr_in6'
+286:/home/runner/work/pistache-llm-auto/src/common/net.cc:225:19: error: 'INET6_ADDRSTRLEN' was not declared in this scope; did you mean 'INET_ADDRSTRLEN'?
+290:/home/runner/work/pistache-llm-auto/src/common/net.cc:228:49: error: 'buff' was not declared in this scope
+294:/home/runner/work/pistache-llm-auto/src/common/net.cc:257:68: error: invalid use of incomplete type 'const struct Pistache::IP::toNetwork(Pistache::in6_addr*) const::sockaddr_in6'
+301:/home/runner/work/pistache-llm-auto/src/common/net.cc:295:25: error: aggregate 'Pistache::in6_addr tmp' has incomplete type and cannot be defined
+305:/home/runner/work/pistache-llm-auto/src/common/net.cc:296:13: error: '__inet_pton' was not declared in this scope; did you mean '__inet_aton'?
+308:/home/runner/work/pistache-llm-auto/src/common/net.cc:298:34: error: 'INET6_ADDRSTRLEN' was not declared in this scope; did you mean 'INET_ADDRSTRLEN'?
+312:/home/runner/work/pistache-llm-auto/src/common/net.cc:299:39: error: 'normalized_addr' was not declared in this scope
+315:/home/runner/work/pistache-llm-auto/src/common/net.cc:299:13: error: '__inet_ntop' was not declared in this scope; did you mean '__inet_ntoa'?
+319:/home/runner/work/pistache-llm-auto/src/common/net.cc:372:20: error: invalid application of 'sizeof' to incomplete type 'Pistache::Address::Address()::sockaddr_in6'
+323:/home/runner/work/pistache-llm-auto/src/common/net.cc:406:77: error: invalid application of 'sizeof' to incomplete type 'Pistache::Address::Address(Pistache::IP, Pistache::Port)::sockaddr_in6'
+328:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:36:40: error: 'strlcpy' was not declared in this scope; did you mean 'strncpy'?
+334:/home/runner/work/pistache-llm-auto/src/common/net.cc:473:71: error: invalid application of 'sizeof' to incomplete type 'Pistache::Address::init(const std::__2::string&, Pistache::Port)::sockaddr_in6'
+340:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:174:24: error: '_POSIX_PATH_MAX' was not declared in this scope
+349:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:195:37: error: 'se_err' was not declared in this scope; did you mean 'stderr'?
+355:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:187:24: error: 'strerror_r' was not declared in this scope; did you mean 'strerror'?
+365:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_strerror_r.cc.o 
+369:/home/runner/work/pistache-llm-auto/src/../include/pistache/pst_errno.h:27:10: fatal error: sys/errno.h: No such file or directory
+376:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_syslog.cc.o 
+381:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:174:24: error: '_POSIX_PATH_MAX' was not declared in this scope
+388:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:174:24: error: '_POSIX_PATH_MAX' was not declared in this scope
+394:/home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:573:5: error: 'prog_path' was not declared in this scope
+397:/home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:584:9: error: 'readlink' was not declared in this scope
+401:/home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:627:10: error: 'gIdentBuff' was not declared in this scope
+405:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:174:24: error: '_POSIX_PATH_MAX' was not declared in this scope
+414:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:36:40: error: 'strlcpy' was not declared in this scope; did you mean 'strncpy'?
+420:/home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:673:19: error: 'gIdentBuff' was not declared in this scope
+424:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:36:40: error: 'strlcpy' was not declared in this scope; did you mean 'strncpy'?
+431:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:37:43: error: 'strlcat' was not declared in this scope; did you mean 'strncat'?
+437:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:37:43: error: 'strlcat' was not declared in this scope; did you mean 'strncat'?
+444:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:37:43: error: 'strlcat' was not declared in this scope; did you mean 'strncat'?
+450:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:37:43: error: 'strlcat' was not declared in this scope; did you mean 'strncat'?
+457:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:174:24: error: '_POSIX_PATH_MAX' was not declared in this scope
+463:/home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:1150:43: error: 'bname_buff' was not declared in this scope
+466:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:37:43: error: 'strlcat' was not declared in this scope; did you mean 'strncat'?
+472:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:37:43: error: 'strlcat' was not declared in this scope; did you mean 'strncat'?
+478:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:37:43: error: 'strlcat' was not declared in this scope; did you mean 'strncat'?
+485:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:174:24: error: '_POSIX_PATH_MAX' was not declared in this scope
+491:/home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:1246:18: error: 'gIdentBuff' was not declared in this scope
+497:/home/runner/work/pistache-llm-auto/src/../include/pistache/winornix.h:174:24: error: '_POSIX_PATH_MAX' was not declared in this scope
+506:/home/runner/work/pistache-llm-auto/src/../include/pistache/ps_strl.h:36:40: error: 'strlcpy' was not declared in this scope; did you mean 'strncpy'?
+513:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/ps_basename.cc.o 
+517:/home/runner/work/pistache-llm-auto/src/common/ps_basename.cc:108:24: error: 'basename' was not declared in this scope; did you mean 'bname'?
+526:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/reactor.cc.o 
+532:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+537:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/stream.cc.o 
+543:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+548:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/tcp.cc.o 
+554:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+559:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/timer_pool.cc.o 
+564:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+--- last 10 lines ---
+/home/runner/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntox86_64 -Wc,-isysroot,/home/runner/qnx800/target/qnx -lang-c++ -DONLY_C_LOCALE=1 -I/home/runner/work/pistache-llm-auto/build/_deps/rapidjson-src/include -I/home/runner/work/pistache-llm-auto/src/../subprojects/hinnant-date/include -I/home/runner/work/pistache-llm-auto/src/../include -O3 -DNDEBUG -O3 -DNDEBUG -std=c++17 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wno-sign-conversion -Wno-missing-field-initializers -Wp,-MD,src/CMakeFiles/pistache.dir/client/client.cc.o.d -Wp,-MT,src/CMakeFiles/pistache.dir/client/client.cc.o -Wp,-MF,src/CMakeFiles/pistache.dir/client/client.cc.o.d -o src/CMakeFiles/pistache.dir/client/client.cc.o -c /home/runner/work/pistache-llm-auto/src/client/client.cc
+cc: warning - lang-c++ is deprecated
+In file included from /home/runner/work/pistache-llm-auto/src/../include/pistache/http.h:25,
+                 from /home/runner/work/pistache-llm-auto/src/../include/pistache/client.h:16,
+                 from /home/runner/work/pistache-llm-auto/src/client/client.cc:15:
+/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+   28 | #include <sys/eventfd.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: cannot make progress due to previous errors.

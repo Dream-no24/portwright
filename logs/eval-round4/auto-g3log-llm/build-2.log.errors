@@ -1,0 +1,15 @@
+70:CMake Error at /usr/local/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:233 (message):
+71:  Could NOT find Backtrace (missing: Backtrace_INCLUDE_DIR)
+79:-- Configuring incomplete, errors occurred!
+80:ninja: error: loading 'build.ninja': No such file or directory
+--- last 10 lines ---
+  Could NOT find Backtrace (missing: Backtrace_INCLUDE_DIR)
+Call Stack (most recent call first):
+  /usr/local/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:603 (_FPHSA_FAILURE_MESSAGE)
+  /usr/local/share/cmake-3.31/Modules/FindBacktrace.cmake:101 (find_package_handle_standard_args)
+  Build.cmake:107 (FIND_PACKAGE)
+  CMakeLists.txt:131 (include)
+
+
+-- Configuring incomplete, errors occurred!
+ninja: error: loading 'build.ninja': No such file or directory

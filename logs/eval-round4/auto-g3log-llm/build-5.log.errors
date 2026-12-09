@@ -1,0 +1,13 @@
+102:CMake Error: The following variables are used in this project, but they are set to NOTFOUND.
+109:ninja: error: loading 'build.ninja': No such file or directory
+--- last 10 lines ---
+       
+-- Configuring done (0.2s)
+CMake Error: The following variables are used in this project, but they are set to NOTFOUND.
+Please set them or make sure they are set and tested correctly in the CMake files:
+/home/runner/work/g3log-llm-auto/Backtrace_INCLUDE_DIR
+   used as include directory in directory /home/runner/work/g3log-llm-auto
+
+-- Generating done (0.0s)
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+ninja: error: loading 'build.ninja': No such file or directory

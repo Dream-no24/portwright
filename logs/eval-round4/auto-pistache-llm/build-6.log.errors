@@ -1,0 +1,54 @@
+70:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/cookie.cc.o 
+76:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+81:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/description.cc.o 
+88:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+93:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/eventmeth.cc.o 
+97:/home/runner/work/pistache-llm-auto/src/../include/pistache/pst_errno.h:27:10: fatal error: sys/errno.h: No such file or directory
+102:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/http.cc.o 
+106:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+113:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/http_header.cc.o 
+118:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+125:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/mime.cc.o 
+130:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+169:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/os.cc.o 
+174:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+179:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/peer.cc.o 
+185:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+190:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_check.cc.o 
+193:/home/runner/work/pistache-llm-auto/src/common/pist_check.cc:33:10: fatal error: execinfo.h: No such file or directory
+210:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_strerror_r.cc.o 
+214:/home/runner/work/pistache-llm-auto/src/../include/pistache/pst_errno.h:27:10: fatal error: sys/errno.h: No such file or directory
+229:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/pist_syslog.cc.o 
+233:/home/runner/work/pistache-llm-auto/src/common/pist_syslog.cc:599:9: error: 'portwright_readlink_self_exe' was not declared in this scope
+243:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/reactor.cc.o 
+249:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+256:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/stream.cc.o 
+262:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+267:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/tcp.cc.o 
+273:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+278:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/timer_pool.cc.o 
+283:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+288:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/transport.cc.o 
+292:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+297:FAILED: [code=1] src/CMakeFiles/pistache.dir/common/utils.cc.o 
+303:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+308:FAILED: [code=1] src/CMakeFiles/pistache.dir/server/endpoint.cc.o 
+314:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+319:FAILED: [code=1] src/CMakeFiles/pistache.dir/server/listener.cc.o 
+325:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+330:FAILED: [code=1] src/CMakeFiles/pistache.dir/server/router.cc.o 
+337:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+344:FAILED: [code=1] src/CMakeFiles/pistache.dir/client/client.cc.o 
+350:/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+354:ninja: build stopped: cannot make progress due to previous errors.
+--- last 10 lines ---
+/home/runner/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntox86_64 -Wc,-isysroot,/home/runner/qnx800/target/qnx -lang-c++ -DONLY_C_LOCALE=1 -D_QNX_SOURCE -I/home/runner/work/pistache-llm-auto/build/_deps/rapidjson-src/include -I/home/runner/work/pistache-llm-auto/src/../subprojects/hinnant-date/include -I/home/runner/work/pistache-llm-auto/src/../include -O3 -DNDEBUG -O3 -DNDEBUG -std=c++17 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wno-sign-conversion -Wno-missing-field-initializers -Wp,-MD,src/CMakeFiles/pistache.dir/client/client.cc.o.d -Wp,-MT,src/CMakeFiles/pistache.dir/client/client.cc.o -Wp,-MF,src/CMakeFiles/pistache.dir/client/client.cc.o.d -o src/CMakeFiles/pistache.dir/client/client.cc.o -c /home/runner/work/pistache-llm-auto/src/client/client.cc
+cc: warning - lang-c++ is deprecated
+In file included from /home/runner/work/pistache-llm-auto/src/../include/pistache/http.h:25,
+                 from /home/runner/work/pistache-llm-auto/src/../include/pistache/client.h:16,
+                 from /home/runner/work/pistache-llm-auto/src/client/client.cc:15:
+/home/runner/work/pistache-llm-auto/src/../include/pistache/eventmeth.h:28:10: fatal error: sys/eventfd.h: No such file or directory
+   28 | #include <sys/eventfd.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: cannot make progress due to previous errors.

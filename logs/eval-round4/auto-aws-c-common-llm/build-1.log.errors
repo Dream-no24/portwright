@@ -1,0 +1,91 @@
+91:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/allocator_sba.c.o 
+97:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+101:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/allocator.c.o 
+106:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+110:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/arch/intel/asm/cpuid.c.o 
+118:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+122:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/arch/intel/cpuid.c.o 
+130:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+134:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/array_list.c.o 
+142:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+146:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/assert.c.o 
+153:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+157:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/cache.c.o 
+167:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+171:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/byte_buf.c.o 
+180:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+184:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/cbor.c.o 
+190:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+194:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/codegen.c.o 
+203:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+207:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/command_line_parser.c.o 
+216:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+220:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/common.c.o 
+227:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+231:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/condition_variable.c.o 
+239:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+243:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/device_random.c.o 
+251:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+255:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/date_time.c.o 
+263:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+267:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/error.c.o 
+273:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+277:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/encoding.c.o 
+287:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+291:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/allocators.c.o 
+296:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+300:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/cJSON.c.o 
+304:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+308:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor.c.o 
+314:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+318:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/arrays.c.o 
+324:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+328:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/bytestrings.c.o 
+334:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+338:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/callbacks.c.o 
+343:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+347:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/common.c.o 
+352:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+356:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/encoding.c.o 
+362:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+366:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/floats_ctrls.c.o 
+372:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+376:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/internal/builder_callbacks.c.o 
+382:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+386:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/internal/encoders.c.o 
+392:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+396:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/internal/loaders.c.o 
+402:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+406:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/internal/memory_utils.c.o 
+411:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+415:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/internal/stack.c.o 
+421:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+425:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/internal/unicode.c.o 
+431:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+435:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/ints.c.o 
+441:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+445:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/maps.c.o 
+451:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+455:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/serialization.c.o 
+461:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+465:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/streaming.c.o 
+471:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+475:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/strings.c.o 
+481:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+485:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/external/libcbor/cbor/tags.c.o 
+491:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+495:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/fifo_cache.c.o 
+506:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+510:FAILED: [code=1] CMakeFiles/aws-c-common.dir/source/file.c.o 
+519:/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+--- last 10 lines ---
+/home/runner/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/runner/qnx800/target/qnx -DAWS_AFFINITY_METHOD=AWS_AFFINITY_METHOD_NONE -DCJSON_HIDE_SYMBOLS -DHAVE_SYSCONF -DINTEL_NO_ITTNOTIFY_API -DUSE_SIMD_ENCODING -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=500 -I/home/runner/work/aws-c-common-llm-auto/source/external/libcbor -I/home/runner/work/aws-c-common-llm-auto/include -I/home/runner/work/aws-c-common-llm-auto/build/generated/include -O3 -DNDEBUG -O3 -DNDEBUG -std=gnu99 -fvisibility=hidden -Wall -Wstrict-prototypes -pedantic -Wno-long-long -fPIC   -mavx -mavx2 -Wp,-MD,CMakeFiles/aws-c-common.dir/source/arch/intel/encoding_avx2.c.o.d -Wp,-MT,CMakeFiles/aws-c-common.dir/source/arch/intel/encoding_avx2.c.o -Wp,-MF,CMakeFiles/aws-c-common.dir/source/arch/intel/encoding_avx2.c.o.d -o CMakeFiles/aws-c-common.dir/source/arch/intel/encoding_avx2.c.o -c /home/runner/work/aws-c-common-llm-auto/source/arch/intel/encoding_avx2.c
+In file included from /home/runner/qnx800/target/qnx/usr/include/stdlib.h:29,
+                 from /home/runner/qnx800/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include/mm_malloc.h:27,
+                 from /home/runner/qnx800/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include/xmmintrin.h:34,
+                 from /home/runner/qnx800/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include/emmintrin.h:31,
+                 from /home/runner/work/aws-c-common-llm-auto/source/arch/intel/encoding_avx2.c:6:
+/home/runner/qnx800/target/qnx/usr/include/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+  161 |                         #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE
+      |                          ^~~~~
+ninja: build stopped: cannot make progress due to previous errors.

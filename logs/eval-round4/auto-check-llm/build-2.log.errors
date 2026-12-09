@@ -1,0 +1,11 @@
+--- last 10 lines ---
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+[33/38] Building C object src/CMakeFiles/check.dir/__/lib/timer_delete.c.o
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+[34/38] Linking C shared library src/libcheck.so.0.15.2
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+[35/38] Building C object src/CMakeFiles/check.dir/__/lib/timer_settime.c.o
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+[36/38] Linking C static library lib/libcompat.a
+[37/38] Creating library symlink src/libcheck.so.0 src/libcheck.so
+[38/38] Linking C static library src/libcheck.a

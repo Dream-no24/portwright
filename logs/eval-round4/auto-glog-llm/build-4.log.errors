@@ -1,0 +1,11 @@
+--- last 10 lines ---
+cc: warning - lang-c++ is deprecated
+[5/9] Building CXX object CMakeFiles/glogbase.dir/src/symbolize.cc.o
+cc: warning - lang-c++ is deprecated
+[6/9] Building CXX object CMakeFiles/glogbase.dir/src/utilities.cc.o
+cc: warning - lang-c++ is deprecated
+[7/9] Building CXX object CMakeFiles/glogbase.dir/src/vlog_is_on.cc.o
+cc: warning - lang-c++ is deprecated
+[8/9] Building CXX object CMakeFiles/glogbase.dir/src/signalhandler.cc.o
+cc: warning - lang-c++ is deprecated
+[9/9] Linking CXX static library libglog.a

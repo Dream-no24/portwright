@@ -1,0 +1,91 @@
+42:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/api/api.c.o 
+44:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+46:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/api/encoding.c.o 
+48:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+50:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/api/liveliness.c.o 
+52:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+54:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/api/serialization.c.o 
+56:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+58:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/arc_slice.c.o 
+60:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+62:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/bytes.c.o 
+64:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+66:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/fifo.c.o 
+68:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+70:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/fifo_mt.c.o 
+72:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+74:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/intmap.c.o 
+76:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+78:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/lifo.c.o 
+80:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+82:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/list.c.o 
+84:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+86:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/lru_cache.c.o 
+88:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+90:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/ring.c.o 
+92:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+94:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/refcount.c.o 
+96:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+98:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/ring_mt.c.o 
+100:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+102:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/slice.c.o 
+104:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+106:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/string.c.o 
+108:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+110:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/collections/vec.c.o 
+112:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+114:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/config/bt.c.o 
+116:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+118:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/config/serial.c.o 
+120:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+122:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/config/tcp.c.o 
+124:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+126:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/config/udp.c.o 
+128:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+130:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/config/ws.c.o 
+132:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+134:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/endpoint.c.o 
+136:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+138:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/link.c.o 
+140:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+142:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/multicast/bt.c.o 
+144:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+146:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/multicast/udp.c.o 
+148:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+150:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/unicast/serial.c.o 
+152:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+154:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/unicast/tcp.c.o 
+156:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+158:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/unicast/udp.c.o 
+160:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+162:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/config.c.o 
+164:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+166:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/link/unicast/ws.c.o 
+168:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+170:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/filtering.c.o 
+172:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+174:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/encoding.c.o 
+176:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+178:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/liveliness.c.o 
+180:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+182:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/logger.c.o 
+184:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+186:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/matching.c.o 
+188:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+190:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/memory.c.o 
+192:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+194:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/primitives.c.o 
+196:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+198:FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/net/publish.c.o 
+200:cc1: error: command-line option '-pipe' is valid for the driver but not for C
+--- last 10 lines ---
+cc1: error: command-line option '-pipe' is valid for the driver but not for C
+[106/108] Building C object CMakeFiles/zenohpico_shared.dir/src/utils/string.c.o
+FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/utils/string.c.o 
+/home/runner/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/runner/qnx800/target/qnx -DZENOH_COMPILER_OTHER -DZENOH_C_STANDARD=11 -DZENOH_LINUX -DZ_BUILD_LOG=0 -Dzenohpico_shared_EXPORTS -I/home/runner/work/zenoh-pico-llm-auto/include -O3 -DNDEBUG -O3 -DNDEBUG -std=gnu11 -fPIC -pipe -O3 -Wp,-MD,CMakeFiles/zenohpico_shared.dir/src/utils/string.c.o.d -Wp,-MT,CMakeFiles/zenohpico_shared.dir/src/utils/string.c.o -Wp,-MF,CMakeFiles/zenohpico_shared.dir/src/utils/string.c.o.d -o CMakeFiles/zenohpico_shared.dir/src/utils/string.c.o -c /home/runner/work/zenoh-pico-llm-auto/src/utils/string.c
+cc1: error: command-line option '-pipe' is valid for the driver but not for C
+[107/108] Building C object CMakeFiles/zenohpico_shared.dir/src/utils/uuid.c.o
+FAILED: [code=1] CMakeFiles/zenohpico_shared.dir/src/utils/uuid.c.o 
+/home/runner/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntox86_64 -Wc,-isysroot,/home/runner/qnx800/target/qnx -DZENOH_COMPILER_OTHER -DZENOH_C_STANDARD=11 -DZENOH_LINUX -DZ_BUILD_LOG=0 -Dzenohpico_shared_EXPORTS -I/home/runner/work/zenoh-pico-llm-auto/include -O3 -DNDEBUG -O3 -DNDEBUG -std=gnu11 -fPIC -pipe -O3 -Wp,-MD,CMakeFiles/zenohpico_shared.dir/src/utils/uuid.c.o.d -Wp,-MT,CMakeFiles/zenohpico_shared.dir/src/utils/uuid.c.o -Wp,-MF,CMakeFiles/zenohpico_shared.dir/src/utils/uuid.c.o.d -o CMakeFiles/zenohpico_shared.dir/src/utils/uuid.c.o -c /home/runner/work/zenoh-pico-llm-auto/src/utils/uuid.c
+cc1: error: command-line option '-pipe' is valid for the driver but not for C
+ninja: build stopped: cannot make progress due to previous errors.

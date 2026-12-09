@@ -1,0 +1,11 @@
+model-assisted	glog-llm	script_rc=0	final_build_rc=0	seconds=271	patch=5 files changed, 50 insertions(+), 4 deletions(-)
+model-assisted	check-llm	script_rc=0	final_build_rc=0	seconds=302	patch=2 files changed, 4 insertions(+)
+model-assisted	aws-c-common-llm	script_rc=0	final_build_rc=0	seconds=353	patch=1 file changed, 1 insertion(+), 1 deletion(-)
+model-assisted	dlt-daemon-llm	script_rc=0	final_build_rc=0	seconds=167	patch=1 file changed, 2 insertions(+)
+model-assisted	libwebsockets-llm	script_rc=0	final_build_rc=0	seconds=532	patch=2 files changed, 7 insertions(+)
+model-assisted	g3log-llm	script_rc=0	final_build_rc=1	seconds=574	patch=none
+model-assisted	capnproto-llm	script_rc=0	final_build_rc=1	seconds=410	patch=none
+model-assisted	zenoh-pico-llm	script_rc=0	final_build_rc=1	seconds=522	patch=4 files changed, 9 insertions(+), 12 deletions(-)
+model-assisted	restbed-llm	script_rc=0	final_build_rc=1	seconds=721	patch=none
+model-assisted	libmetal-llm	script_rc=124	final_build_rc=none	seconds=1200	patch=none
+model-assisted	pistache-llm	script_rc=0	final_build_rc=1	seconds=1079	patch=2 files changed, 21 insertions(+), 1 deletion(-)

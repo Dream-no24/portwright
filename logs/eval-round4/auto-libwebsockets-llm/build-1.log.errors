@@ -1,0 +1,16 @@
+363:FAILED: [code=1] lib/CMakeFiles/websockets.dir/plat/unix/unix-sockets.c.o 
+402:/home/runner/work/libwebsockets-llm-auto/lib/plat/unix/./private-lib-plat-unix.h:149:24: error: 'TCPCTL_KEEPCNT' undeclared (first use in this function); did you mean 'TCPCTL_KEEPINIT'?
+2265:FAILED: [code=1] lib/CMakeFiles/websockets.dir/core-net/wol.c.o 
+2305:/home/runner/work/libwebsockets-llm-auto/include/libwebsockets.h:60:28: error: 'ETHER_ADDR_LEN' undeclared (first use in this function); did you mean 'LWS_ETHER_ADDR_LEN'?
+3613:ninja: build stopped: cannot make progress due to previous errors.
+--- last 10 lines ---
+/home/runner/qnx800/target/qnx/usr/include/netinet/tcp.h:215: note: this is the location of the previous definition
+  215 | #define TCP_KEEPIDLE    256     /* L,N,X start keeplives after this period */
+      | 
+/home/runner/work/libwebsockets-llm-auto/lib/plat/unix/./private-lib-plat-unix.h:149: warning: "TCP_KEEPCNT" redefined
+  149 | # define TCP_KEEPCNT   TCPCTL_KEEPCNT
+      | 
+/home/runner/qnx800/target/qnx/usr/include/netinet/tcp.h:217: note: this is the location of the previous definition
+  217 | #define TCP_KEEPCNT     1024    /* L,N number of keepalives before close */
+      | 
+ninja: build stopped: cannot make progress due to previous errors.

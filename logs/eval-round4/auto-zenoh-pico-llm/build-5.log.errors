@@ -1,0 +1,14 @@
+8:CMake Error at CMakeLists.txt:198 (message):
+12:-- Configuring incomplete, errors occurred!
+13:ninja: error: loading 'build.ninja': No such file or directory
+--- last 10 lines ---
+-- Check for working C compiler: /home/runner/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Setting C11 as the C Standard
+CMake Error at CMakeLists.txt:198 (message):
+  zenoh-pico is not yet available on QNX platform
+
+
+-- Configuring incomplete, errors occurred!
+ninja: error: loading 'build.ninja': No such file or directory

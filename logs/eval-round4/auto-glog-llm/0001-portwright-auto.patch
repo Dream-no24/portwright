@@ -1,0 +1,131 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 846b444..38195dc 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -5,6 +5,11 @@ project (glog
+   HOMEPAGE_URL https://github.com/google/glog
+   LANGUAGES CXX
+ )
++# portwright: qnx-feature-test-macros - expose the full POSIX/QNX API under strict -std modes
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  add_compile_definitions(_QNX_SOURCE)
++  list(APPEND CMAKE_REQUIRED_DEFINITIONS -D_QNX_SOURCE)  # configure-time symbol checks must see the same API
++endif()
+ 
+ set (CPACK_PACKAGE_NAME glog)
+ set (CPACK_PACKAGE_DESCRIPTION_SUMMARY "Google logging library")
+diff --git a/src/glog/platform.h b/src/glog/platform.h
+index e614411..1837421 100644
+--- a/src/glog/platform.h
++++ b/src/glog/platform.h
+@@ -50,6 +50,8 @@
+ #define GLOG_OS_NETBSD
+ #elif defined(__OpenBSD__)
+ #define GLOG_OS_OPENBSD
++#elif defined(__QNX__)
++#define GLOG_OS_QNX
+ #else
+ // TODO(hamaji): Add other platforms.
+ #error Platform not supported by glog. Please consider to contribute platform information by submitting a pull request on Github.
+diff --git a/src/logging.cc b/src/logging.cc
+index 4028ccc..135831a 100644
+--- a/src/logging.cc
++++ b/src/logging.cc
+@@ -94,9 +94,6 @@ using std::fflush;
+ using std::fprintf;
+ using std::perror;
+ 
+-#ifdef __QNX__
+-using std::fdopen;
+-#endif
+ 
+ #ifdef _WIN32
+ #define fdopen _fdopen
+diff --git a/src/symbolize.cc b/src/symbolize.cc
+index d979b82..ee7e40a 100644
+--- a/src/symbolize.cc
++++ b/src/symbolize.cc
+@@ -116,8 +116,12 @@ _END_GOOGLE_NAMESPACE_
+ #if defined(GLOG_OS_OPENBSD)
+ #include <sys/exec_elf.h>
+ #else
++#if defined(__QNX__)
++#include <sys/elf.h>
++#else
+ #include <elf.h>
+ #endif
++#endif
+ #include <cerrno>
+ #include <climits>
+ #include <cstddef>
+@@ -133,6 +137,36 @@ _END_GOOGLE_NAMESPACE_
+ #include "symbolize.h"
+ #include "config.h"
+ #include <glog/raw_logging.h>
++#if defined(__QNX__)
++// portwright (qnx-proc-self-maps): QNX has no /proc/self/maps; build a Linux-format copy from /proc/self/pmap (CSV)
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++static inline const char* portwright_proc_self_maps(void) {
++    static char path[64];
++    snprintf(path, sizeof(path), "/tmp/portwright-maps-%d", (int)getpid());
++    FILE* in = fopen("/proc/self/pmap", "r");
++    FILE* out = fopen(path, "w");
++    if(!in || !out) { if(in) fclose(in); if(out) fclose(out); return "/proc/self/pmap"; }
++    char line[1024];
++    if(fgets(line, sizeof(line), in)) { /* header */ }
++    while(fgets(line, sizeof(line), in)) {
++        unsigned long long f[4] = {0, 0, 0, 0};
++        char* p = line;
++        for(int i = 0; i < 4 && p; i++) { f[i] = strtoull(p, NULL, 16); p = strchr(p, ','); if(p) p++; }
++        char* name = strrchr(line, ',');
++        name = name ? name + 1 : (char*)"";
++        name[strcspn(name, "\r\n")] = 0;
++        fprintf(out, "%llx-%llx %c%c%cp 00000000 00:00 0 %s\n", f[0], f[0] + f[1],
++                (f[3] & 1) ? 'r' : '-', (f[3] & 2) ? 'w' : '-', (f[3] & 4) ? 'x' : '-', name);
++    }
++    fclose(in); fclose(out);
++    return path;
++}
++#else
++#define portwright_proc_self_maps() "/proc/self/maps"
++#endif
+ 
+ // Re-runs fn until it doesn't cause EINTR.
+ #define NO_INTR(fn)   do {} while ((fn) < 0 && errno == EINTR)
+@@ -518,7 +552,7 @@ OpenObjectFileContainingPcAndGetStartAddress(uint64_t pc,
+   int object_fd;
+ 
+   int maps_fd;
+-  NO_INTR(maps_fd = open("/proc/self/maps", O_RDONLY));
++  NO_INTR(maps_fd = open(portwright_proc_self_maps(), O_RDONLY));
+   FileDescriptor wrapped_maps_fd(maps_fd);
+   if (wrapped_maps_fd.get() < 0) {
+     return -1;
+diff --git a/src/symbolize.h b/src/symbolize.h
+index dcbb194..d0d5cc8 100644
+--- a/src/symbolize.h
++++ b/src/symbolize.h
+@@ -64,12 +64,20 @@
+ #if defined(__OpenBSD__)
+ #include <sys/exec_elf.h>
+ #else
++#if defined(__QNX__)
++#include <sys/elf.h>
++#else
+ #include <elf.h>
+ #endif
++#endif
+ 
+ #if !defined(ANDROID)
++#if defined(__QNX__)
++#include <sys/link.h>
++#else
+ #include <link.h>  // For ElfW() macro.
+ #endif
++#endif
+ 
+ // For systems where SIZEOF_VOID_P is not defined, determine it
+ // based on __LP64__ (defined by gcc on 64-bit systems)

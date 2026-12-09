@@ -1,0 +1,158 @@
+name: verify new eval4 ports in QEMU and qnx-ports PR #366
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qemu-test-new-ports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: host packages
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils cmake ninja-build build-essential python3-venv python3-pip openssh-client curl git
+          python3 -m venv ~/.venv-pw && ~/.venv-pw/bin/pip install -q -e . && echo "$HOME/.venv-pw/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        id: qnx-cache
+        with:
+          path: |
+            ~/qnx800
+            ~/.qnx
+            ~/vm
+          key: qnx-sdp-800-vm-v2
+      - name: ensure SDP and QEMU VM
+        env: { QNX_USER: "${{ secrets.QNX_USER }}", QNX_PASSWORD: "${{ secrets.QNX_PASSWORD }}" }
+        run: |
+          if [ ! -f "$HOME/qnx800/qnxsdp-env.sh" ]; then
+            bash scripts/setup-sdp.sh > sdp.log 2>&1 || { tail -15 sdp.log; exit 1; }
+          fi
+          if [ ! -f "$HOME/vm/output/disk-qemu" ]; then
+            bash scripts/make-vm.sh > vm.log 2>&1 || true
+          fi
+          test -f "$HOME/qnx800/qnxsdp-env.sh" && test -f "$HOME/vm/output/disk-qemu"
+      - name: build tests with Run #7 patches and run in QNX 8.0 QEMU
+        run: |
+          set -o pipefail
+          source "$HOME/qnx800/qnxsdp-env.sh" >/dev/null
+          REPO="$PWD"
+          OUT="$REPO/out-qemu"
+          mkdir -p "$OUT"
+
+          # 1. aws-c-common v0.12.4
+          mkdir -p "$OUT/aws-c-common"
+          rm -rf /tmp/w-aws && git clone -q --depth 1 --branch v0.12.4 https://github.com/awslabs/aws-c-common.git /tmp/w-aws
+          git -C /tmp/w-aws apply "$REPO/logs/eval-round4/auto-aws-c-common-llm/0001-portwright-auto.patch"
+          if cmake -S /tmp/w-aws -B /tmp/w-aws/build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/toolchains/qnx-x86_64.cmake" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON > "$OUT/aws-c-common/configure.log" 2>&1 \
+             && cmake --build /tmp/w-aws/build -j2 > "$OUT/aws-c-common/build.log" 2>&1; then
+            mkdir -p /tmp/serve-aws
+            cp /tmp/w-aws/build/tests/aws-c-common-tests /tmp/serve-aws/
+            python3 - <<'PY' > /tmp/serve-aws/cases.txt
+          import re
+          txt = open('/tmp/w-aws/build/tests/CTestTestfile.cmake', encoding='utf-8').read()
+          cases = re.findall(r'add_test\([^\n]*?"aws-c-common-tests"\s+"([^"]+)"', txt)
+          for c in cases:
+              print(c)
+          PY
+            wc -l /tmp/serve-aws/cases.txt
+            python3 "$REPO/scripts/qemu-run.py" --image "$HOME/vm/output/disk-qemu" --serve /tmp/serve-aws --log "$OUT/aws-c-common/qemu.log" --timeout 1200 --per-cmd-timeout 600 \
+              "sleep 15; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 2 -O http://10.0.2.2:8000/aws-c-common-tests && curl -s -O http://10.0.2.2:8000/cases.txt && chmod +x aws-c-common-tests && ls -la" \
+              "cd /tmp/t; p=0; f=0; for c in \$(cat cases.txt); do ./aws-c-common-tests \"\$c\" >/dev/null 2>&1; rc=\$?; if [ \$rc -eq 0 ]; then p=\$((p+1)); else f=\$((f+1)); echo FAIL:\$c:rc=\$rc; fi; done; echo AWS_SUMMARY pass=\$p fail=\$f total=\$(wc -l < cases.txt)"
+          else
+            echo "aws-c-common test build failed" > "$OUT/aws-c-common/status.txt"
+          fi
+
+          # 2. check 0.15.2
+          mkdir -p "$OUT/check"
+          rm -rf /tmp/w-check && git clone -q --depth 1 --branch 0.15.2 https://github.com/libcheck/check.git /tmp/w-check
+          git -C /tmp/w-check apply "$REPO/logs/eval-round4/auto-check-llm/0001-portwright-auto.patch"
+          if cmake -S /tmp/w-check -B /tmp/w-check/build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/toolchains/qnx-x86_64.cmake" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCHECK_ENABLE_TESTS=ON > "$OUT/check/configure.log" 2>&1 \
+             && cmake --build /tmp/w-check/build -j2 > "$OUT/check/build.log" 2>&1; then
+            mkdir -p /tmp/serve-check
+            find /tmp/w-check/build -maxdepth 3 -type f -executable -name "check_*" -exec cp {} /tmp/serve-check/ \;
+            find /tmp/w-check/build -name "*.so*" -exec cp -P {} /tmp/serve-check/ \; || true
+            ls -1 /tmp/serve-check > /tmp/serve-check/files.txt
+            python3 "$REPO/scripts/qemu-run.py" --image "$HOME/vm/output/disk-qemu" --serve /tmp/serve-check --log "$OUT/check/qemu.log" --timeout 900 --per-cmd-timeout 180 \
+              "sleep 15; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 2 -O http://10.0.2.2:8000/files.txt && for f in \$(cat files.txt); do curl -s -O http://10.0.2.2:8000/\$f; chmod +x \$f; done && ls -la" \
+              "cd /tmp/t; for b in check_check check_nofork check_nofork_teardown check_set_max_msg_size check_check_export; do if [ -x \"./\$b\" ]; then LD_LIBRARY_PATH=/tmp/t \"./\$b\" > \"\$b.out\" 2>&1; rc=\$?; echo CHECK_BIN \$b rc=\$rc; tail -5 \"\$b.out\"; fi; done"
+          else
+            echo "check test build failed" > "$OUT/check/status.txt"
+          fi
+
+          # 3. glog v0.6.0
+          mkdir -p "$OUT/glog"
+          rm -rf /tmp/w-glog && git clone -q --depth 1 --branch v0.6.0 https://github.com/google/glog.git /tmp/w-glog
+          git -C /tmp/w-glog apply "$REPO/logs/eval-round4/auto-glog-llm/0001-portwright-auto.patch"
+          if cmake -S /tmp/w-glog -B /tmp/w-glog/build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/toolchains/qnx-x86_64.cmake" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWITH_GFLAGS=OFF -DWITH_GTEST=OFF -DBUILD_SHARED_LIBS=OFF > "$OUT/glog/configure.log" 2>&1 \
+             && cmake --build /tmp/w-glog/build -j2 > "$OUT/glog/build.log" 2>&1; then
+            mkdir -p /tmp/serve-glog
+            find /tmp/w-glog/build -maxdepth 2 -type f -executable -name "*_unittest" -exec cp {} /tmp/serve-glog/ \;
+            ls -1 /tmp/serve-glog > /tmp/serve-glog/files.txt
+            python3 "$REPO/scripts/qemu-run.py" --image "$HOME/vm/output/disk-qemu" --serve /tmp/serve-glog --log "$OUT/glog/qemu.log" --timeout 900 --per-cmd-timeout 180 \
+              "sleep 15; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 2 -O http://10.0.2.2:8000/files.txt && for f in \$(cat files.txt); do curl -s -O http://10.0.2.2:8000/\$f; chmod +x \$f; done && ls -la" \
+              "cd /tmp/t; for b in *_unittest; do \"./\$b\" > \"\$b.out\" 2>&1; rc=\$?; echo GLOG_BIN \$b rc=\$rc; tail -5 \"\$b.out\"; done"
+          else
+            echo "glog test build failed" > "$OUT/glog/status.txt"
+          fi
+
+          # 4. libwebsockets v4.5.8 (minimal api tests)
+          mkdir -p "$OUT/libwebsockets"
+          rm -rf /tmp/w-lws && git clone -q --depth 1 --branch v4.5.8 https://github.com/warmcat/libwebsockets.git /tmp/w-lws
+          git -C /tmp/w-lws apply "$REPO/logs/eval-round4/auto-libwebsockets-llm/0001-portwright-auto.patch"
+          if cmake -S /tmp/w-lws -B /tmp/w-lws/build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$REPO/toolchains/qnx-x86_64.cmake" -DCMAKE_BUILD_TYPE=Release -DLWS_WITH_SSL=OFF -DLWS_WITH_SHARED=OFF -DLWS_WITHOUT_TESTAPPS=ON -DLWS_WITH_MINIMAL_EXAMPLES=ON > "$OUT/libwebsockets/configure.log" 2>&1 \
+             && cmake --build /tmp/w-lws/build -j2 > "$OUT/libwebsockets/build.log" 2>&1; then
+            mkdir -p /tmp/serve-lws
+            find /tmp/w-lws/build/bin -maxdepth 2 -type f -executable -name "lws-api-test-*" -exec cp {} /tmp/serve-lws/ \; || true
+            ls -1 /tmp/serve-lws > /tmp/serve-lws/files.txt
+            if [ -s /tmp/serve-lws/files.txt ]; then
+              python3 "$REPO/scripts/qemu-run.py" --image "$HOME/vm/output/disk-qemu" --serve /tmp/serve-lws --log "$OUT/libwebsockets/qemu.log" --timeout 900 --per-cmd-timeout 120 \
+                "sleep 15; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 2 -O http://10.0.2.2:8000/files.txt && for f in \$(cat files.txt); do curl -s -O http://10.0.2.2:8000/\$f; chmod +x \$f; done && ls -la" \
+                "cd /tmp/t; for b in lws-api-test-*; do \"./\$b\" > \"\$b.out\" 2>&1; rc=\$?; echo LWS_BIN \$b rc=\$rc; tail -4 \"\$b.out\"; done"
+            fi
+          else
+            echo "libwebsockets api-test build failed" > "$OUT/libwebsockets/status.txt"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qemu-new-ports-results
+          path: out-qemu
+          retention-days: 2
+
+  verify-pr366-make-install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: host packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends cmake ninja-build make git curl
+      - uses: actions/cache@v4
+        id: qnx-cache
+        with:
+          path: |
+            ~/qnx800
+            ~/.qnx
+            ~/vm
+          key: qnx-sdp-800-vm-v2
+      - name: verify Dream-no24/build-files ports/cpptrace make install on QNX SDP 8.0
+        env: { QNX_USER: "${{ secrets.QNX_USER }}", QNX_PASSWORD: "${{ secrets.QNX_PASSWORD }}" }
+        run: |
+          set -o pipefail
+          if [ ! -f "$HOME/qnx800/qnxsdp-env.sh" ]; then
+            bash scripts/setup-sdp.sh > sdp.log 2>&1 || { tail -15 sdp.log; exit 1; }
+          fi
+          source "$HOME/qnx800/qnxsdp-env.sh" >/dev/null
+          mkdir -p /tmp/qnx_ws /tmp/staging out-pr366
+          cd /tmp/qnx_ws
+          git clone -q --depth 1 --branch ports/cpptrace https://github.com/Dream-no24/build-files.git
+          git clone -q https://github.com/jeremy-rifkin/cpptrace.git
+          git -C cpptrace checkout -q 91b6b78e408a8b1c0b7146c9034a03156c082da2
+          QNX_PROJECT_ROOT="/tmp/qnx_ws/cpptrace" make -C build-files/ports/cpptrace install INSTALL_ROOT_nto=/tmp/staging USE_INSTALL_ROOT=true JLEVEL=2 2>&1 | tee "$GITHUB_WORKSPACE/out-pr366/make-install.log"
+          find /tmp/staging -type f | sort | tee "$GITHUB_WORKSPACE/out-pr366/staged-files.txt"
+          git -C build-files rev-parse HEAD > "$GITHUB_WORKSPACE/out-pr366/build-files-commit.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr366-make-install-results
+          path: out-pr366
+          retention-days: 2

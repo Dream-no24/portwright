@@ -1,0 +1,11 @@
+--- last 10 lines ---
+[72/81] Building C object CMakeFiles/aws-c-common.dir/source/system_info.c.o
+[73/81] Building C object CMakeFiles/aws-c-common.dir/source/string.c.o
+[74/81] Building C object CMakeFiles/aws-c-common.dir/source/task_scheduler.c.o
+[75/81] Building C object CMakeFiles/aws-c-common.dir/source/thread_scheduler.c.o
+[76/81] Building C object CMakeFiles/aws-c-common.dir/source/thread_shared.c.o
+[77/81] Building C object CMakeFiles/aws-c-common.dir/source/uuid.c.o
+[78/81] Building C object CMakeFiles/aws-c-common.dir/source/uri.c.o
+[79/81] Building C object CMakeFiles/aws-c-common.dir/source/xml_parser.c.o
+[80/81] Building C object CMakeFiles/aws-c-common.dir/source/arch/intel/encoding_avx2.c.o
+[81/81] Linking C static library libaws-c-common.a

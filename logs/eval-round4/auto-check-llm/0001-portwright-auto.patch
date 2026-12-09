@@ -1,0 +1,37 @@
+diff --git a/lib/libcompat.h b/lib/libcompat.h
+index ea63a5e..23a17e0 100644
+--- a/lib/libcompat.h
++++ b/lib/libcompat.h
+@@ -245,6 +245,7 @@ struct timespec
+ };
+ #endif /* STRUCT_TIMESPEC_DEFINITION_MISSING */
+ 
++#if !defined(__QNX__)
+ #ifdef STRUCT_ITIMERSPEC_DEFINITION_MISSING
+ /* 
+  * The following structure is defined in POSIX.1b for timer start values and intervals.
+@@ -271,6 +272,7 @@ CK_DLL_EXP int timer_settime(timer_t timerid, int flags,
+                              const struct itimerspec *new_value,
+                              struct itimerspec *old_value);
+ CK_DLL_EXP int timer_delete(timer_t timerid);
++#endif /* !__QNX__ */
+ #endif /* HAVE_LIBRT */
+ 
+ /*
+diff --git a/lib/timer_settime.c b/lib/timer_settime.c
+index e1bab0e..fd7b24d 100644
+--- a/lib/timer_settime.c
++++ b/lib/timer_settime.c
+@@ -20,6 +20,7 @@
+ 
+ #include "libcompat.h"
+ 
++#if !defined(__QNX__)
+ int timer_settime(timer_t timerid CK_ATTRIBUTE_UNUSED,
+                   int flags CK_ATTRIBUTE_UNUSED,
+                   const struct itimerspec *new_value,
+@@ -55,3 +56,4 @@ int timer_settime(timer_t timerid CK_ATTRIBUTE_UNUSED,
+     return 0;
+ #endif
+ }
++#endif /* !__QNX__ */

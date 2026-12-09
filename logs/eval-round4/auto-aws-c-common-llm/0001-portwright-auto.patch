@@ -1,0 +1,13 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 2be49eb2..b9597fca 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -202,7 +202,7 @@ aws_check_headers(${PROJECT_NAME} ${HEADERS_TO_CHECK})
+ 
+ #apple source already includes the definitions we want, and setting this posix source
+ #version causes it to revert to an older version. So don't turn it on there, we don't need it.
+-if (UNIX AND NOT APPLE AND NOT ${CMAKE_SYSTEM_NAME} MATCHES FreeBSD|OpenBSD)
++if (UNIX AND NOT APPLE AND NOT ${CMAKE_SYSTEM_NAME} MATCHES FreeBSD|OpenBSD AND NOT ${CMAKE_SYSTEM_NAME} STREQUAL "QNX")
+     #this only gets applied to aws-c-common (not its consumers).
+     target_compile_definitions(${PROJECT_NAME} PRIVATE -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=500)
+ endif()

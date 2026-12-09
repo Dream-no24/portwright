@@ -1,0 +1,11 @@
+--- last 10 lines ---
+[70/79] Linking C executable src/tests/dlt-test-user
+[71/79] Linking C executable src/tests/dlt-test-client
+[72/79] Linking C executable src/tests/dlt-test-stress-user
+[73/79] Linking C executable src/tests/dlt-test-stress-client
+[74/79] Linking C executable src/tests/dlt-test-stress
+[75/79] Linking C executable src/tests/dlt-test-fork-handler
+[76/79] Linking C executable src/tests/dlt-test-init-free
+[77/79] Linking C executable src/tests/dlt-test-preregister-context
+[78/79] Linking C executable src/tests/dlt-test-filetransfer
+[79/79] Linking C executable src/tests/dlt-test-non-verbose

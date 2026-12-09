@@ -1,0 +1,120 @@
+{
+  "final_rc": 1,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 2,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+          "file": "cmake/Findasio.cmake",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "Failed to locate ASIO dependency. Call Stack (most recent call first): CMakeLists.txt:56 (find_package)",
+        "loading 'build.ninja': No such file or directory"
+      ]
+    },
+    {
+      "n": 2,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 2,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 3,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 2,
+      "rules": [],
+      "edits": [
+        {
+          "rule": "llm:openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "file": "cmake/Findasio.cmake",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "Failed to locate ASIO dependency. Call Stack (most recent call first): CMakeLists.txt:56 (find_package)",
+        "loading 'build.ninja': No such file or directory"
+      ]
+    },
+    {
+      "n": 4,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 2,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    },
+    {
+      "n": 5,
+      "rc": 1,
+      "seconds": 0.2,
+      "errors": 2,
+      "rules": [],
+      "edits": [],
+      "unresolved": [
+        "Failed to locate ASIO dependency. Call Stack (most recent call first): CMakeLists.txt:56 (find_package)",
+        "loading 'build.ninja': No such file or directory"
+      ]
+    }
+  ],
+  "diffstat": "",
+  "edits": [],
+  "llm": [
+    {
+      "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+      "diagnosis": "The Findasio.cmake module fails to locate asio.hpp because the vendored ASIO dependency is not present in the source tree and the default system include paths on QNX do not contain ASIO. The module's hint paths lack QNX SDK include directories, causing the find_path to fail and trigger a fatal error.",
+      "edits": [
+        {
+          "file": "cmake/Findasio.cmake",
+          "find": "find_path( asio_INCLUDE asio.hpp HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\" )",
+          "replace": "set(ASIO_HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\")\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n    list(APPEND ASIO_HINTS \"$ENV{QNX_TARGET}/usr/include\" \"$ENV{QNX_TARGET}/usr/include/asio\" \"/usr/include/asio\")\nendif()\nfind_path(asio_INCLUDE asio.hpp HINTS ${ASIO_HINTS})"
+        }
+      ],
+      "rule": {
+        "id": "qnx-asio-find-path",
+        "regex": "Failed to locate ASIO dependency\\.",
+        "explanation": "On QNX, ASIO is not installed in standard system paths like /usr/include. The QNX SDK places headers under $QNX_TARGET/usr/include. The Findasio.cmake module must be extended to search these QNX-specific locations when building for QNX.",
+        "fix_recipe": "Guard additional hint paths with CMAKE_SYSTEM_NAME STREQUAL \"QNX\" in the Findasio.cmake module, using the QNX_TARGET environment variable and common QNX include directories."
+      },
+      "provider_errors": [
+        "nvidia:z-ai/glm-5.3-flash: The read operation timed out"
+      ],
+      "accepted": false
+    },
+    {
+      "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "diagnosis": "The Findasio.cmake module fails to locate asio.hpp because the vendored ASIO dependency is not present in the source tree and the default system include paths (/usr/include, /usr/local/include, /opt/local/include) do not contain ASIO on QNX. The QNX SDK provides a target root via the QNX_TARGET environment variable, which contains system headers. Adding this path to the search hints allows CMake to find ASIO if installed in the QNX target.",
+      "edits": [
+        {
+          "file": "cmake/Findasio.cmake",
+          "find": "find_path( asio_INCLUDE asio.hpp HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\" )",
+          "replace": "set(ASIO_HINTS \"${PROJECT_SOURCE_DIR}/dependency/asio/asio/include\" \"/usr/include\" \"/usr/local/include\" \"/opt/local/include\")\nif(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n    list(APPEND ASIO_HINTS \"$ENV{QNX_TARGET}/usr/include\")\nendif()\nfind_path(asio_INCLUDE asio.hpp HINTS ${ASIO_HINTS})"
+        }
+      ],
+      "rule": {
+        "id": "qnx-findasio-missing-qnx-target",
+        "regex": "Failed to locate ASIO dependency",
+        "explanation": "On QNX, system headers and libraries are often located under the QNX_TARGET directory (e.g., $QNX_TARGET/usr/include). The project's Findasio.cmake does not search this location, causing find_package(asio) to fail even when ASIO is installed in the QNX SDK.",
+        "fix_recipe": "Guard the addition of $ENV{QNX_TARGET}/usr/include to the ASIO search hints with a CMAKE_SYSTEM_NAME STREQUAL \"QNX\" condition in the Findasio.cmake module."
+      },
+      "provider_errors": [
+        "nvidia:z-ai/glm-5.3-flash: The read operation timed out",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b: The read operation timed out",
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out"
+      ],
+      "accepted": false
+    }
+  ],
+  "blocked_reason": "blocked: 2 consecutive LLM proposals failed to reduce errors and were reverted; stopping before the fixer burns more attempts"
+}

@@ -1,0 +1,61 @@
+{
+  "final_rc": 0,
+  "iterations": [
+    {
+      "n": 1,
+      "rc": 1,
+      "seconds": 2.9,
+      "errors": 2,
+      "rules": [
+        "qnx-posix-xopen-conflict"
+      ],
+      "edits": [
+        {
+          "rule": "llm:nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "file": "CMakeLists.txt",
+          "what": "LLM-proposed edit"
+        }
+      ],
+      "unresolved": [
+        "#error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE",
+        "'_SC_NPROCESSORS_ONLN' undeclared (first use in this function)"
+      ]
+    },
+    {
+      "n": 2,
+      "rc": 0,
+      "seconds": 5.2,
+      "errors": 0,
+      "rules": [],
+      "edits": [],
+      "unresolved": []
+    }
+  ],
+  "diffstat": "1 file changed, 1 insertion(+), 1 deletion(-)",
+  "edits": [],
+  "llm": [
+    {
+      "model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "diagnosis": "The CMakeLists.txt unconditionally defines -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=500 for all UNIX platforms except Apple and BSDs, which includes QNX. QNX Neutrino's <sys/platform.h> rejects this combination with #error, and the strict feature-test macros also hide POSIX symbols such as _SC_NPROCESSORS_ONLN in source/posix/system_info.c. Both errors share the same root cause: QNX is not excluded from the POSIX/XOPEN feature-test defines.",
+      "edits": [
+        {
+          "file": "CMakeLists.txt",
+          "find": "if (UNIX AND NOT APPLE AND NOT ${CMAKE_SYSTEM_NAME} MATCHES FreeBSD|OpenBSD)\n    #this only gets applied to aws-c-common (not its consumers).\n    target_compile_definitions(${PROJECT_NAME} PRIVATE -D_",
+          "replace": "if (UNIX AND NOT APPLE AND NOT ${CMAKE_SYSTEM_NAME} MATCHES FreeBSD|OpenBSD AND NOT ${CMAKE_SYSTEM_NAME} STREQUAL \"QNX\")\n    #this only gets applied to aws-c-common (not its consumers).\n    target_compile_definitions(${PROJECT_NAME} PRIVATE -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=500)\nendif()"
+        }
+      ],
+      "rule": {
+        "id": "qnx-posix-source-conflict",
+        "regex": "POSIX_C_SOURCE is unsuported with XOPEN_SOURCE|_SC_NPROCESSORS_ONLN.*undeclared",
+        "explanation": "QNX Neutrino's sys/platform.h emits #error when _POSIX_C_SOURCE and _XOPEN_SOURCE are defined together, and strict feature-test macros hide POSIX symbols like _SC_NPROCESSORS_ONLN unless QNX's default feature-test state (_QNX_SOURCE) is in effect.",
+        "fix_recipe": "Exclude QNX from the -D_POSIX_C_SOURCE/-D_XOPEN_SOURCE compile definition in CMakeLists.txt (guard with CMAKE_SYSTEM_NAME STREQUAL \"QNX\"), placed after project() and never inside it. This lets QNX headers use their default feature-test macros, restoring visibility of sysconf/_SC_NPROCESSORS_ONLN while leaving Linux behavior unchanged."
+      },
+      "provider_errors": [
+        "nvidia:z-ai/glm-5.3-flash: The read operation timed out",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b: The read operation timed out"
+      ],
+      "accepted": true
+    }
+  ],
+  "blocked_reason": null
+}

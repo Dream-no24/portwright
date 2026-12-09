@@ -1,0 +1,91 @@
+182:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check_error.c.o 
+186:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+193:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+200:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check.c.o 
+204:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+211:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+218:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check_list.c.o 
+222:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+229:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+236:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check_log.c.o 
+240:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+247:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+254:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check_msg.c.o 
+258:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+265:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+272:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check_pack.c.o 
+276:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+283:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+290:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check_print.c.o 
+294:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+301:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+308:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check_run.c.o 
+312:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+319:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+326:FAILED: [code=1] src/CMakeFiles/checkShared.dir/check_str.c.o 
+330:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+337:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+344:FAILED: [code=1] src/CMakeFiles/checkShared.dir/__/lib/fpclassify.c.o 
+348:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+355:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+362:FAILED: [code=1] src/CMakeFiles/checkShared.dir/__/lib/clock_gettime.c.o 
+366:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+373:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+380:FAILED: [code=1] src/CMakeFiles/checkShared.dir/__/lib/timer_create.c.o 
+384:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+391:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+398:FAILED: [code=1] src/CMakeFiles/checkShared.dir/__/lib/timer_delete.c.o 
+402:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+409:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+416:FAILED: [code=1] src/CMakeFiles/checkShared.dir/__/lib/timer_settime.c.o 
+420:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+427:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+433:/home/runner/work/check-llm-auto/lib/timer_settime.c:23:5: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+440:FAILED: [code=1] lib/CMakeFiles/compat.dir/libcompat.c.o 
+444:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+451:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+458:FAILED: [code=1] lib/CMakeFiles/compat.dir/fpclassify.c.o 
+462:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+469:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+476:FAILED: [code=1] lib/CMakeFiles/compat.dir/clock_gettime.c.o 
+480:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+487:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+494:FAILED: [code=1] lib/CMakeFiles/compat.dir/timer_create.c.o 
+498:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+505:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+512:FAILED: [code=1] lib/CMakeFiles/compat.dir/timer_delete.c.o 
+516:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+523:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+530:FAILED: [code=1] lib/CMakeFiles/compat.dir/timer_settime.c.o 
+534:/home/runner/work/check-llm-auto/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+541:/home/runner/work/check-llm-auto/lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+547:/home/runner/work/check-llm-auto/lib/timer_settime.c:23:5: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+554:FAILED: [code=1] src/CMakeFiles/check.dir/check_error.c.o 
+558:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+565:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+572:FAILED: [code=1] src/CMakeFiles/check.dir/check.c.o 
+576:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+583:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+590:FAILED: [code=1] src/CMakeFiles/check.dir/check_list.c.o 
+594:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+601:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+608:FAILED: [code=1] src/CMakeFiles/check.dir/check_log.c.o 
+612:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+619:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+626:FAILED: [code=1] src/CMakeFiles/check.dir/check_msg.c.o 
+630:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+637:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+644:FAILED: [code=1] src/CMakeFiles/check.dir/check_pack.c.o 
+648:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+655:/home/runner/work/check-llm-auto/src/../lib/libcompat.h:270:16: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+--- last 10 lines ---
+/home/runner/qnx800/target/qnx/usr/include/time.h:171:12: note: previous declaration of 'timer_settime' with type 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+  171 | extern int timer_settime(timer_t __timerid, int __flags, const struct itimerspec *__value, struct itimerspec *__ovalue);
+      |            ^~~~~~~~~~~~~
+/home/runner/work/check-llm-auto/lib/timer_settime.c:23:5: error: conflicting types for 'timer_settime'; have 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+   23 | int timer_settime(timer_t timerid CK_ATTRIBUTE_UNUSED,
+      |     ^~~~~~~~~~~~~
+/home/runner/qnx800/target/qnx/usr/include/time.h:171:12: note: previous declaration of 'timer_settime' with type 'int(timer_t,  int,  const struct itimerspec *, struct itimerspec *)' {aka 'int(int,  int,  const struct itimerspec *, struct itimerspec *)'}
+  171 | extern int timer_settime(timer_t __timerid, int __flags, const struct itimerspec *__value, struct itimerspec *__ovalue);
+      |            ^~~~~~~~~~~~~
+ninja: build stopped: cannot make progress due to previous errors.
