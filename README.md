@@ -20,8 +20,11 @@ How it works:
 
 portwright cross-builds an unmodified upstream checkout with QNX SDP 8.0, reads the compiler output, maps every
 error to a documented Linux→QNX difference, patches, rebuilds, and finally boots QNX 8.0 in QEMU to run the
-project's test suite. When no rule fits, a large language model (any OpenAI-compatible endpoint) proposes a fix;
-the fix is kept only if the next QNX build gets better, and accepted fixes become new rules.
+project's test suite. Failures are classified first (external dependency / platform refusal / in-tree code), and
+CMake logic reached through include() sub-files joins the LLM context. When no rule fits, a large language model
+(any OpenAI-compatible endpoint) proposes a fix; the fix is kept only if the next QNX build gets better, rejected
+proposals are reverted and recorded so the next attempt sees that history, and the loop stops after two
+consecutive unproductive proposals. Accepted fixes become new rules.
 
 Demo video (about 2 minutes): https://youtu.be/XhD30UfW4FY
 
@@ -31,7 +34,7 @@ and the QNX open-source ecosystem grows one hand-made port at a time.
 - Evaluation against 15 by-hand ports: [docs/EVAL_QNX_PORTS.md](docs/EVAL_QNX_PORTS.md) (7 of 15 build with rules only, build-only measurement).
 - Round 3 (failure classes, free-model assist, fresh held-out set, effort baseline): [docs/EVAL_ROUND3.md](docs/EVAL_ROUND3.md)
 - Native IPC demo: [examples/ipc-cjson](examples/ipc-cjson) (cJSON ported by portwright + QNX MsgSend/MsgReceive, run on QNX 8.0 in QEMU, log in logs/ipc-demo).
-- Rule evidence: [docs/RULES_STATUS.md](docs/RULES_STATUS.md) (14 of 22 rules confirmed on the SDP or target, 3 more by official docs or a real port, 5 only documented alternatives).
+- Rule evidence: [docs/RULES_STATUS.md](docs/RULES_STATUS.md) (20 of the original 22 rules confirmed on the SDP or the QNX 8.0 target: 19 by builds and probes plus MAP_ANON, 2 partly confirmed. `rules/qnx80.yaml` now holds 30 rules, 16 `verified: true` and 14 `verified: false` in YAML; 6 of them are not yet listed in RULES_STATUS.md: `qnx-sys-errno-h`, `qnx-termios-crtscts` (both verified true) and the newest unverified `qnx-freebsd-netif-guard`, `qnx-posix-xopen-conflict`, `qnx-posix-timer-redef`, `qnx-tcpctl-keepcnt`).
 
 ## Results (QNX SDP 8.0.0 build 141, x86_64, QEMU)
 
@@ -90,7 +93,8 @@ SDP 8.0 install or on target. LLM-learned rules go to `rules/learned.yaml` as `v
 4. Build the QEMU test image: `bash scripts/make-vm.sh`
 5. Port something: `bash scripts/autoport.sh spdlog https://github.com/gabime/spdlog.git v1.x "-DSPDLOG_BUILD_TESTS=ON" "tests/spdlog-utests"`
 6. Optional LLM fallback: set `GEMINI_API_KEY` and/or `GROQ_API_KEY` (free tiers) as Codespaces secrets;
-   choose models with `PORTWRIGHT_LLM=gemini,groq` or point `PORTWRIGHT_LLM=custom` at any OpenAI-compatible URL.
+   choose models with `PORTWRIGHT_LLM=gemini,groq`, point `PORTWRIGHT_LLM=custom` at any OpenAI-compatible URL,
+   or unset `PORTWRIGHT_LLM` to use the default free chain (nvidia, openrouter, gemini, groq, kilo, gemini-lite).
 
 Build/run facts: QNX 8.0.0 (SDP 8.0 build 141), target x86_64 under QEMU 8.2 (`-cpu max`, TCG, no KVM),
 toolchain qcc/q++ `-Vgcc_ntox86_64` (GCC front end, LLVM libc++). aarch64le cross-build also verified for cpptrace.
@@ -100,7 +104,8 @@ toolchain qcc/q++ `-Vgcc_ntox86_64` (GCC front end, LLVM libc++). aarch64le cros
 | Path | What |
 |---|---|
 | `src/portwright/autoport.py` | build → classify → patch loop, static hazard scan, reports |
-| `src/portwright/llmfix.py` | model-agnostic LLM fallback with build-gated acceptance |
+| `src/portwright/envcheck.py` | separates environment/dependency failures from code-port failures |
+| `src/portwright/llmfix.py` | model-agnostic LLM fallback with build-gated acceptance and CMake include() context collection |
 | `rules/qnx80.yaml` | Linux→QNX 8.0 differences with regexes, fix recipes and QNX doc links |
 | `scripts/qemu-run.py` | boots QNX 8.0 headless, runs commands on the serial console, per-command timeouts |
 | `targets/ports/*` | patches, status and upstream PR drafts per library |

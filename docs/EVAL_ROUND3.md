@@ -39,3 +39,14 @@ qnx-ports engineers' own ports of the 15 evaluated projects (same upstream tag, 
 
 ## Honest limits
 Build success is not port success: tests were not run in this evaluation. The 13-project denominator is our own classification, shown in section 1 so that it can be challenged. Round-2 11 projects were used to write rules, so only sections 3 and the round-2 held-out four are unseen data.
+
+
+## 5. Engine updates after this round (2026-12-09)
+
+The failure classes in section 1 drove five engine changes, all visible in `src/portwright/` and `scripts/autoport.sh`:
+
+- build logs are preserved in full: no `grep -iE 'error'` truncation during configure, no `sort | uniq -c` aggregation or `rm -f` of raw logs afterwards (`scripts/autoport.sh`)
+- Ninja FAILED blocks keep up to 60 raw lines and attach the block context to parsed errors inside them (`src/portwright/diagnostics.py`)
+- CMake sub-files reached through `include()`/`find_package()` join the LLM context, ordered by diagnostics-keyword hits with a cap of 8 files (`src/portwright/llmfix.py`)
+- failures are classified external-dependency / platform-support / code-port; NOTFOUND variables stay fixable in-tree, absent external dependencies stop the loop early, vendored headers in `third_party`-style directories are detected (`src/portwright/envcheck.py`)
+- LLM proposals that do not reduce errors are reverted and recorded; the next attempt receives that history and the loop stops after two consecutive unproductive proposals (`src/portwright/autoport.py`)

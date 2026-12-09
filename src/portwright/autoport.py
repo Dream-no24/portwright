@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from portwright.diagnostics import Diagnostic, parse_diagnostics
+from portwright.envcheck import CATEGORY_EXTERNAL, classify_failure
 from portwright.rules import RuleKnowledgeBase
 from portwright import llmfix as llm
 
@@ -422,6 +423,15 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
     pending: dict | None = None
     prev_errors: int | None = None
     history: list[str] = []
+    blocked_reason: str | None = None
+    # Count LLM proposals that were tried and judged non-productive (reverted),
+    # NOT consecutive same-signature rebuilds: a failed proposal's judge+revert
+    # cycle always rebuilds with identical diagnostics, so a signature counter
+    # fired right after the first failure and blocked the history-informed 2nd
+    # retry before it could run. An accepted (error-reducing) proposal resets
+    # the counter, so only *consecutive* unproductive attempts trip the blocker
+    # message below.
+    unproductive_llm_attempts = 0
     for n in range(1, max_iter + 1):
         rc, text, secs = run_build(build, src, out / f"build-{n}.log")
         diags = _collect_diagnostics(src, rc, text)
@@ -433,6 +443,7 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
             pending["accepted"] = ok
             if not ok:
                 llm.revert(pending)
+                unproductive_llm_attempts += 1
                 edited_files = ", ".join(e.get("file", "") for e in pending.get("edits", []))
                 outcome = f"rc={rc}, errors={len(diags)}"
                 if diags:
@@ -441,11 +452,12 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
                     f"- {pending['model']} [edited: {edited_files or 'none'} -> {outcome}]: "
                     f"{pending.get('diagnosis','')[:160]}"
                 )
+            else:
+                unproductive_llm_attempts = 0
             llm_records.append({k: v for k, v in pending.items() if k != "backups"})
             pending = None
             if not ok:
                 its.append(it)
-                prev_errors = prev_errors
                 continue
         prev_errors = len(diags)
         before = len(pt.edits)
@@ -467,6 +479,22 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
         it.edits = [e.__dict__ for e in pt.edits[before:]]
         if len(pt.edits) == before and rc != 0:
             it.unresolved = sorted({d.message for d in diags})[:20]
+            verdict = classify_failure(diags, src)
+            if verdict.category == CATEGORY_EXTERNAL and verdict.blocked:
+                blocked_reason = (
+                    "blocked: external third-party dependency missing from the build environment"
+                    + (f" ({', '.join(verdict.missing)})" if verdict.missing else "")
+                    + " and not vendored in the source tree; source edits cannot fix it"
+                )
+                its.append(it)
+                break
+            if unproductive_llm_attempts >= 2:
+                blocked_reason = (
+                    f"blocked: {unproductive_llm_attempts} consecutive LLM proposals failed to reduce"
+                    " errors and were reverted; stopping before the fixer burns more attempts"
+                )
+                its.append(it)
+                break
             if os.environ.get("PORTWRIGHT_LLM", "") != "off":
                 llm_diags = list(dict.fromkeys([*rep.unmatched, *diags]))
                 rec = llm.propose_and_apply(src, llm_diags, history)
@@ -495,9 +523,12 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
     (out / "0001-portwright-auto.patch").write_text(patch)
     stat = subprocess.run(["git", "diff", "--shortstat"], cwd=src, stdout=subprocess.PIPE, text=True).stdout.strip()
     result = {"final_rc": its[-1].rc if its else None, "iterations": [i.__dict__ for i in its], "diffstat": stat,
-              "edits": [e.__dict__ for e in pt.edits], "llm": llm_records}
+              "edits": [e.__dict__ for e in pt.edits], "llm": llm_records, "blocked_reason": blocked_reason}
     (out / "autoport.json").write_text(json.dumps(result, indent=2))
-    lines = ["# portwright autoport report", "", f"- final build rc: {result['final_rc']}", f"- patch: {stat}", "",
+    lines = ["# portwright autoport report", "", f"- final build rc: {result['final_rc']}", f"- patch: {stat}"]
+    if blocked_reason:
+        lines += [f"- blocked: {blocked_reason}"]
+    lines += ["",
              "| iter | build rc | errors | rules matched | edits |", "|---|---|---|---|---|"]
     for i in its:
         lines.append(f"| {i.n} | {i.rc} | {i.errors} | {', '.join(i.rules) or '-'} | {len(i.edits)} |")

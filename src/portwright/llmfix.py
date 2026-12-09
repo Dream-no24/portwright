@@ -28,6 +28,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from portwright import envcheck
+
 DEFAULT_CHAIN = "nvidia,openrouter,gemini,groq,kilo,gemini-lite"
 
 PRESETS = {
@@ -111,6 +113,12 @@ SYSTEM = (
     "/proc/self/maps does not exist (use /proc/self/pmap CSV); strict -std modes hide POSIX unless _QNX_SOURCE is defined; "
     "<unwind.h> needs _GNU_SOURCE. Make the smallest change that compiles on QNX and keeps Linux behaviour unchanged: "
     "guard QNX code with `#if defined(__QNX__)` (or CMAKE_SYSTEM_NAME STREQUAL \"QNX\" in CMake). "
+    "Separate environment failures from porting failures: if a find_package/find_path/find_library step or a Find<Dep>.cmake "
+    "module fails because an external third-party dependency is not installed (and not vendored in the tree), do NOT port the "
+    "dependency and do NOT keep editing its Find-module hints; instead disable the dependent feature behind its existing CMake "
+    "option for QNX, or vendor the dependency, or report the port as blocked. If the project's own platform switch refuses the "
+    "platform (e.g. a FATAL_ERROR in its platform dispatch), add a guarded branch for the QNX system instead of hunting for a "
+    "missing dependency. "
     "Answer with JSON only."
 )
 
@@ -282,7 +290,7 @@ def _cmake_excerpt(path: Path, keywords: list[str], head_lines: int = 200) -> st
     return _format_line_windows(lines, centers[1:], radius=15, include_head=head_lines)
 
 
-def _context(root: Path, diags, max_files: int = 5, radius: int = 38) -> str:
+def _context(root: Path, diags, max_files: int = 5, radius: int = 38) -> tuple[str, set[Path]]:
     root_res = root.resolve()
     by_file: dict[Path, list] = {}
     unlocated = []
@@ -322,7 +330,7 @@ def _context(root: Path, diags, max_files: int = 5, radius: int = 38) -> str:
                     ul_lines.append(raw_tail)
         parts.append("### Unlocated / External Diagnostics\n" + "\n".join(ul_lines))
 
-    # Include files explicitly mentioned inside error messages/raw output (e.g. libcompat.h, Findasio.cmake)
+    # Include files explicitly mentioned inside error messages/raw output (e.g. libcompat.h, cmake/Find<Dep>.cmake)
     mentioned_added = 0
     for d in diags:
         blob = f"{d.message or ''}\n{d.raw or ''}"
@@ -340,7 +348,121 @@ def _context(root: Path, diags, max_files: int = 5, radius: int = 38) -> str:
             snippet = _format_line_windows(lines, [ln], radius=radius, include_head=30 if len(lines) > 40 else 0)
             parts.append(f"### {rel} (mentioned in diagnostics)\n```\n{snippet}\n```")
 
-    return "\n\n".join(parts)
+    return "\n\n".join(parts), included_paths
+
+
+_CMAKE_INCLUDE_RE = re.compile(r"^\s*include\s*\(\s*([^\s)]+)", re.M | re.I)
+_CMAKE_FIND_PACKAGE_RE = re.compile(r"^\s*find_package\s*\(\s*([A-Za-z][\w-]*)", re.M | re.I)
+
+
+def _resolve_cmake_ref(root: Path, ref: str, module_dirs: set[str]) -> list[Path]:
+    """Resolve one CMake include()/find_package() reference to real files.
+
+    References may contain variables that cannot be evaluated statically, so
+    matching falls back to the file basename inside the project tree.
+    """
+    root_res = root.resolve()
+    base = ref.strip().strip('"\'')
+    if not base:
+        return []
+    name = base.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1]
+    if not name or "$<" in base:
+        return []
+    candidates = [name]
+    if not name.endswith(".cmake"):
+        candidates.append(f"{name}.cmake")
+    found: list[Path] = []
+    seen_names = set(candidates)
+    for dirpath, dirnames, filenames in os.walk(root_res):
+        dirnames[:] = sorted(d for d in dirnames if d not in _SKIP_DIRS)
+        for fn in filenames:
+            if fn in seen_names and fn.endswith(".cmake"):
+                p = Path(dirpath) / fn
+                found.append(p)
+    if not found and not name.endswith(".cmake"):
+        for md in module_dirs:
+            for cand in (md / f"Find{name}.cmake", root / "cmake" / f"Find{name}.cmake"):
+                try:
+                    cand = cand.resolve()
+                    cand.relative_to(root_res)
+                except (ValueError, OSError):
+                    continue
+                if cand.is_file():
+                    found.append(cand)
+    return found[:2]
+
+
+# Upper bound on collected sub-CMake files. Real include()-split projects chain
+# many includes (g3log 2.6's CMakeLists.txt alone pulls in 7 .cmake files, with
+# the load-bearing Build.cmake as the 4th include), so the cap must cover the
+# whole reachable list, not just the first few.
+_MAX_CMAKE_REFS = 8
+
+
+def _cmake_referenced_files(
+    root: Path, start_paths: set[Path], keywords: list[str] | None = None, depth: int = 2
+) -> list[Path]:
+    """Collect sub-CMake files reachable via include()/find_package(), best-first.
+
+    include()-split projects hide their configure-time logic (options,
+    find_library calls) in sub-CMake files; a top-level-only context misses
+    them entirely. Files whose text matches the diagnostics keywords are
+    ordered first (BFS order as the tiebreaker) so the cap never drops the
+    file that actually holds the fix.
+    """
+    root_res = root.resolve()
+    module_dirs: set[str] = set()
+    for sp in list(start_paths)[:6]:
+        try:
+            text = sp.read_text(errors="replace")
+        except OSError:
+            continue
+        for m in re.finditer(r"set\s*\(\s*CMAKE_MODULE_PATH([^\))]*)\)", text, re.I):
+            for tok in re.findall(r"[\w.${}/-]+", m.group(1)):
+                if "${" in tok or tok.startswith(("'", '"')):
+                    continue
+                cand = (sp.parent / tok).resolve()
+                try:
+                    cand.relative_to(root_res)
+                except (ValueError, OSError):
+                    continue
+                if cand.is_dir():
+                    module_dirs.add(cand)
+
+    visited: list[Path] = []
+    seen: set[Path] = set(start_paths)
+    frontier = [p for p in start_paths if p.suffix in (".txt", ".cmake") and p.is_file()]
+    for _ in range(depth):
+        nxt: list[Path] = []
+        for sp in frontier:
+            try:
+                text = sp.read_text(errors="replace")
+            except OSError:
+                continue
+            refs: list[str] = [m.group(1) for m in _CMAKE_INCLUDE_RE.finditer(text)]
+            refs += [f"Find{m.group(1)}.cmake" for m in _CMAKE_FIND_PACKAGE_RE.finditer(text)]
+            for ref in refs:
+                for rp in _resolve_cmake_ref(root, ref, module_dirs):
+                    if rp in seen:
+                        continue
+                    seen.add(rp)
+                    visited.append(rp)
+                    nxt.append(rp)
+        frontier = nxt
+        if not frontier:
+            break
+    if keywords and visited:
+        kw_lower = [k.lower() for k in keywords if k]
+        if kw_lower:
+            def _kw_hits(p: Path) -> int:
+                try:
+                    text = p.read_text(errors="replace").lower()
+                except OSError:
+                    return 0
+                return sum(text.count(k) for k in kw_lower)
+            order = {p: i for i, p in enumerate(visited)}
+            visited.sort(key=lambda p: (-_kw_hits(p), order[p]))
+    return visited[:_MAX_CMAKE_REFS]
 
 
 def _parse(text: str) -> dict:
@@ -376,7 +498,9 @@ def _configure_log_excerpt(root: Path) -> str:
     return "\n".join(lines[lo:hi][:50])
 
 
-def _append_build_context(root: Path, diags, ctx: str, nfiles: int, link_only: bool) -> str:
+def _append_build_context(
+    root: Path, diags, ctx: str, nfiles: int, link_only: bool, already_included: set[Path] | None = None
+) -> str:
     keywords = _extract_keywords(diags)
     has_build_diag = any(d.tool in ("cmake", "ninja", "linker", "make", "configure", "build") for d in diags)
     has_external_diag = any(_resolve_in_root(root, d.file or "") is None for d in diags)
@@ -412,6 +536,22 @@ def _append_build_context(root: Path, diags, ctx: str, nfiles: int, link_only: b
         if cfg_excerpt:
             ctx += f"\n\n### build-configure.log (around errors)\n```\n{cfg_excerpt}\n```"
 
+    cmake_start = {root / bf for bf in ("CMakeLists.txt", "meson.build", "configure.ac", "Makefile") if (root / bf).exists()}
+    cmake_start |= (already_included or set())
+    already_included = set(already_included or set())
+    for rp in _cmake_referenced_files(root, cmake_start, keywords=keywords):
+        if rp in already_included:
+            continue
+        already_included.add(rp)
+        rel = rp.relative_to(root.resolve())
+        lines = rp.read_text(errors="replace").split("\n")
+        kw_lower = [k.lower() for k in keywords]
+        kw_centers = [i + 1 for i, ln in enumerate(lines) if any(k in ln.lower() for k in kw_lower)] if keywords else []
+        if not kw_centers:
+            kw_centers = [1]
+        snippet = _format_line_windows(lines, kw_centers[:3], radius=18, include_head=20 if len(lines) > 30 else 0)
+        ctx += f"\n\n### {rel} (referenced via include()/find_package())\n```\n{snippet}\n```"
+
     if nfiles >= 3 or link_only or has_external_diag:
         ctx += (
             f"\n\nNOTE: {len(diags)} errors across {nfiles} in-tree file(s) may share a root cause. "
@@ -438,14 +578,21 @@ def _build_chain() -> list[str]:
 def propose_and_apply(root: Path, diags, history: list[str] | None = None) -> dict | None:
     """Ask the provider chain for a fix and apply its edits. Returns a record (with file backups for revert) or None."""
     chain = _build_chain()
-    ctx = _context(root, diags)
+    ctx, included = _context(root, diags)
     nfiles = len({p for d in diags if d.file and (p := _resolve_in_root(root, d.file)) is not None})
     link_only = not ctx
     if link_only:
         ctx = "### Linker / Build errors (no source location)\n" + "\n".join(sorted({d.message for d in diags})[:20])
-    ctx = _append_build_context(root, diags, ctx, nfiles, link_only)
+    ctx = _append_build_context(root, diags, ctx, nfiles, link_only, included)
 
     user = f"Unresolved QNX 8.0 build errors and the surrounding code:\n\n{ctx}\n\n"
+    verdict = envcheck.classify_failure(diags, root)
+    verdict_hint = verdict.hint()
+    if verdict_hint:
+        classification = f"Failure classification: {verdict.category}"
+        if verdict.missing:
+            classification += f" (suspected missing: {', '.join(verdict.missing)})"
+        user += f"{classification}. {verdict_hint}\n\n"
     if history:
         user += "Earlier attempts that did NOT reduce the errors (do not repeat them):\n" + "\n".join(history) + "\n\n"
     user += FORMAT

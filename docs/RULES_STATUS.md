@@ -2,6 +2,8 @@
 
 Of the 22 rules in the original rule file, 19 are now confirmed on the QNX SDP 8.0 itself (14 earlier, 5 more by the probe of 2026-12-05: epoll, SO_PEERCRED, libdl/libpthread, pthread_setname_np, feature-test macros), 1 more (MAP_ANON) is confirmed on the SDP header as well, 2 are partly confirmed (`__progname`, probe macros observed only in a real port). Two further rules were added on 2026-12-05 after the first evaluation round (`qnx-link-libm`, `qnx-sys-syslog-h`; the second one is confirmed on the SDP: `sys/syslog.h` is absent, `syslog.h` exists; the first rests on the libuv and jansson builds). The status text in each row is what the evidence shows; nothing is counted as confirmed without a file, a header line or a build.
 
+Six further rules sit in `rules/qnx80.yaml` and are not yet listed above: `qnx-sys-errno-h` and `qnx-termios-crtscts` (both with on-SDP evidence, marked `verified: true` in the YAML) plus the four newest unverified ones (`qnx-freebsd-netif-guard`, `qnx-posix-xopen-conflict`, `qnx-posix-timer-redef`, `qnx-tcpctl-keepcnt`, marked `verified: false`). In total `rules/qnx80.yaml` holds 30 rules: 16 with `verified: true` and 14 with `verified: false` in YAML.
+
 | Rule | Category | Status | Evidence |
 | --- | --- | --- | --- |
 | `qnx-missing-lsocket` | linker | Confirmed on the SDP or the QNX 8.0 target | checked against SDP 8.0 files |

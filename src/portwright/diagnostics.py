@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import Any
 
 # GCC / qcc / q++ standard diagnostic line:
@@ -124,6 +124,10 @@ def parse_diagnostics(log_text: str, include_notes: bool = False) -> list[Diagno
         nonlocal active_failed
         if active_failed is not None and diag.severity in ("error", "fatal"):
             active_failed["had_error"] = True
+            block_raw = "\n".join(active_failed["raw_lines"]).strip()
+            if block_raw and block_raw != (diag.raw or "").strip():
+                joined = f"{block_raw}\n{diag.raw}".strip()[-4000:]
+                diag = replace(diag, raw=joined)
         key = (
             diag.severity,
             diag.file,
@@ -434,7 +438,7 @@ def parse_diagnostics(log_text: str, include_notes: bool = False) -> list[Diagno
             idx += 1
             continue
 
-        if active_failed is not None and len(active_failed["raw_lines"]) < 8:
+        if active_failed is not None and len(active_failed["raw_lines"]) < 60:
             active_failed["raw_lines"].append(stripped)
 
         idx += 1

@@ -152,6 +152,53 @@ ninja: build stopped: cannot make progress due to previous errors.
     assert "struct itimerspec" in errors[0].message
 
 
+def test_parse_ninja_failed_preserves_unparsed_body_in_raw() -> None:
+    log = """
+[40/96] Building CXX object c++/src/kj/CMakeFiles/kj.dir/async-io-unix.c++.o
+FAILED: [code=1] c++/src/kj/CMakeFiles/kj.dir/async-io-unix.c++.o
+: && /opt/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar qc c++/src/kj/libkj.a
+cc: warning - lang-c++ is deprecated
+custom-frontend: fatal: cannot open source file "sys/eventfd.h"
+line A of unparsed output
+line B of unparsed output
+line C of unparsed output
+ninja: build stopped: cannot make progress due to previous errors.
+"""
+    diags = parse_diagnostics(log)
+    errors = [d for d in diags if d.severity in ("error", "fatal")]
+    assert len(errors) == 1
+    assert errors[0].tool == "ninja"
+    assert "custom-frontend: fatal:" in errors[0].raw
+    assert "line C of unparsed output" in errors[0].raw
+
+
+def test_parse_ninja_failed_attaches_block_context_to_compiler_error_raw() -> None:
+    log = """
+[10/20] Building C object lib/CMakeFiles/compat.dir/timer_settime.c.o
+FAILED: [code=1] lib/CMakeFiles/compat.dir/timer_settime.c.o
+: && /opt/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar qc lib/libcompat.a
+/work/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+ninja: build stopped: cannot make progress due to previous errors.
+"""
+    diags = parse_diagnostics(log)
+    errors = [d for d in diags if d.severity in ("error", "fatal")]
+    assert len(errors) == 1
+    assert errors[0].tool == "compiler"
+    assert "FAILED: [code=1] lib/CMakeFiles/compat.dir/timer_settime.c.o" in errors[0].raw
+    assert "ntox86_64-ar qc" in errors[0].raw
+
+
+def test_parse_ninja_failed_raw_capped_at_60_lines() -> None:
+    body_lines = [f"unparsed output line {i}" for i in range(1, 71)]
+    log = "FAILED: [code=1] target.o\n" + "\n".join(body_lines)
+    diags = parse_diagnostics(log)
+    errors = [d for d in diags if d.severity in ("error", "fatal")]
+    assert len(errors) == 1
+    assert errors[0].tool == "ninja"
+    assert len(errors[0].raw.splitlines()) == 60
+    assert "unparsed output line 70" not in errors[0].raw
+
+
 def test_parse_cmake_call_stack_and_libwebsockets_errors() -> None:
     log = """
 CMake Error at cmake/Findasio.cmake:9 (message):

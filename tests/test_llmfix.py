@@ -231,6 +231,338 @@ def test_context_includes_cmake_beyond_80_lines_mentioned_files_and_configure_lo
     assert "EXECINFO_LIBRARY" in prompt
 
 
+def test_context_includes_cmake_included_subfiles_without_keyword_match(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.5)\nproject(demo CXX)\n"
+        "include(${demo_SOURCE_DIR}/Options.cmake)\n"
+        "include(${demo_SOURCE_DIR}/Build.cmake)\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Options.cmake").write_text(
+        "option(USE_DYNAMIC_LOGGING_LEVELS \"dynamic levels\" OFF)\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Build.cmake").write_text(
+        "find_library(EXECINFO_LIBRARY execinfo)\n"
+        "if(NOT EXECINFO_LIBRARY)\n  message(FATAL_ERROR \"execinfo missing\")\nendif()\n",
+        encoding="utf-8",
+    )
+
+    captured_prompts: list[str] = []
+
+    def fake_urlopen(req, timeout: int = 120):  # noqa: ANN001
+        body = json.loads(req.data.decode("utf-8"))
+        captured_prompts.append(body["messages"][1]["content"])
+        return _chat_response({"diagnosis": "none", "edits": []})
+
+    monkeypatch.setenv("PORTWRIGHT_LLM", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-dummy")
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    diags = [
+        Diagnostic(
+            severity="error",
+            message="The following variables are used in this project, but they are set to NOTFOUND.",
+            tool="cmake",
+            raw="EXECINFO_LIBRARY (ADVANCED)\n    linked by target \"demo\"",
+        ),
+    ]
+    llmfix.propose_and_apply(tmp_path, diags)
+    assert captured_prompts
+    prompt = captured_prompts[0]
+    assert "Options.cmake" in prompt
+    assert "Build.cmake" in prompt
+    assert "find_library(EXECINFO_LIBRARY execinfo)" in prompt
+
+
+def test_cmake_referenced_files_keeps_fourth_include_and_sorts_by_keywords(tmp_path: Path) -> None:
+    # g3log 2.6 CMakeLists.txt의 실제 include 순서(raw 98/103/116/121행) 재현:
+    # 4번째 include(Build.cmake)가 상한 컷으로 누락됐던 회귀를 잡는다.
+    (tmp_path / "CMakeLists.txt").write_text(
+        "include(${g3log_SOURCE_DIR}/Options.cmake)\n"
+        "include(${g3log_SOURCE_DIR}/iOSBuild.cmake)\n"
+        "include(${g3log_SOURCE_DIR}/GenerateMacroDefinitionsFile.cmake)\n"
+        "include(${g3log_SOURCE_DIR}/Build.cmake)\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Options.cmake").write_text(
+        "option(WITH_TESTS \"unit tests\" ON)\noption(USE_DYNAMIC_LOGGING_LEVELS \"dynamic\" OFF)\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "iOSBuild.cmake").write_text(
+        "if(APPLE)\n  set(CMAKE_OSX_ARCHITECTURES arm64)\nendif()\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "GenerateMacroDefinitionsFile.cmake").write_text(
+        "set(G3LOG_MACROS_FILE macros.h)\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Build.cmake").write_text(
+        "find_library(EXECINFO_LIBRARY execinfo)\n"
+        "if(NOT EXECINFO_LIBRARY)\n  message(FATAL_ERROR \"execinfo missing\")\nendif()\n",
+        encoding="utf-8",
+    )
+
+    start = {tmp_path / "CMakeLists.txt"}
+    collected = llmfix._cmake_referenced_files(tmp_path, start)
+    names = [p.name for p in collected]
+    assert len(collected) >= 4
+    assert names == ["Options.cmake", "iOSBuild.cmake", "GenerateMacroDefinitionsFile.cmake", "Build.cmake"]
+    assert "Options.cmake" in names
+    assert "iOSBuild.cmake" in names
+    assert "GenerateMacroDefinitionsFile.cmake" in names
+    assert "Build.cmake" in names
+
+    ordered = llmfix._cmake_referenced_files(tmp_path, start, keywords=["EXECINFO_LIBRARY"])
+    assert ordered[0].name == "Build.cmake"
+
+
+def test_prompt_includes_dependency_classification_hint(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.16)\nproject(demo CXX)\n", encoding="utf-8"
+    )
+    captured_prompts: list[str] = []
+
+    def fake_urlopen(req, timeout: int = 120):  # noqa: ANN001
+        body = json.loads(req.data.decode("utf-8"))
+        captured_prompts.append(body["messages"][1]["content"])
+        return _chat_response({"diagnosis": "none", "edits": []})
+
+    monkeypatch.setenv("PORTWRIGHT_LLM", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-dummy")
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    diags = [
+        Diagnostic(
+            severity="error",
+            message="Failed to locate ASIO dependency.",
+            file="cmake/Findasio.cmake",
+            line=9,
+            tool="cmake",
+        ),
+    ]
+    llmfix.propose_and_apply(tmp_path, diags)
+    assert captured_prompts
+    prompt = captured_prompts[0]
+    assert "Failure classification: external-dependency" in prompt
+    assert "suspected missing: asio" in prompt
+    assert "blocked" in prompt
+
+
+def test_autoport_blocks_on_missing_external_dependency_without_llm(tmp_path: Path) -> None:
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.16)\nproject(demo C)\n", encoding="utf-8"
+    )
+    fail_cmd = (
+        "printf 'CMake Error at cmake/Findasio.cmake:9 (message):\\n"
+        "  Failed to locate ASIO dependency.\\n"
+        "-- Configuring incomplete, errors occurred!\\n'; exit 1"
+    )
+    result = autoport.autoport(tmp_path, fail_cmd, tmp_path / "out", max_iter=6)
+    assert result["final_rc"] != 0
+    assert result["blocked_reason"] is not None
+    assert "external" in result["blocked_reason"]
+    assert len(result["iterations"]) < 6
+
+
+def test_autoport_lets_llm_edit_included_cmake_on_notfound_variables(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.5)\nproject(demo CXX)\n"
+        "include(${demo_SOURCE_DIR}/Build.cmake)\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Build.cmake").write_text(
+        "find_library(EXECINFO_LIBRARY execinfo)\n",
+        encoding="utf-8",
+    )
+    fail_cmd = (
+        "printf 'CMake Error: The following variables are used in this project, but they are set to NOTFOUND.\\n"
+        "Please set them or make sure they are set and tested correctly in the CMake files:\\n"
+        "EXECINFO_LIBRARY (ADVANCED)\\n"
+        "    linked by target \"demo\"\\n"
+        "-- Configuring incomplete, errors occurred!\\n'; exit 1"
+    )
+    captured_prompts: list[str] = []
+
+    def fake_urlopen(req, timeout: int = 120):  # noqa: ANN001
+        body = json.loads(req.data.decode("utf-8"))
+        captured_prompts.append(body["messages"][1]["content"])
+        return _chat_response(
+            {
+                "diagnosis": "NOTFOUND variable comes from the in-tree detection logic",
+                "edits": [
+                    {
+                        "file": "Build.cmake",
+                        "find": "find_library(EXECINFO_LIBRARY execinfo)",
+                        "replace": "if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n  set(EXECINFO_LIBRARY \"\")\nelse()\n  find_library(EXECINFO_LIBRARY execinfo)\nendif()",
+                    }
+                ],
+            }
+        )
+
+    monkeypatch.setenv("PORTWRIGHT_LLM", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-dummy")
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    result = autoport.autoport(tmp_path, fail_cmd, tmp_path / "out", max_iter=4)
+    assert result["final_rc"] != 0
+    assert not (result["blocked_reason"] or "").startswith("blocked: external third-party dependency")
+    assert len(result["llm"]) >= 1
+    assert any(r.get("edits") for r in result["llm"])
+    assert any("Build.cmake" in p and "find_library(EXECINFO_LIBRARY execinfo)" in p for p in captured_prompts)
+
+
+def test_autoport_stops_after_two_unproductive_llm_attempts(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.16)\nproject(demo C)\n", encoding="utf-8"
+    )
+    fail_cmd = (
+        "printf '/work/src/net.c:31:5: error: FOO_UNSEEN_CONSTANT undeclared here\\n"
+        "ninja: build stopped: cannot make progress due to previous errors.\\n'; exit 1"
+    )
+    monkeypatch.setenv("PORTWRIGHT_LLM", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-dummy")
+
+    llm_calls: list[int] = []
+
+    def fake_urlopen(req, timeout: int = 120):  # noqa: ANN001
+        llm_calls.append(1)
+        return _chat_response(
+            {
+                "diagnosis": "retry the same no-op edit",
+                "edits": [
+                    {
+                        "file": "CMakeLists.txt",
+                        "find": "project(demo C)",
+                        "replace": "project(demo C)\n# noop",
+                    }
+                ],
+            }
+        )
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    result = autoport.autoport(tmp_path, fail_cmd, tmp_path / "out", max_iter=6)
+    assert result["final_rc"] != 0
+    assert len(result["iterations"]) == 5
+    assert len(llm_calls) == 2
+    assert len(result["llm"]) == 2
+    assert all(r.get("accepted") is False for r in result["llm"])
+    assert result["blocked_reason"] is not None
+    assert "reverted" in result["blocked_reason"]
+
+
+def test_autoport_second_llm_retry_receives_history_after_failed_first(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.16)\nproject(demo C)\n", encoding="utf-8"
+    )
+    fail_cmd = (
+        "printf '/work/src/net.c:31:5: error: FOO_UNSEEN_CONSTANT undeclared here\\n"
+        "ninja: build stopped: cannot make progress due to previous errors.\\n'; exit 1"
+    )
+    calls: list[int] = []
+    histories: list[list[str]] = []
+    original_cmake = "cmake_minimum_required(VERSION 3.16)\nproject(demo C)\n"
+
+    def fake_propose(root: Path, diags, history=None):  # noqa: ANN001
+        calls.append(1)
+        histories.append(list(history or []))
+        return {
+            "model": "fake:noop",
+            "diagnosis": "no-op proposal that never helps",
+            "edits": [
+                {"file": "CMakeLists.txt", "find": "project(demo C)", "replace": "project(demo C)\n# noop"}
+            ],
+            "backups": {str(root / "CMakeLists.txt"): original_cmake},
+            "provider_errors": [],
+        }
+
+    monkeypatch.setattr("portwright.autoport.llm.propose_and_apply", fake_propose)
+
+    result = autoport.autoport(tmp_path, fail_cmd, tmp_path / "out", max_iter=6)
+    llm_call_count = len(calls)
+    saw_history = any(len(h) >= 1 for h in histories)
+    assert llm_call_count >= 2
+    assert saw_history is True
+    assert not histories[0]
+    assert len(histories[1]) >= 1
+    assert "fake:noop" in histories[1][0]
+    assert result["blocked_reason"] is not None
+    assert len(result["llm"]) == 2
+    assert all(r.get("accepted") is False for r in result["llm"])
+
+
+def test_autoport_resets_unproductive_counter_on_accepted_proposal(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # 실패(1) -> 성공(2, 오류 감소로 수락) -> 실패(3) -> 실패(4) 시나리오:
+    # 수락 직후 카운터가 0으로 리셋되지 않으면 3번째 호출 뒤(비연속 실패 2건)에 즉시 중단한다.
+    # 리셋이 있으면 4번째 시도까지 진행한 뒤 연속 2회 실패로 중단한다.
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.16)\nproject(demo C)\n", encoding="utf-8"
+    )
+    fail_cmd = (
+        "if grep -q 'PW_ACCEPTED_MARKER' CMakeLists.txt; then "
+        "printf '/work/src/net.c:31:5: error: FOO_UNSEEN_CONSTANT undeclared here\\n"
+        "ninja: build stopped: cannot make progress due to previous errors.\\n'; "
+        "else "
+        "printf '/work/src/net.c:31:5: error: FOO_UNSEEN_CONSTANT undeclared here\\n"
+        "/work/src/net.c:32:5: error: SECOND_UNSEEN_CONSTANT undeclared here\\n"
+        "ninja: build stopped: cannot make progress due to previous errors.\\n'; "
+        "fi; exit 1"
+    )
+    monkeypatch.setenv("PORTWRIGHT_LLM", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-dummy")
+
+    calls: list[dict] = []
+
+    def fake_propose(root: Path, diags, history=None):  # noqa: ANN001
+        call_n = len(calls) + 1
+        calls.append({"n": call_n, "history": list(history or [])})
+        current = (root / "CMakeLists.txt").read_text(encoding="utf-8")
+        if call_n == 2:
+            marker = "project(demo C)\n# PW_ACCEPTED_MARKER"
+            edits = [{"file": "CMakeLists.txt", "find": "project(demo C)", "replace": marker}]
+            model = "fake:accepted"
+        else:
+            tag = f"noop{call_n}"
+            edits = [
+                {"file": "CMakeLists.txt", "find": "project(demo C)", "replace": f"project(demo C)\n# {tag}"}
+            ]
+            model = f"fake:{tag}"
+        # 실제 propose_and_apply와 동일하게 편집을 파일에 적용하고 되돌릴 원문을 백업한다
+        (root / "CMakeLists.txt").write_text(current.replace(edits[0]["find"], edits[0]["replace"], 1), encoding="utf-8")
+        return {
+            "model": model,
+            "diagnosis": "no-op proposal that never helps" if call_n != 2 else "marker edit that reduces the error count",
+            "edits": edits,
+            "backups": {str(root / "CMakeLists.txt"): current},
+            "provider_errors": [],
+        }
+
+    monkeypatch.setattr("portwright.autoport.llm.propose_and_apply", fake_propose)
+
+    result = autoport.autoport(tmp_path, fail_cmd, tmp_path / "out", max_iter=8)
+    assert len(calls) == 4  # 리셋이 없으면 3회에서 중단한다
+    assert len(result["llm"]) == 4
+    assert len(result["iterations"]) == 8
+    accepted = [r for r in result["llm"] if r.get("accepted")]
+    assert len(accepted) == 1
+    assert accepted[0]["model"] == "fake:accepted"
+    assert result["blocked_reason"] is not None
+    assert "2 consecutive LLM proposals" in result["blocked_reason"]
+
+
 def test_autoport_collect_diagnostics_merges_configure_log_and_never_zero_on_fail(tmp_path: Path) -> None:
     (tmp_path / "build-configure.log").write_text(
         "CMake Error: The following variables are used in this project, but they are set to NOTFOUND.\n"

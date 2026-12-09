@@ -17,9 +17,9 @@ jobs:
         with:
           path: |
             ~/qnx800
-            ~/qnx
+            ~/.qnx
             ~/vm
-          key: qnx-sdp-800-vm-v1
+          key: qnx-sdp-800-vm-v2
       - name: SDP and QEMU image
         env: { QNX_USER: "${{ secrets.QNX_USER }}", QNX_PASSWORD: "${{ secrets.QNX_PASSWORD }}" }
         run: |
@@ -60,9 +60,9 @@ jobs:
         with:
           path: |
             ~/qnx800
-            ~/qnx
+            ~/.qnx
             ~/vm
-          key: qnx-sdp-800-vm-v1
+          key: qnx-sdp-800-vm-v2
       - name: SDP and QEMU image
         env: { QNX_USER: "${{ secrets.QNX_USER }}", QNX_PASSWORD: "${{ secrets.QNX_PASSWORD }}" }
         run: |
