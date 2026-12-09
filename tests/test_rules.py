@@ -76,3 +76,23 @@ def test_rules_preserve_unmatched_diagnostics() -> None:
     report = kb.classify(diags)
     assert len(report.classified) == 0
     assert len(report.unmatched) == 1
+
+
+def test_eval_round3_unverified_rules_separated_from_qnx_source() -> None:
+    kb = RuleKnowledgeBase.from_yaml()
+    log = "\n".join(
+        [
+            "/qnx/sys/platform.h:161:26: error: #error This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE",
+            "lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'",
+            "lib/plat/unix/private-lib-plat-unix.h:149:24: error: 'TCPCTL_KEEPCNT' undeclared",
+        ]
+    )
+    report = kb.classify(parse_diagnostics(log))
+    matched = set(report.matched_rule_ids)
+    assert "qnx-feature-test-macros" not in matched
+    assert {"qnx-posix-xopen-conflict", "qnx-posix-timer-redef", "qnx-tcpctl-keepcnt"}.issubset(matched)
+    for rid in ("qnx-posix-xopen-conflict", "qnx-posix-timer-redef", "qnx-tcpctl-keepcnt"):
+        rule = kb.get(rid)
+        assert rule is not None
+        assert rule.verified is False
+        assert rule.auto_patch is None

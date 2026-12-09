@@ -21,7 +21,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from portwright.diagnostics import parse_diagnostics
+from portwright.diagnostics import Diagnostic, parse_diagnostics
 from portwright.rules import RuleKnowledgeBase
 from portwright import llmfix as llm
 
@@ -385,6 +385,30 @@ def run_build(cmd: str, cwd: Path, log: Path) -> tuple[int, str, float]:
     return p.returncode, p.stdout, time.time() - t0
 
 
+def _collect_diagnostics(src: Path, rc: int, text: str) -> list[Diagnostic]:
+    parsed = parse_diagnostics(text)
+    diags = [d for d in parsed if d.severity in ("error", "fatal")]
+    if rc != 0 and not diags:
+        diags = parsed
+    if rc != 0:
+        cfg_log = src / "build-configure.log"
+        if cfg_log.is_file() and (not diags or any(d.tool in ("cmake", "ninja") for d in diags)):
+            cfg_diags = [d for d in parse_diagnostics(cfg_log.read_text(errors="replace")) if d.severity in ("error", "fatal")]
+            if cfg_diags:
+                merged: list[Diagnostic] = list(cfg_diags)
+                for d in diags:
+                    if d.tool == "cmake" and any(c.message.startswith(d.message) and len(c.message) > len(d.message) for c in cfg_diags):
+                        continue
+                    if d not in merged:
+                        merged.append(d)
+                diags = merged
+        if not diags:
+            tail = [ln for ln in text.splitlines()[-25:] if ln.strip()]
+            if tail:
+                diags = [Diagnostic(severity="error", message=tail[-1].strip()[:200], tool="build", raw="\n".join(tail))]
+    return diags
+
+
 def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     kb = RuleKnowledgeBase.from_yaml()
@@ -400,9 +424,7 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
     history: list[str] = []
     for n in range(1, max_iter + 1):
         rc, text, secs = run_build(build, src, out / f"build-{n}.log")
-        diags = [d for d in parse_diagnostics(text) if d.severity in ("error", "fatal")]
-        if rc != 0 and not diags:
-            diags = parse_diagnostics(text)
+        diags = _collect_diagnostics(src, rc, text)
         rep = kb.classify(diags)
         it = Iteration(n, rc, round(secs, 1), len(diags), sorted(set(rep.matched_rule_ids)))
         # judge the previous LLM proposal by the build it produced
@@ -411,7 +433,14 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
             pending["accepted"] = ok
             if not ok:
                 llm.revert(pending)
-                history.append(f"- {pending['model']}: {pending.get('diagnosis','')[:200]}")
+                edited_files = ", ".join(e.get("file", "") for e in pending.get("edits", []))
+                outcome = f"rc={rc}, errors={len(diags)}"
+                if diags:
+                    outcome += f", first_error={diags[0].message[:120]}"
+                history.append(
+                    f"- {pending['model']} [edited: {edited_files or 'none'} -> {outcome}]: "
+                    f"{pending.get('diagnosis','')[:160]}"
+                )
             llm_records.append({k: v for k, v in pending.items() if k != "backups"})
             pending = None
             if not ok:
@@ -439,7 +468,8 @@ def autoport(src: Path, build: str, out: Path, max_iter: int = 6) -> dict:
         if len(pt.edits) == before and rc != 0:
             it.unresolved = sorted({d.message for d in diags})[:20]
             if os.environ.get("PORTWRIGHT_LLM", "") != "off":
-                rec = llm.propose_and_apply(src, list(rep.unmatched) or diags, history)
+                llm_diags = list(dict.fromkeys([*rep.unmatched, *diags]))
+                rec = llm.propose_and_apply(src, llm_diags, history)
                 if rec and rec.get("edits"):
                     pending = rec
                     it.edits = [{"rule": "llm:" + rec["model"], "file": e["file"], "what": "LLM-proposed edit"} for e in rec["edits"]]

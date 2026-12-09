@@ -99,3 +99,75 @@ def test_parse_diagnostics_deduplicates_repeated_lines() -> None:
     )
     diags = parse_diagnostics(repeated)
     assert len(diags) == 1
+
+
+def test_parse_cmake_notfound_preserves_variable_and_target() -> None:
+    log = """
+-- Configuring incomplete? No, checking libs:
+CMake Error: The following variables are used in this project, but they are set to NOTFOUND.
+Please set them or make sure they are set and tested correctly in the CMake files:
+EXECINFO_LIBRARY (ADVANCED)
+    linked by target "g3log" in directory /home/runner/work/g3log-llm-auto
+
+-- Configuring incomplete, errors occurred!
+ninja: error: loading 'build.ninja': No such file or directory
+"""
+    diags = parse_diagnostics(log)
+    cmake_diags = [d for d in diags if d.tool == "cmake"]
+    assert len(cmake_diags) == 1
+    assert "NOTFOUND" in cmake_diags[0].message
+    assert "EXECINFO_LIBRARY" in cmake_diags[0].message
+    assert "g3log" in cmake_diags[0].message
+    assert any(d.tool == "ninja" and "build.ninja" in d.message for d in diags)
+
+
+def test_parse_ninja_failed_without_gcc_error_is_not_zero() -> None:
+    log = """
+[82/96] Linking CXX static library c++/src/kj/libkj.a
+FAILED: [code=1] c++/src/kj/libkj.a
+: && /opt/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar qc c++/src/kj/libkj.a foo.o && :
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+[83/96] Building CXX object c++/src/capnp/CMakeFiles/capnpc_capnp.dir/compiler/capnpc-capnp.c++.o
+ninja: build stopped: cannot make progress due to previous errors.
+"""
+    diags = parse_diagnostics(log)
+    errors = [d for d in diags if d.severity in ("error", "fatal")]
+    assert len(errors) == 1
+    assert errors[0].tool == "ninja"
+    assert "c++/src/kj/libkj.a" in errors[0].message
+
+
+def test_parse_ninja_failed_with_gcc_error_does_not_duplicate() -> None:
+    log = """
+[10/20] Building C object lib/CMakeFiles/compat.dir/timer_settime.c.o
+FAILED: [code=1] lib/CMakeFiles/compat.dir/timer_settime.c.o
+/opt/qnx800/qcc -c lib/timer_settime.c
+/work/lib/libcompat.h:253:8: error: redefinition of 'struct itimerspec'
+ninja: build stopped: cannot make progress due to previous errors.
+"""
+    diags = parse_diagnostics(log)
+    errors = [d for d in diags if d.severity in ("error", "fatal")]
+    assert len(errors) == 1
+    assert errors[0].tool == "compiler"
+    assert "struct itimerspec" in errors[0].message
+
+
+def test_parse_cmake_call_stack_and_libwebsockets_errors() -> None:
+    log = """
+CMake Error at cmake/Findasio.cmake:9 (message):
+  Could not find asio headers
+
+Call Stack (most recent call first):
+  CMakeLists.txt:45 (find_package)
+
+/work/lib/plat/unix/./private-lib-plat-unix.h:149:24: error: 'TCPCTL_KEEPCNT' undeclared (first use in this function)
+/work/include/libwebsockets.h:60:28: error: 'ETHER_ADDR_LEN' undeclared (first use in this function)
+"""
+    diags = parse_diagnostics(log)
+    assert len(diags) == 3
+    assert diags[0].tool == "cmake"
+    assert diags[0].file == "cmake/Findasio.cmake"
+    assert diags[0].line == 9
+    assert "CMakeLists.txt:45" in diags[0].message
+    assert "TCPCTL_KEEPCNT" in diags[1].message
+    assert "ETHER_ADDR_LEN" in diags[2].message

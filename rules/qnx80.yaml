@@ -236,7 +236,7 @@ rules:
   - id: qnx-feature-test-macros
     category: headers
     verified: false  # found 2026-11-29 on libzmq (134 errors); fix confirmed only after the autoport rebuild
-    regex: "('(?:::)?(?:close|unlink|rmdir|mkstemp|strdup|usleep|alarm|setenv|unsetenv|fileno|fdopen|pthread_mutexattr_settype|__inet_pton|gethostname|getpagesize)' (?:was not|has not been) declared|'PTHREAD_MUTEX_RECURSIVE' was not declared|'(?:::)?realpath' (?:was not|has not been) declared|no matching function for call to '(?:::)?stat(?:::stat)?\\(|conflicting types for '(?:timer_settime|timer_gettime|timer_create)'|redefinition of 'struct itimerspec'|This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE|'sockaddr_in6' does not name a type|'IPV6_[A-Z_]+' was not declared|'IN6_IS_ADDR_[A-Z_]+' was not declared)"
+    regex: "('(?:::)?(?:close|unlink|rmdir|mkstemp|strdup|usleep|alarm|setenv|unsetenv|fileno|fdopen|pthread_mutexattr_settype|__inet_pton|gethostname|getpagesize)' (?:was not|has not been) declared|'PTHREAD_MUTEX_RECURSIVE' was not declared|'(?:::)?realpath' (?:was not|has not been) declared|no matching function for call to '(?:::)?stat(?:::stat)?\\(|'sockaddr_in6' does not name a type|'IPV6_[A-Z_]+' was not declared|'IN6_IS_ADDR_[A-Z_]+' was not declared)"
     explanation: >-
       With a strict -std=c++NN / -std=cNN (no GNU extensions) or an explicit _POSIX_C_SOURCE, QNX 8.0
       headers hide POSIX/XSI and BSD declarations (close, mkstemp, PTHREAD_MUTEX_RECURSIVE, sockaddr_in6 ...)
@@ -327,4 +327,42 @@ rules:
     regex: "(?:storage size of 'ifr' isn't known|'IFF_UP' undeclared|linux/if_tun\\.h: No such file or directory)"
     explanation: "QNX 8.0 io-sock uses a FreeBSD-derived network stack (<net/if.h>, <net/if_types.h>), whereas Linux-only guards omit __QNX__."
     fix_recipe: "Extend `defined(__FreeBSD__)` platform guards in the failing file with `|| defined(__QNX__)`."
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.user_guide/topic/iosock_about.html"
+
+  - id: qnx-posix-xopen-conflict
+    category: headers
+    verified: false  # 2026-12-09: eval-round3 aws-c-common proved -D_QNX_SOURCE alone does not clear sys/platform.h:161
+    regex: "This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE"
+    explanation: >-
+      QNX <sys/platform.h> fails compilation when incompatible _POSIX_C_SOURCE and _XOPEN_SOURCE
+      values are defined simultaneously (observed in eval-round3 aws-c-common). Adding _QNX_SOURCE
+      alone does not clear project-supplied -D_POSIX_C_SOURCE / -D_XOPEN_SOURCE flags.
+    fix_recipe: >-
+      Inspect CMakeLists.txt / cmake/*.cmake and guard or remove conflicting _POSIX_C_SOURCE /
+      _XOPEN_SOURCE definitions under QNX (`if(NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")`) while keeping _QNX_SOURCE.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/devel_Conformance.html"
+
+  - id: qnx-posix-timer-redef
+    category: headers
+    verified: false  # 2026-12-09: eval-round3 check proved -D_QNX_SOURCE alone leaves libcompat.h colliding with time.h:171
+    regex: "(?:conflicting types for '(?:timer_settime|timer_gettime|timer_create)'|redefinition of 'struct itimerspec')"
+    explanation: >-
+      QNX <time.h> already declares struct itimerspec and POSIX timer_create/timer_gettime/timer_settime.
+      Compat layers (e.g. libcheck libcompat.h) collide when configure probes fail to detect them on QNX;
+      defining _QNX_SOURCE alone did not resolve this in eval-round3.
+    fix_recipe: >-
+      Guard the compat fallback types/functions with `#if !defined(__QNX__)` or fix the CMake probe /
+      config macro so the compat redefinitions are skipped on QNX.
+    doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_settime.html"
+
+  - id: qnx-tcpctl-keepcnt
+    category: headers-io
+    verified: false  # 2026-12-09: eval-round3 libwebsockets build-1.log showed netinet/tcp.h defines TCP_KEEPCNT, not TCPCTL_KEEPCNT
+    regex: "'TCPCTL_KEEPCNT' undeclared"
+    explanation: >-
+      QNX <netinet/tcp.h> defines TCP_KEEPCNT for socket keepalive count rather than the FreeBSD
+      sysctl constant TCPCTL_KEEPCNT (observed in eval-round3 libwebsockets).
+    fix_recipe: >-
+      Guard TCPCTL_KEEPCNT sysctl usage with `#if !defined(__QNX__)` or switch to setsockopt(..., IPPROTO_TCP, TCP_KEEPCNT, ...)
+      under `#if defined(__QNX__)` (verify on QNX 8.0 target before upstreaming).
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.user_guide/topic/iosock_about.html"
