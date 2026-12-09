@@ -25,5 +25,6 @@ export PORTWRIGHT_LLM=off
 if [ -z "$SKIP_PHASE_A" ]; then for n in libwebsockets libmetal nghttp2 pistache brotli; do eval run heldout-rules-only $n ${ARGS[$n]}; done; fi
 export PORTWRIGHT_LLM=$PORTWRIGHT_LLM_SAVE
 FAILED_C=${FAILED_C_OVERRIDE:-$(awk -F'\t' '$1=="heldout-rules-only" && $4!="final_build_rc=0"{print $2}' logs/eval3/results.tsv)}
-for n in glog check g3log aws-c-common dlt-daemon zenoh-pico restbed capnproto $FAILED_C; do eval run model-assisted "$n-llm" ${ARGS[$n]}; done
+PHASE_B_TARGETS=${TARGETS_OVERRIDE:-"glog check g3log aws-c-common dlt-daemon zenoh-pico restbed capnproto $FAILED_C"}
+for n in $PHASE_B_TARGETS; do eval run model-assisted "$n-llm" ${ARGS[$n]}; done
 cat logs/eval3/results.tsv

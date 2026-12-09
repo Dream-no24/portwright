@@ -4,9 +4,50 @@ permissions:
   contents: read
   models: read
 jobs:
-  eval:
+  prep:
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: host packages
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils openssh-client curl git
+      - uses: actions/cache@v4
+        id: qnx-cache
+        with:
+          path: |
+            ~/qnx800
+            ~/qnx
+            ~/vm
+          key: qnx-sdp-800-vm-v1
+      - name: SDP and QEMU image
+        env: { QNX_USER: "${{ secrets.QNX_USER }}", QNX_PASSWORD: "${{ secrets.QNX_PASSWORD }}" }
+        run: |
+          if [ ! -f "$HOME/qnx800/qnxsdp-env.sh" ]; then
+            bash scripts/setup-sdp.sh > sdp.log 2>&1 && echo SDP_OK || { echo SDP_FAIL; grep -i -E "error|fail|denied|activation|exceed|limit|timed out" sdp.log | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g; s/[0-9A-Za-z]{4}(-[0-9A-Za-z]{4}){2,}/KEY/g" | tail -10; }
+          fi
+          test -f $HOME/qnx800/qnxsdp-env.sh && echo sdp-present || { echo "sdp missing"; exit 1; }
+          if [ ! -f "$HOME/vm/output/disk-qemu" ]; then
+            bash scripts/make-vm.sh > vm.log 2>&1 || true
+          fi
+          test -f $HOME/vm/output/disk-qemu && echo vm-present || { tail -5 vm.log | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g'; exit 1; }
+
+  eval:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: passing-and-new
+            targets: "glog check aws-c-common dlt-daemon libwebsockets"
+          - group: g3log-capnproto
+            targets: "g3log capnproto"
+          - group: zenoh-restbed
+            targets: "zenoh-pico restbed"
+          - group: out-of-scope
+            targets: "libmetal pistache"
     steps:
       - uses: actions/checkout@v4
       - name: host packages
@@ -43,10 +84,21 @@ jobs:
           CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}"
           KILO_API_KEY: "${{ secrets.KILO_API_KEY }}"
           SKIP_PHASE_A: "1"
-          FAILED_C_OVERRIDE: "libwebsockets libmetal pistache"
+          TARGETS_OVERRIDE: "${{ matrix.targets }}"
         run: bash scripts/eval/eval-ports3.sh
       - name: collect
+        if: always()
         run: |
-          mkdir -p out && cp -r logs/eval3 out/ && for d in logs/auto-*; do case $d in *) mkdir -p out/$d; cp $d/AUTOPORT_REPORT.md $d/autoport.json $d/*.patch $d/summary.txt $d/*.errors out/$d/ 2>/dev/null;; esac; done; ls -R out | head -60
+          mkdir -p out/eval3 out/logs
+          cp -r logs/eval3/* out/eval3/ 2>/dev/null || true
+          cp /tmp/eval-*.log out/ 2>/dev/null || true
+          for d in logs/auto-*; do
+            [ -d "$d" ] || continue
+            mkdir -p "out/$d"
+            cp "$d/AUTOPORT_REPORT.md" "$d/autoport.json" "$d/summary.txt" out/"$d"/ 2>/dev/null || true
+            cp "$d"/*.patch "$d"/*.errors "$d"/build-configure.log out/"$d"/ 2>/dev/null || true
+          done
+          ls -R out | head -80
       - uses: actions/upload-artifact@v4
-        with: { name: eval-output, path: out, retention-days: 2 }
+        if: always()
+        with: { name: "eval-output-${{ matrix.group }}", path: out, retention-days: 2 }
