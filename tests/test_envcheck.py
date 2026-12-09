@@ -212,3 +212,14 @@ def test_vendored_dependency_is_not_blocked(tmp_path: Path) -> None:
     assert v.category == envcheck.CATEGORY_EXTERNAL
     assert v.blocked is False
     assert "asio" not in v.missing
+
+
+def test_qnx_libc_builtins_pthread_dl_are_not_blocked(tmp_path: Path) -> None:
+    diags = [
+        Diagnostic(severity="error", message="cannot find -lpthread", tool="linker", symbol="-lpthread"),
+        Diagnostic(severity="error", message="cannot find -ldl", tool="linker", symbol="-ldl"),
+    ]
+    v = envcheck.classify_failure(diags, tmp_path)
+    assert v.category == envcheck.CATEGORY_CODE_PORT
+    assert v.blocked is False
+    assert not v.missing

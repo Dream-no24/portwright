@@ -73,6 +73,10 @@ _PLATFORM_REFUSAL_RE = re.compile(
 # which usually means "link the right QNX system library").
 _LD_CANNOT_FIND_RE = re.compile(r"cannot find (?:library for )?-l([\w.+*-]+)")
 
+# Linux/glibc system libraries whose symbols live inside QNX libc/libsocket
+# (never an absent third-party dependency; fixable by conditioning -l<lib> on NOT QNX).
+_QNX_LIBC_BUILTINS = {"pthread", "dl", "rt", "util", "nsl", "resolv", "anl"}
+
 # Find_path/find_library style failures captured in CMake messages.
 _FIND_PATH_FAIL_RE = re.compile(
     r"find_path|find_library|find_package|Failed to locate|could not be found|NOTFOUND",
@@ -200,10 +204,15 @@ def classify_failure(
         if d.tool == "linker":
             m = _LD_CANNOT_FIND_RE.search(d.message or "")
             if m:
-                external_hits += 1
-                if m.group(1) not in missing:
-                    missing.append(m.group(1))
-                    evidence.append(f"[{loc}] linker cannot locate -l{m.group(1)}")
+                lib = m.group(1)
+                if lib in _QNX_LIBC_BUILTINS:
+                    code_hits += 1
+                    notes.append(f"linker flag -l{lib} is unnecessary on QNX (built into libc; code-fixable)")
+                else:
+                    external_hits += 1
+                    if lib not in missing:
+                        missing.append(lib)
+                        evidence.append(f"[{loc}] linker cannot locate -l{lib}")
 
         if d.tool in ("compiler",) and d.file:
             code_hits += 1  # in-tree compiler diagnostic: ordinary porting work
