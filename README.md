@@ -32,9 +32,10 @@ Why: developers keep opening "does it build on QNX?" issues (e.g. cpptrace #235,
 and the QNX open-source ecosystem grows one hand-made port at a time.
 
 - Evaluation against 15 by-hand ports: [docs/EVAL_QNX_PORTS.md](docs/EVAL_QNX_PORTS.md) (7 of 15 build with rules only, build-only measurement).
-- Round 3 (failure classes, free-model assist, fresh held-out set, effort baseline): [docs/EVAL_ROUND3.md](docs/EVAL_ROUND3.md)
+- Round 3 (frozen-rule evaluation, failure classes, free-model assist, held-out set, effort baseline): [docs/EVAL_ROUND3.md](docs/EVAL_ROUND3.md) (**9 / 20** frozen rules only; **11 / 20** with single-model Groq).
+- Round 4 (multi-provider free LLM re-run, archived patches, QEMU follow-up): [docs/EVAL_ROUND4.md](docs/EVAL_ROUND4.md) and [logs/eval-round4/](logs/eval-round4/) (**14 / 20 = 70.0%** build cleanly; **14 / 16 = 87.5%** in-scope, **14 / 17 = 82.4%** conservative incl. `zenoh-pico`; `glog` 5/9 test binaries pass in QEMU in [logs/eval-round4-qemu/](logs/eval-round4-qemu/)).
 - Native IPC demo: [examples/ipc-cjson](examples/ipc-cjson) (cJSON ported by portwright + QNX MsgSend/MsgReceive, run on QNX 8.0 in QEMU, log in logs/ipc-demo).
-- Rule evidence: [docs/RULES_STATUS.md](docs/RULES_STATUS.md) (20 of the original 22 rules confirmed on the SDP or the QNX 8.0 target: 19 by builds and probes plus MAP_ANON, 2 partly confirmed. `rules/qnx80.yaml` now holds 30 rules, 16 `verified: true` and 14 `verified: false` in YAML; 6 of them are not yet listed in RULES_STATUS.md: `qnx-sys-errno-h`, `qnx-termios-crtscts` (both verified true) and the newest unverified `qnx-freebsd-netif-guard`, `qnx-posix-xopen-conflict`, `qnx-posix-timer-redef`, `qnx-tcpctl-keepcnt`).
+- Rule evidence: [docs/RULES_STATUS.md](docs/RULES_STATUS.md) (all **30 rules** in `rules/qnx80.yaml` documented: 16 `verified: true` and 14 `verified: false`; 19 of the original 22 confirmed by the 2026-12-05 SDP probe plus `MAP_ANON` and `qnx-sys-errno-h` / `qnx-termios-crtscts` verified on SDP 8.0.0).
 
 ## Results (QNX SDP 8.0.0 build 141, x86_64, QEMU)
 
@@ -43,7 +44,7 @@ and the QNX open-source ecosystem grows one hand-made port at a time.
 
 | Library (stars) | Human edits to reach a QNX build | Iterations | How | Tests on QNX 8.0 | Evidence |
 |---|---|---|---|---|---|
-| cpptrace (1.5k) — upstream asks for QNX (#235) | **0** | 3 | 6 rules + 2 static hazard fixes | **155 / 155 pass** | logs/auto-cpptrace/AUTOPORT_REPORT.md, qemu-tests3.log |
+| cpptrace (1.5k) — upstream asks for QNX (#235) | **0** | 3 | 5 matched build rules + 2 `/proc` static hazard rules | **155 / 155 pass** | logs/auto-cpptrace/AUTOPORT_REPORT.md, qemu-tests3.log |
 | libzmq (11k) — CMake build fails on QNX 8.0 as shipped | **0** (LLM path, learned rules disabled) | 3 | Gemini 3.6 Flash + gpt-oss-120b (free tiers), each fix build-gated | 106 pass · 9 skipped (exit 77) · 3 fail | logs/auto-libzmq-llm2/ |
 | libzmq, rule path | 0 in the final run (2 rules were added after reading its first failure) | 2 | rules | **109 pass** · 9 skipped · 2 fail | logs/auto-libzmq/ |
 | spdlog (26k) | **0**, no new rules | 3 | 2 rules learned earlier on libzmq + 1 seed rule | example OK; **216 / 216 test cases pass when run individually**; whole-suite run crashes (open) | logs/auto-spdlog-2026-11-28-original/ (autoport + tests), logs/debug/spdlog-crash.log, logs/investigate/ |
@@ -63,7 +64,7 @@ Every number links to a log in `logs/`. Details: `targets/ports/*/PORT_STATUS.md
 ## Upstream status
 
 - cpptrace: [jeremy-rifkin/cpptrace#340](https://github.com/jeremy-rifkin/cpptrace/pull/340), a hand-minimized version of the port (7 files, +71/-2), closes the "Are we gonna support qnx?" issue #235.
-- qnx-ports/build-files: [qnx-ports/build-files#366](https://github.com/qnx-ports/build-files/pull/366), `ports/cpptrace/` QNX SDP 8.0 contribution (`x86_64` QEMU 155/155 + `aarch64le` 177/177 targets).
+- qnx-ports/build-files: [qnx-ports/build-files#366](https://github.com/qnx-ports/build-files/pull/366), `ports/cpptrace/` QNX SDP 8.0 contribution (`x86_64` QEMU 155/155 + `aarch64le` 177/177 targets; Linux SDP 8.0 `make install` for both architectures verified in [logs/pr366-verify/](logs/pr366-verify/)).
 - libzmq: [zeromq/libzmq#4956](https://github.com/zeromq/libzmq/pull/4956), a 7-line CMake fix for QNX 8.0.
 - spdlog: not sent upstream. Its maintainer declined QNX support in [gabime/spdlog#3568](https://github.com/gabime/spdlog/pull/3568); we respect that, and keep the spdlog patch here as an externally maintained patch.
 
