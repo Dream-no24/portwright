@@ -36,6 +36,13 @@ if ! install_sdp; then
     echo "[2b] license key is not activated on this machine: activating it (uses one activation of YOUR license)"
     "$CLT" -myqnx.user="$QNX_USER" -myqnx.password="$QNX_PASSWORD" -activateLicenseKey "$KEY" > /dev/null
     install_sdp
+  elif grep -qiE "ConnectTimeout|timed out|Unable to read repository" "$WORK/install.raw"; then
+    for try in 2 3; do
+      echo "[2r] transient network timeout during SDP download; retrying ($try/3) in 10s..."
+      sleep 10
+      install_sdp && break || true
+    done
+    test -f "$DEST/qnxsdp-env.sh" || { echo "SDP install failed after retries (see output above)"; exit 1; }
   else
     echo "SDP install failed (see output above)"; exit 1
   fi

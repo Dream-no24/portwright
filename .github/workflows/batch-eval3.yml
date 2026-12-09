@@ -14,12 +14,25 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils cmake ninja-build meson build-essential python3-venv python3-pip openssh-client sshpass curl git
           python3 -m venv ~/.venv-pw && ~/.venv-pw/bin/pip install -q -e . && echo "$HOME/.venv-pw/bin" >> "$GITHUB_PATH"
           which qemu-system-x86_64 cmake ninja
+      - uses: actions/cache@v4
+        id: qnx-cache
+        with:
+          path: |
+            ~/qnx800
+            ~/qnx
+            ~/vm
+          key: qnx-sdp-800-vm-v1
       - name: SDP and QEMU image
         env: { QNX_USER: "${{ secrets.QNX_USER }}", QNX_PASSWORD: "${{ secrets.QNX_PASSWORD }}" }
         run: |
-          bash scripts/setup-sdp.sh > sdp.log 2>&1 && echo SDP_OK || { echo SDP_FAIL; grep -i -E "error|fail|denied|activation|exceed|limit" sdp.log | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g; s/[0-9A-Za-z]{4}(-[0-9A-Za-z]{4}){2,}/KEY/g" | tail -8; }
+          if [ ! -f "$HOME/qnx800/qnxsdp-env.sh" ]; then
+            bash scripts/setup-sdp.sh > sdp.log 2>&1 && echo SDP_OK || { echo SDP_FAIL; grep -i -E "error|fail|denied|activation|exceed|limit|timed out" sdp.log | sed -E "s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g; s/[0-9A-Za-z]{4}(-[0-9A-Za-z]{4}){2,}/KEY/g" | tail -10; }
+          fi
           test -f $HOME/qnx800/qnxsdp-env.sh && echo sdp-present || { echo "sdp missing"; exit 1; }
-          bash scripts/make-vm.sh > vm.log 2>&1; test -f $HOME/vm/output/disk-qemu && echo vm-present || { tail -5 vm.log | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g'; exit 1; }
+          if [ ! -f "$HOME/vm/output/disk-qemu" ]; then
+            bash scripts/make-vm.sh > vm.log 2>&1 || true
+          fi
+          test -f $HOME/vm/output/disk-qemu && echo vm-present || { tail -5 vm.log | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/EMAIL/g'; exit 1; }
       - name: evaluation batch
         env:
           NVIDIA_API_KEY: "${{ secrets.NVIDIA_API_KEY }}"
