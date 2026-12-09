@@ -1,0 +1,890 @@
+make: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace'
+make  -Cnto-aarch64-le -fMakefile install 
+make[1]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le'
+../common.mk:69: warning: overriding recipe for target 'install'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:79: warning: ignoring old recipe for target 'install'
+../common.mk:69: warning: overriding recipe for target 'check'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:136: warning: ignoring old recipe for target 'check'
+../common.mk:72: warning: overriding recipe for target 'clean'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:119: warning: ignoring old recipe for target 'clean'
+../common.mk:72: warning: overriding recipe for target 'iclean'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:122: warning: ignoring old recipe for target 'iclean'
+../common.mk:72: warning: overriding recipe for target 'spotless'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:119: warning: ignoring old recipe for target 'spotless'
+-- using QNX_HOST /home/runner/qnx800/host/linux/x86_64
+-- using QNX_TARGET /home/runner/qnx800/target/qnx
+-- using QNX_HOST /home/runner/qnx800/host/linux/x86_64
+-- using QNX_TARGET /home/runner/qnx800/target/qnx
+-- The C compiler identification is QCC 12.2.0
+-- The CXX compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/runner/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/runner/qnx800/host/linux/x86_64/usr/bin/q++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test HAS_CXXABI
+-- Performing Test HAS_CXXABI - Success
+-- Performing Test HAS_ATTRIBUTE_PACKED
+-- Performing Test HAS_ATTRIBUTE_PACKED - Success
+-- Performing Test HAS_UNWIND
+-- Performing Test HAS_UNWIND - Success
+-- Performing Test HAS_EXECINFO
+-- Performing Test HAS_EXECINFO - Failed
+-- Cpptrace HAS_CXX20_MODULES: No
+-- Performing Test HAS_BACKTRACE
+-- Performing Test HAS_BACKTRACE - Failed
+-- Performing Test HAS_CXX_EXCEPTION_TYPE
+-- Performing Test HAS_CXX_EXCEPTION_TYPE - Success
+-- Performing Test HAS_DL_FIND_OBJECT
+-- Performing Test HAS_DL_FIND_OBJECT - Failed
+-- Performing Test HAS_DLADDR1
+-- Performing Test HAS_DLADDR1 - Failed
+-- [download 0% complete]
+-- [download 1% complete]
+-- [download 2% complete]
+-- [download 3% complete]
+-- [download 4% complete]
+-- [download 5% complete]
+-- [download 6% complete]
+-- [download 7% complete]
+-- [download 8% complete]
+-- [download 9% complete]
+-- [download 10% complete]
+-- [download 11% complete]
+-- [download 12% complete]
+-- [download 13% complete]
+-- [download 14% complete]
+-- [download 15% complete]
+-- [download 16% complete]
+-- [download 17% complete]
+-- [download 18% complete]
+-- [download 19% complete]
+-- [download 20% complete]
+-- [download 21% complete]
+-- [download 22% complete]
+-- [download 23% complete]
+-- [download 24% complete]
+-- [download 25% complete]
+-- [download 26% complete]
+-- [download 27% complete]
+-- [download 28% complete]
+-- [download 29% complete]
+-- [download 30% complete]
+-- [download 31% complete]
+-- [download 32% complete]
+-- [download 33% complete]
+-- [download 34% complete]
+-- [download 35% complete]
+-- [download 36% complete]
+-- [download 37% complete]
+-- [download 38% complete]
+-- [download 39% complete]
+-- [download 40% complete]
+-- [download 41% complete]
+-- [download 42% complete]
+-- [download 43% complete]
+-- [download 44% complete]
+-- [download 45% complete]
+-- [download 46% complete]
+-- [download 47% complete]
+-- [download 48% complete]
+-- [download 49% complete]
+-- [download 50% complete]
+-- [download 51% complete]
+-- [download 52% complete]
+-- [download 53% complete]
+-- [download 54% complete]
+-- [download 55% complete]
+-- [download 56% complete]
+-- [download 57% complete]
+-- [download 58% complete]
+-- [download 59% complete]
+-- [download 60% complete]
+-- [download 61% complete]
+-- [download 62% complete]
+-- [download 63% complete]
+-- [download 64% complete]
+-- [download 65% complete]
+-- [download 66% complete]
+-- [download 67% complete]
+-- [download 68% complete]
+-- [download 69% complete]
+-- [download 70% complete]
+-- [download 71% complete]
+-- [download 72% complete]
+-- [download 73% complete]
+-- [download 74% complete]
+-- [download 75% complete]
+-- [download 76% complete]
+-- [download 77% complete]
+-- [download 78% complete]
+-- [download 79% complete]
+-- [download 80% complete]
+-- [download 81% complete]
+-- [download 82% complete]
+-- [download 83% complete]
+-- [download 84% complete]
+-- [download 85% complete]
+-- [download 86% complete]
+-- [download 87% complete]
+-- [download 88% complete]
+-- [download 89% complete]
+-- [download 90% complete]
+-- [download 91% complete]
+-- [download 92% complete]
+-- [download 93% complete]
+-- [download 94% complete]
+-- [download 95% complete]
+-- [download 96% complete]
+-- [download 97% complete]
+-- [download 98% complete]
+-- [download 99% complete]
+-- [download 100% complete]
+-- The ASM compiler identification is QCC
+-- Found assembler: /home/runner/qnx800/host/linux/x86_64/usr/bin/qcc
+-- ZSTD VERSION: 1.5.7
+-- CMAKE_INSTALL_PREFIX: /usr/local
+-- CMAKE_INSTALL_LIBDIR: lib
+-- ZSTD_LEGACY_SUPPORT not defined!
+-- ZSTD_MULTITHREAD_SUPPORT is enabled
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+Cloning into 'libdwarf-src'...
+HEAD is now at 5dfb2cd Bump to v2.1.0
+-- Building dwarfgen    ... OFF
+-- Building dwarfexample... OFF
+-- Building api tests   ... 
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for sys/mman.h
+-- Looking for sys/mman.h - found
+-- Looking for sys/stat.h
+-- Looking for sys/stat.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for stdafx.h
+-- Looking for stdafx.h - not found
+-- Looking for fcntl.h
+-- Looking for fcntl.h - found
+-- Performing Test HAVE_UINTPTR_T
+-- Performing Test HAVE_UINTPTR_T - Success
+-- Performing Test HAVE_INTPTR_T
+-- Performing Test HAVE_INTPTR_T - Success
+-- Performing Test HAVE_FULL_MMAP
+-- Performing Test HAVE_FULL_MMAP - Success
+-- HAVE_UINTPTR_T 1: uintptr_t defined in stdint.h... YES
+-- uintptr_t value considered NO 
+-- HAVE_INTPTR_T 1: intptr_t defined in stdint.h... YES
+-- intptr_t value considered NO 
+-- ENABLE_DECOMPRESSION : ON
+-- Found ZLIB: /home/runner/qnx800/target/qnx/aarch64le/usr/lib/libz.so (found version "1.2.13")
+-- Found libzstd           : TRUE
+-- Found zlib              : TRUE
+-- Build with zlib and zstd: TRUE
+-- CMAKE_SIZEOF_VOID_P ... : 8
+-- Compiler warning options... NO
+-- Install prefix ... /usr/local
+-- Configuring done (2.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build
+gmake[2]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[3]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+[  1%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/debug.c.o
+[  1%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/entropy_common.c.o
+[  2%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/error_private.c.o
+[  3%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/fse_decompress.c.o
+[  4%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/pool.c.o
+[  4%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/threading.c.o
+[  5%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/xxhash.c.o
+[  6%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/zstd_common.c.o
+[  6%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/fse_compress.c.o
+[  7%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/hist.c.o
+[  8%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/huf_compress.c.o
+[  9%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_compress.c.o
+[  9%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_compress_literals.c.o
+[ 10%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_compress_sequences.c.o
+[ 11%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_compress_superblock.c.o
+[ 12%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_double_fast.c.o
+[ 12%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_fast.c.o
+[ 13%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_lazy.c.o
+[ 14%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_ldm.c.o
+[ 14%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_opt.c.o
+[ 15%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_preSplit.c.o
+[ 16%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstdmt_compress.c.o
+[ 17%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/decompress/huf_decompress.c.o
+[ 17%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/decompress/zstd_ddict.c.o
+[ 18%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/decompress/zstd_decompress.c.o
+[ 19%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/decompress/zstd_decompress_block.c.o
+[ 20%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/dictBuilder/cover.c.o
+[ 20%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/dictBuilder/divsufsort.c.o
+[ 21%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/dictBuilder/fastcover.c.o
+[ 22%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/dictBuilder/zdict.c.o
+[ 23%] Linking C static library libzstd.a
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+[ 23%] Built target libzstd_static
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+[ 24%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_abbrev.c.o
+[ 25%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_alloc.c.o
+[ 25%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_crc.c.o
+[ 26%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_crc32.c.o
+[ 27%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_arange.c.o
+[ 27%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_debug_sup.c.o
+[ 28%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_debugaddr.c.o
+[ 29%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_debuglink.c.o
+[ 30%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_die_deliv.c.o
+[ 30%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_debugnames.c.o
+[ 31%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_dsc.c.o
+[ 32%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_elf_load_headers.c.o
+[ 33%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_elfread.c.o
+[ 33%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_elf_rel_detector.c.o
+[ 34%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_error.c.o
+[ 35%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_fill_in_attr_form.c.o
+[ 35%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_find_sigref.c.o
+[ 36%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_fission_to_cu.c.o
+[ 37%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_form.c.o
+[ 38%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_form_class_names.c.o
+[ 38%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_frame.c.o
+[ 39%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_frame2.c.o
+[ 40%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_gdbindex.c.o
+[ 41%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_global.c.o
+[ 41%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_gnu_index.c.o
+[ 42%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_groups.c.o
+[ 43%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_harmless.c.o
+[ 44%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_generic_init.c.o
+[ 44%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_init_finish.c.o
+[ 45%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_leb.c.o
+[ 46%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_line.c.o
+[ 46%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_loc.c.o
+[ 47%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_loclists.c.o
+[ 48%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_locationop_read.c.o
+[ 49%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_local_malloc.c.o
+[ 49%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_machoread.c.o
+[ 50%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_macro.c.o
+[ 51%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_macro5.c.o
+[ 52%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_memcpy_swap.c.o
+[ 52%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_names.c.o
+[ 53%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_object_read_common.c.o
+[ 54%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_object_detector.c.o
+[ 54%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_peread.c.o
+[ 55%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_query.c.o
+[ 56%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_ranges.c.o
+[ 57%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_rnglists.c.o
+[ 57%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_safe_arithmetic.c.o
+[ 58%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_safe_strcpy.c.o
+[ 59%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_secname_ck.c.o
+[ 60%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_seekr.c.o
+[ 60%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_setup_sections.c.o
+[ 61%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_string.c.o
+[ 62%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_stringsection.c.o
+[ 62%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_tied.c.o
+[ 63%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_str_offsets.c.o
+[ 64%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_tsearchhash.c.o
+[ 65%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_util.c.o
+[ 65%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_xu_index.c.o
+[ 66%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_print_lines.c.o
+[ 67%] Linking C static library libdwarf.a
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+[ 67%] Built target dwarf
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+[ 67%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/elf.cpp.o
+[ 68%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/mach-o.cpp.o
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 69%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/module_base.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 69%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/object.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 70%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/pe.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 71%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/safe_dl.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 72%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/cpptrace.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 72%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/ctrace.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 73%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/exceptions.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 74%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/from_current.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 75%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/formatting.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 75%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/logging.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 76%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/options.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 77%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 77%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/prune_symbol.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 78%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/demangle/demangle_with_cxxabi.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 79%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/demangle/demangle_with_nothing.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 80%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/demangle/demangle_with_winapi.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 80%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/jit/jit_objects.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 81%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/snippets/snippet.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 82%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/debug_map_resolver.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 83%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/dwarf_options.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 83%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/dwarf_resolver.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 84%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_core.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 85%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_addr2line.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 85%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_dbghelp.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 86%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_dl.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 87%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_libbacktrace.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 88%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_libdwarf.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 88%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_nothing.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 89%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_dbghelp.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 90%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_execinfo.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 91%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_libunwind.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 91%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_nothing.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 92%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_unwind.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 93%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_winapi.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 94%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/io/file.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 94%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/io/memory_file_view.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 95%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/error.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 96%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/microfmt.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 96%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/replace_all.cpp.o
+[ 97%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/string_view.cpp.o
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 98%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/utils.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 99%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/platform/dbghelp_utils.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 99%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/platform/memory_mapping.cpp.o
+cc: warning - lang-c++ is deprecated
+[100%] Linking CXX static library libcpptrace.a
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+[100%] Built target cpptrace-lib
+gmake[3]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+gmake[2]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le/build'
+-- Install configuration: "Release"
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/zstd/zstdTargets.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/zstd/zstdTargets-release.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/zstd/zstdConfig.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/zstd/zstdConfigVersion.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/pkgconfig/libzstd.pc
+-- Installing: /tmp/staging/aarch64le//usr/local/include/zdict.h
+-- Installing: /tmp/staging/aarch64le//usr/local/include/zstd.h
+-- Installing: /tmp/staging/aarch64le//usr/local/include/zstd_errors.h
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/libzstd.a
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/libdwarf.a
+-- Installing: /tmp/staging/aarch64le//usr/local/include/libdwarf.h
+-- Installing: /tmp/staging/aarch64le//usr/local/include/dwarf.h
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/libdwarf/libdwarfConfig.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/libdwarf/libdwarfConfigVersion.cmake
+-- Up-to-date: /tmp/staging/aarch64le//usr/local/lib/libdwarf.a
+-- Up-to-date: /tmp/staging/aarch64le//usr/local/include/libdwarf.h
+-- Up-to-date: /tmp/staging/aarch64le//usr/local/include/dwarf.h
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/libdwarf/libdwarf-targets.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/libdwarf/libdwarf-targets-release.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/pkgconfig/libdwarf.pc
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/libdwarf/Findzstd.cmake
+-- Up-to-date: /tmp/staging/aarch64le//usr/local/include
+-- Installing: /tmp/staging/aarch64le//usr/local/include/ctrace
+-- Installing: /tmp/staging/aarch64le//usr/local/include/ctrace/ctrace.h
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/gdb_jit.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/from_current.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/basic.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/utils.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/formatting.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/exceptions.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/exceptions_macros.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/cpptrace.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/forward.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/io.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/from_current_macros.hpp
+-- Up-to-date: /tmp/staging/aarch64le//usr/local/include
+-- Up-to-date: /tmp/staging/aarch64le//usr/local/include/cpptrace
+-- Installing: /tmp/staging/aarch64le//usr/local/include/cpptrace/version.hpp
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/libcpptrace.a
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/cpptrace/cpptrace-config.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/cpptrace/cpptrace-config-version.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/cpptrace/cpptrace-targets.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/cpptrace/cpptrace-targets-release.cmake
+-- Installing: /tmp/staging/aarch64le//usr/local/lib/cmake/cpptrace/Findzstd.cmake
+make[1]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-aarch64-le'
+make  -Cnto-x86_64-o -fMakefile install
+make[1]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o'
+../common.mk:69: warning: overriding recipe for target 'install'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:79: warning: ignoring old recipe for target 'install'
+../common.mk:69: warning: overriding recipe for target 'check'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:136: warning: ignoring old recipe for target 'check'
+../common.mk:72: warning: overriding recipe for target 'clean'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:119: warning: ignoring old recipe for target 'clean'
+../common.mk:72: warning: overriding recipe for target 'iclean'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:122: warning: ignoring old recipe for target 'iclean'
+../common.mk:72: warning: overriding recipe for target 'spotless'
+/home/runner/qnx800/target/qnx/usr/include/mk/qtargets.mk:119: warning: ignoring old recipe for target 'spotless'
+-- using QNX_HOST /home/runner/qnx800/host/linux/x86_64
+-- using QNX_TARGET /home/runner/qnx800/target/qnx
+-- using QNX_HOST /home/runner/qnx800/host/linux/x86_64
+-- using QNX_TARGET /home/runner/qnx800/target/qnx
+-- The C compiler identification is QCC 12.2.0
+-- The CXX compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/runner/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/runner/qnx800/host/linux/x86_64/usr/bin/q++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test HAS_CXXABI
+-- Performing Test HAS_CXXABI - Success
+-- Performing Test HAS_ATTRIBUTE_PACKED
+-- Performing Test HAS_ATTRIBUTE_PACKED - Success
+-- Performing Test HAS_UNWIND
+-- Performing Test HAS_UNWIND - Success
+-- Performing Test HAS_EXECINFO
+-- Performing Test HAS_EXECINFO - Failed
+-- Cpptrace HAS_CXX20_MODULES: No
+-- Performing Test HAS_BACKTRACE
+-- Performing Test HAS_BACKTRACE - Failed
+-- Performing Test HAS_CXX_EXCEPTION_TYPE
+-- Performing Test HAS_CXX_EXCEPTION_TYPE - Success
+-- Performing Test HAS_DL_FIND_OBJECT
+-- Performing Test HAS_DL_FIND_OBJECT - Failed
+-- Performing Test HAS_DLADDR1
+-- Performing Test HAS_DLADDR1 - Failed
+-- [download 0% complete]
+-- [download 1% complete]
+-- [download 2% complete]
+-- [download 3% complete]
+-- [download 4% complete]
+-- [download 5% complete]
+-- [download 6% complete]
+-- [download 7% complete]
+-- [download 8% complete]
+-- [download 9% complete]
+-- [download 10% complete]
+-- [download 11% complete]
+-- [download 12% complete]
+-- [download 13% complete]
+-- [download 14% complete]
+-- [download 15% complete]
+-- [download 16% complete]
+-- [download 17% complete]
+-- [download 18% complete]
+-- [download 19% complete]
+-- [download 20% complete]
+-- [download 21% complete]
+-- [download 22% complete]
+-- [download 23% complete]
+-- [download 24% complete]
+-- [download 25% complete]
+-- [download 26% complete]
+-- [download 27% complete]
+-- [download 28% complete]
+-- [download 29% complete]
+-- [download 30% complete]
+-- [download 31% complete]
+-- [download 32% complete]
+-- [download 33% complete]
+-- [download 34% complete]
+-- [download 35% complete]
+-- [download 36% complete]
+-- [download 37% complete]
+-- [download 38% complete]
+-- [download 39% complete]
+-- [download 40% complete]
+-- [download 41% complete]
+-- [download 42% complete]
+-- [download 43% complete]
+-- [download 44% complete]
+-- [download 45% complete]
+-- [download 46% complete]
+-- [download 47% complete]
+-- [download 48% complete]
+-- [download 49% complete]
+-- [download 50% complete]
+-- [download 51% complete]
+-- [download 52% complete]
+-- [download 53% complete]
+-- [download 54% complete]
+-- [download 55% complete]
+-- [download 56% complete]
+-- [download 57% complete]
+-- [download 58% complete]
+-- [download 59% complete]
+-- [download 60% complete]
+-- [download 61% complete]
+-- [download 62% complete]
+-- [download 63% complete]
+-- [download 64% complete]
+-- [download 65% complete]
+-- [download 66% complete]
+-- [download 67% complete]
+-- [download 68% complete]
+-- [download 69% complete]
+-- [download 70% complete]
+-- [download 71% complete]
+-- [download 72% complete]
+-- [download 73% complete]
+-- [download 74% complete]
+-- [download 75% complete]
+-- [download 76% complete]
+-- [download 77% complete]
+-- [download 78% complete]
+-- [download 79% complete]
+-- [download 80% complete]
+-- [download 81% complete]
+-- [download 82% complete]
+-- [download 83% complete]
+-- [download 84% complete]
+-- [download 85% complete]
+-- [download 86% complete]
+-- [download 87% complete]
+-- [download 88% complete]
+-- [download 89% complete]
+-- [download 90% complete]
+-- [download 91% complete]
+-- [download 92% complete]
+-- [download 93% complete]
+-- [download 94% complete]
+-- [download 95% complete]
+-- [download 96% complete]
+-- [download 97% complete]
+-- [download 98% complete]
+-- [download 99% complete]
+-- [download 100% complete]
+-- The ASM compiler identification is QCC
+-- Found assembler: /home/runner/qnx800/host/linux/x86_64/usr/bin/qcc
+-- ZSTD VERSION: 1.5.7
+-- CMAKE_INSTALL_PREFIX: /usr/local
+-- CMAKE_INSTALL_LIBDIR: lib
+-- ZSTD_LEGACY_SUPPORT not defined!
+-- ZSTD_MULTITHREAD_SUPPORT is enabled
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+Cloning into 'libdwarf-src'...
+HEAD is now at 5dfb2cd Bump to v2.1.0
+-- Building dwarfgen    ... OFF
+-- Building dwarfexample... OFF
+-- Building api tests   ... 
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for sys/mman.h
+-- Looking for sys/mman.h - found
+-- Looking for sys/stat.h
+-- Looking for sys/stat.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for stdafx.h
+-- Looking for stdafx.h - not found
+-- Looking for fcntl.h
+-- Looking for fcntl.h - found
+-- Performing Test HAVE_UINTPTR_T
+-- Performing Test HAVE_UINTPTR_T - Success
+-- Performing Test HAVE_INTPTR_T
+-- Performing Test HAVE_INTPTR_T - Success
+-- Performing Test HAVE_FULL_MMAP
+-- Performing Test HAVE_FULL_MMAP - Success
+-- HAVE_UINTPTR_T 1: uintptr_t defined in stdint.h... YES
+-- uintptr_t value considered NO 
+-- HAVE_INTPTR_T 1: intptr_t defined in stdint.h... YES
+-- intptr_t value considered NO 
+-- ENABLE_DECOMPRESSION : ON
+-- Found ZLIB: /home/runner/qnx800/target/qnx/x86_64/usr/lib/libz.so (found version "1.2.13")
+-- Found libzstd           : TRUE
+-- Found zlib              : TRUE
+-- Build with zlib and zstd: TRUE
+-- CMAKE_SIZEOF_VOID_P ... : 8
+-- Compiler warning options... NO
+-- Install prefix ... /usr/local
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build
+gmake[2]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[3]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+[  1%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/debug.c.o
+[  1%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/entropy_common.c.o
+[  2%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/error_private.c.o
+[  3%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/fse_decompress.c.o
+[  4%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/pool.c.o
+[  4%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/threading.c.o
+[  5%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/xxhash.c.o
+[  6%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/common/zstd_common.c.o
+[  6%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/fse_compress.c.o
+[  7%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/hist.c.o
+[  8%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/huf_compress.c.o
+[  9%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_compress.c.o
+[  9%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_compress_literals.c.o
+[ 10%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_compress_sequences.c.o
+[ 11%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_compress_superblock.c.o
+[ 12%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_double_fast.c.o
+[ 12%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_fast.c.o
+[ 13%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_lazy.c.o
+[ 14%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_ldm.c.o
+[ 14%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_opt.c.o
+[ 15%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstd_preSplit.c.o
+[ 16%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/compress/zstdmt_compress.c.o
+[ 17%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/decompress/huf_decompress.c.o
+[ 17%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/decompress/zstd_ddict.c.o
+[ 18%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/decompress/zstd_decompress.c.o
+[ 19%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/decompress/zstd_decompress_block.c.o
+[ 20%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/dictBuilder/cover.c.o
+[ 20%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/dictBuilder/divsufsort.c.o
+[ 21%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/dictBuilder/fastcover.c.o
+[ 22%] Building C object _deps/zstd-build/lib/CMakeFiles/libzstd_static.dir/__/__/zstd-src/lib/dictBuilder/zdict.c.o
+[ 23%] Linking C static library libzstd.a
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+[ 23%] Built target libzstd_static
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+[ 24%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_abbrev.c.o
+[ 25%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_alloc.c.o
+[ 25%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_crc.c.o
+[ 26%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_crc32.c.o
+[ 27%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_arange.c.o
+[ 27%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_debug_sup.c.o
+[ 28%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_debugaddr.c.o
+[ 29%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_debuglink.c.o
+[ 30%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_die_deliv.c.o
+[ 30%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_debugnames.c.o
+[ 31%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_dsc.c.o
+[ 32%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_elf_load_headers.c.o
+[ 33%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_elfread.c.o
+[ 33%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_elf_rel_detector.c.o
+[ 34%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_error.c.o
+[ 35%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_fill_in_attr_form.c.o
+[ 35%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_find_sigref.c.o
+[ 36%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_fission_to_cu.c.o
+[ 37%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_form.c.o
+[ 38%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_form_class_names.c.o
+[ 38%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_frame.c.o
+[ 39%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_frame2.c.o
+[ 40%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_gdbindex.c.o
+[ 41%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_global.c.o
+[ 41%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_gnu_index.c.o
+[ 42%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_groups.c.o
+[ 43%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_harmless.c.o
+[ 44%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_generic_init.c.o
+[ 44%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_init_finish.c.o
+[ 45%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_leb.c.o
+[ 46%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_line.c.o
+[ 46%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_loc.c.o
+[ 47%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_loclists.c.o
+[ 48%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_locationop_read.c.o
+[ 49%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_local_malloc.c.o
+[ 49%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_machoread.c.o
+[ 50%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_macro.c.o
+[ 51%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_macro5.c.o
+[ 52%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_memcpy_swap.c.o
+[ 52%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_names.c.o
+[ 53%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_object_read_common.c.o
+[ 54%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_object_detector.c.o
+[ 54%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_peread.c.o
+[ 55%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_query.c.o
+[ 56%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_ranges.c.o
+[ 57%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_rnglists.c.o
+[ 57%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_safe_arithmetic.c.o
+[ 58%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_safe_strcpy.c.o
+[ 59%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_secname_ck.c.o
+[ 60%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_seekr.c.o
+[ 60%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_setup_sections.c.o
+[ 61%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_string.c.o
+[ 62%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_stringsection.c.o
+[ 62%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_tied.c.o
+[ 63%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_str_offsets.c.o
+[ 64%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_tsearchhash.c.o
+[ 65%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_util.c.o
+[ 65%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_xu_index.c.o
+[ 66%] Building C object _deps/libdwarf-build/src/lib/libdwarf/CMakeFiles/dwarf.dir/dwarf_print_lines.c.o
+[ 67%] Linking C static library libdwarf.a
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+[ 67%] Built target dwarf
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[4]: Entering directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+[ 67%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/elf.cpp.o
+[ 68%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/mach-o.cpp.o
+cc: warning - lang-c++ is deprecated
+cc: warning - lang-c++ is deprecated
+[ 69%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/module_base.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 69%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/object.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 70%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/pe.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 71%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/binary/safe_dl.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 72%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/cpptrace.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 72%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/ctrace.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 73%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/exceptions.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 74%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/from_current.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 75%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/formatting.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 75%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/logging.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 76%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/options.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 77%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 77%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/prune_symbol.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 78%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/demangle/demangle_with_cxxabi.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 79%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/demangle/demangle_with_nothing.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 80%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/demangle/demangle_with_winapi.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 80%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/jit/jit_objects.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 81%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/snippets/snippet.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 82%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/debug_map_resolver.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 83%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/dwarf_options.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 83%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/dwarf/dwarf_resolver.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 84%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_core.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 85%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_addr2line.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 85%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_dbghelp.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 86%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_dl.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 87%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_libbacktrace.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 88%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_libdwarf.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 88%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/symbols/symbols_with_nothing.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 89%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_dbghelp.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 90%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_execinfo.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 91%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_libunwind.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 91%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_nothing.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 92%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_unwind.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 93%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/unwind/unwind_with_winapi.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 94%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/io/file.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 94%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/io/memory_file_view.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 95%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/error.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 96%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/microfmt.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 96%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/replace_all.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 97%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/string_view.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 98%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/utils/utils.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 99%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/platform/dbghelp_utils.cpp.o
+cc: warning - lang-c++ is deprecated
+[ 99%] Building CXX object CMakeFiles/cpptrace-lib.dir/src/platform/memory_mapping.cpp.o
+cc: warning - lang-c++ is deprecated
+[100%] Linking CXX static library libcpptrace.a
+gmake[4]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+[100%] Built target cpptrace-lib
+gmake[3]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+gmake[2]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o/build'
+-- Install configuration: "Release"
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/zstd/zstdTargets.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/zstd/zstdTargets-release.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/zstd/zstdConfig.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/zstd/zstdConfigVersion.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/pkgconfig/libzstd.pc
+-- Installing: /tmp/staging/x86_64//usr/local/include/zdict.h
+-- Installing: /tmp/staging/x86_64//usr/local/include/zstd.h
+-- Installing: /tmp/staging/x86_64//usr/local/include/zstd_errors.h
+-- Installing: /tmp/staging/x86_64//usr/local/lib/libzstd.a
+-- Installing: /tmp/staging/x86_64//usr/local/lib/libdwarf.a
+-- Installing: /tmp/staging/x86_64//usr/local/include/libdwarf.h
+-- Installing: /tmp/staging/x86_64//usr/local/include/dwarf.h
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/libdwarf/libdwarfConfig.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/libdwarf/libdwarfConfigVersion.cmake
+-- Up-to-date: /tmp/staging/x86_64//usr/local/lib/libdwarf.a
+-- Up-to-date: /tmp/staging/x86_64//usr/local/include/libdwarf.h
+-- Up-to-date: /tmp/staging/x86_64//usr/local/include/dwarf.h
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/libdwarf/libdwarf-targets.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/libdwarf/libdwarf-targets-release.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/pkgconfig/libdwarf.pc
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/libdwarf/Findzstd.cmake
+-- Up-to-date: /tmp/staging/x86_64//usr/local/include
+-- Installing: /tmp/staging/x86_64//usr/local/include/ctrace
+-- Installing: /tmp/staging/x86_64//usr/local/include/ctrace/ctrace.h
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/gdb_jit.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/from_current.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/basic.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/utils.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/formatting.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/exceptions.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/exceptions_macros.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/cpptrace.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/forward.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/io.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/from_current_macros.hpp
+-- Up-to-date: /tmp/staging/x86_64//usr/local/include
+-- Up-to-date: /tmp/staging/x86_64//usr/local/include/cpptrace
+-- Installing: /tmp/staging/x86_64//usr/local/include/cpptrace/version.hpp
+-- Installing: /tmp/staging/x86_64//usr/local/lib/libcpptrace.a
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/cpptrace/cpptrace-config.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/cpptrace/cpptrace-config-version.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/cpptrace/cpptrace-targets.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/cpptrace/cpptrace-targets-release.cmake
+-- Installing: /tmp/staging/x86_64//usr/local/lib/cmake/cpptrace/Findzstd.cmake
+make[1]: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace/nto-x86_64-o'
+make: Leaving directory '/tmp/qnx_ws/build-files/ports/cpptrace'

@@ -1,0 +1,95 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAF60+7EF0AF60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from Hard Disk...
+
+QNX v1.2d Boot Loader: [10;35H ..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:21
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+sleep 15; mkdir -p /tmp/t && cd /tmp/t && curl -s --retry 10 --retry-connrefused --retry-delay 2 -O http://10.0.2.2:8000/files.txt && for f in $(cat files.txt); do curl -s -O http://10.0.2.2:8000/$f; chmod +x $f; done && ls -la; echo __PW_DONE_""0__ rc=$?
+total 4340
+drwxr-xr-x  2 root root   4096 2026-12-09 17:16 .
+drwxrwxrwt  3 root root   4096 2026-12-09 17:16 ..
+-rwxr-xr-x  1 root root 216856 2026-12-09 17:16 cleanup_immediately_unittest
+-rwxr-xr-x  1 root root 212880 2026-12-09 17:16 cleanup_with_absolute_prefix_unittest
+-rwxr-xr-x  1 root root 212880 2026-12-09 17:16 cleanup_with_relative_prefix_unittest
+-rwxr-xr-x  1 root root 231968 2026-12-09 17:16 demangle_unittest
+-rwxr-xr-x  1 root root    240 2026-12-09 17:16 files.txt
+-rwxr-xr-x  1 root root 328840 2026-12-09 17:16 logging_custom_prefix_unittest
+-rwxr-xr-x  1 root root 329632 2026-12-09 17:16 logging_unittest
+-rwxr-xr-x  1 root root 245832 2026-12-09 17:16 stl_logging_unittest
+-rwxr-xr-x  1 root root 222032 2026-12-09 17:16 symbolize_unittest
+-rwxr-xr-x  1 root root 212440 2026-12-09 17:16 utilities_unittest
+__PW_DONE_0__ rc=0
+# cd /tmp/t; for b in *_unittest; do "./$b" > "$b.out" 2>&1; rc=$?; echo GLOG_BIN $b rc=$rc; tail -5 "$b.out"; done; echo __PW_DONE_""1__ rc=$?
+GLOG_BIN cleanup_immediately_unittest rc=0
+Passed 1 tests
+
+PASS
+GLOG_BIN cleanup_with_absolute_prefix_unittest rc=0
+E20261209 17:16:16.596383     1 cleanup_with_absolute_prefix_unittest.cc:68] cleanup test
+E20261209 17:16:16.597150     1 cleanup_with_absolute_prefix_unittest.cc:68] cleanup test
+Passed 1 tests
+
+PASS
+GLOG_BIN cleanup_with_relative_prefix_unittest rc=0
+Could not create log file: No such file or directory
+COULD NOT CREATE LOGFILE '20261209-171616.802818'!
+Passed 1 tests
+
+PASS
+GLOG_BIN demangle_unittest rc=1
+Check failed: !(f.fail())
+GLOG_BIN logging_custom_prefix_unittest rc=134
+    @         2d5eef63de  (unknown)
+    @         2d5eef64c0  (unknown)
+    @         2d5eeeac94  (unknown)
+    @         2d5eeee706  (unknown)
+Abort (core dumped) 
+GLOG_BIN logging_unittest rc=134
+    @         1cc8a4b7be  (unknown)
+    @         1cc8a4b8a0  (unknown)
+    @         1cc8a40412  (unknown)
+    @         1cc8a43db6  (unknown)
+Abort (core dumped) 
+GLOG_BIN stl_logging_unittest rc=0
+PASS
+GLOG_BIN symbolize_unittest rc=134
+    @         2b5d5bc479  (unknown)
+    @         2b5d5b8c4c  (unknown)
+    @         2b5d5b6687  (unknown)
+    @         2b5d5b7c96  (unknown)
+Abort (core dumped) 
+GLOG_BIN utilities_unittest rc=0
+F20261209 17:16:18.965771     1 utilities.cc:365] Check failed: !IsGoogleLoggingInitialized() You called InitGoogleLogging() twice!
+*** Check failure stack trace: ***
+Passed 2 tests
+
+PASS
+__PW_DONE_1__ rc=0
