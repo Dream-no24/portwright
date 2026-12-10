@@ -134,15 +134,20 @@ rules:
 
   - id: qnx-dl-pthread-in-libc
     category: linker
-    verified: false  # TODO-verify: Confirm whether QNX 8.0 provides stub libdl/libpthread or requires omitting -ldl/-lpthread
-    regex: "(cannot find -ldl|cannot find -lpthread)"
+    verified: false  # libdl/libpthread absence confirmed on the SDP (2026-12-05 probe); generic conditioning not yet on-target verified
+    regex: "cannot find -(?:ldl|lpthread|lrt)"
     explanation: >-
-      On QNX Neutrino, POSIX threads (pthread_*) and dynamic linking (dlopen/dlsym/dladdr)
-      are built directly into libc, so passing `-ldl` or `-lpthread` may fail on
-      toolchains without compatibility stubs (TODO-verify QNX 8.0 linker stubs).
+      On QNX Neutrino, POSIX threads (pthread_*), dynamic linking (dlopen/dlsym/dladdr)
+      and the real-time helpers are built directly into libc, so passing `-ldl`,
+      `-lpthread` or `-lrt` fails on toolchains without compatibility stubs. This
+      hits test executables as often as libraries: any CMakeLists.txt (including
+      test subdirectories) or *.cmake file that appends the flag breaks the build.
     fix_recipe: >-
-      Condition `-ldl` and `-lpthread` on `NOT QNX` in CMake/Makefile (`if(NOT QNX)`
-      or `CMAKE_DL_LIBS` / `Threads::Threads`).
+      Condition the flags on NOT QNX everywhere in the tree: wrap
+      target_link_libraries/link_libraries entries (pthread, dl, -lpthread, -ldl,
+      -lrt) and add_compile_options/target_*_options/set(CMAKE_*FLAGS) occurrences
+      in `if(CMAKE_SYSTEM_NAME STREQUAL "QNX") ... else() ... endif()`, keeping the
+      Linux branch unchanged (or use CMAKE_DL_LIBS / Threads::Threads).
     doc_url: "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/dlopen.html"
 
   - id: qnx-no-eventfd-timerfd
@@ -331,11 +336,11 @@ rules:
 
   - id: qnx-posix-xopen-conflict
     category: headers
-    verified: false  # 2026-12-09: eval-round3 aws-c-common proved -D_QNX_SOURCE alone does not clear sys/platform.h:161
+    verified: false  # 2026-12-09: eval-round3 C library port proved -D_QNX_SOURCE alone does not clear sys/platform.h:161
     regex: "This POSIX_C_SOURCE is unsuported with XOPEN_SOURCE"
     explanation: >-
       QNX <sys/platform.h> fails compilation when incompatible _POSIX_C_SOURCE and _XOPEN_SOURCE
-      values are defined simultaneously (observed in eval-round3 aws-c-common). Adding _QNX_SOURCE
+      values are defined simultaneously (observed in eval-round3 C library port). Adding _QNX_SOURCE
       alone does not clear project-supplied -D_POSIX_C_SOURCE / -D_XOPEN_SOURCE flags.
     fix_recipe: >-
       Inspect CMakeLists.txt / cmake/*.cmake and guard or remove conflicting _POSIX_C_SOURCE /

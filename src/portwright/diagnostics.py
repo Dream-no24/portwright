@@ -31,6 +31,10 @@ _LD_CANNOT_FIND_RE = re.compile(
     r"(?:^|\s)(?:[\w./+-]*ld|qcc|q\+\+):.*?cannot find (?P<lib>-l\S+)"
 )
 
+# Bare linker complaint without a driver prefix (some wrappers print only
+# `cannot find -lpthread`).
+_LD_CANNOT_FIND_BARE_RE = re.compile(r"^cannot find (?P<lib>-l\S+)")
+
 _LD_MULTI_DEF_RE = re.compile(
     r"^(?:(?P<file>[^:\n]+):(?:\([^)]+\):)?\s*)?multiple definition of [`'](?P<symbol>[^'`]+)'"
 )
@@ -69,6 +73,138 @@ _AR_LD_ERROR_RE = re.compile(
     r"(?P<message>(?:unrecognized|cannot |no input|relocation|incompatible|failed|creating|"
     r".+?:\s*(?:No such file|not found|truncated|file format not recognized|Error )).+)$"
 )
+
+# Archiver (ar/ranlib/libtool) object-not-found line inside a FAILED ninja block:
+#   ar: src/core/CMakeFiles/core.dir/array.cc.o: No such file or directory
+_MISSING_OBJ_RE = re.compile(
+    r"(?P<obj>\S+\.o):\s*(?:No such file or directory|not found)", re.I
+)
+
+
+@dataclass(frozen=True)
+class ArchiveMissingContext:
+    """Evidence for a ninja archive step that failed on never-produced objects.
+
+    When ninja stops on a static-library archive step because an object file is
+    missing, the real cause is an earlier compile step (or a source that was
+    never scheduled for compilation at all). This context preserves the
+    verbatim compiler error lines that preceded the archive failure so log
+    extracts and fixer prompts carry the root cause, not just `ar: ...: No
+    such file or directory`.
+    """
+
+    target: str
+    failed_block_line: int
+    failed_block: tuple[str, ...]
+    missing_objects: tuple[str, ...]
+    compiler_errors: tuple[tuple[int, str], ...]
+    object_sources: tuple[str, ...]
+
+    @property
+    def has_compiler_error(self) -> bool:
+        return bool(self.compiler_errors)
+
+
+def missing_objects_in_text(text: str) -> tuple[str, ...]:
+    """Return unique `<obj>.o` paths reported as missing in `text` (archiver lines)."""
+    return tuple(dict.fromkeys(m.group("obj") for m in _MISSING_OBJ_RE.finditer(text)))
+
+
+def object_source_name(obj_path: str) -> str | None:
+    """Derive the translation-unit source name from a CMake object path.
+
+    `src/core/CMakeFiles/core.dir/array.cc.o` -> `array.cc`
+    `CMakeFiles/demo.dir/src/net.cpp.o`        -> `src/net.cpp`
+    Returns None for paths that do not look like a CMake object file.
+    """
+    p = obj_path.replace("\\", "/")
+    base = p.rsplit("/", 1)[-1]
+    if not base.endswith(".o"):
+        return None
+    # CMake keeps the source path after the `<target>.dir/` marker and appends
+    # `.o`, so the source name is the marker tail minus the trailing `.o`.
+    after_dir = p.rsplit(".dir/", 1)[-1] if ".dir/" in p else base
+    return after_dir[: -len(".o")] or None
+
+
+def _tu_matches_error(obj_source: str | None, error_file: str) -> bool:
+    if not obj_source:
+        return False
+    err_base = error_file.replace("\\", "/").rsplit("/", 1)[-1]
+    obj_base = obj_source.replace("\\", "/").rsplit("/", 1)[-1]
+    return err_base == obj_base
+
+
+def _iter_compiler_error_lines(log_text: str):
+    for i, raw_line in enumerate(log_text.splitlines()):
+        stripped = raw_line.strip()
+        if not stripped:
+            continue
+        m = _GCC_DIAG_RE.match(stripped)
+        if m and m.group("severity") in ("fatal error", "error"):
+            yield i + 1, raw_line
+            continue
+        dm = _DRIVER_ERROR_RE.match(stripped)
+        if dm and not dm.group("message").strip().isdigit():
+            yield i + 1, raw_line
+
+
+def archive_missing_context(log_text: str) -> ArchiveMissingContext | None:
+    """Extract a ninja archive failure caused by missing objects, with the
+    earlier compiler errors preserved verbatim.
+
+    Returns None when the log contains no such archive failure (normal builds,
+    plain compile errors, or link failures without missing objects).
+    """
+    lines = log_text.splitlines()
+    compiler_errors_all = list(_iter_compiler_error_lines(log_text))
+    idx = 0
+    while idx < len(lines):
+        stripped = lines[idx].strip()
+        failed_match = _NINJA_FAILED_RE.match(stripped)
+        if not failed_match:
+            idx += 1
+            continue
+        # Collect the verbatim FAILED block (same block end rules as
+        # parse_diagnostics: next progress/FAILED/ninja/cmake marker or 60 lines).
+        block: list[str] = [stripped]
+        j = idx + 1
+        while j < len(lines) and len(block) < 60:
+            nxt_s = lines[j].strip()
+            if (
+                _NINJA_PROGRESS_RE.match(nxt_s)
+                or _NINJA_FAILED_RE.match(nxt_s)
+                or _NINJA_ERROR_RE.match(nxt_s)
+                or _NINJA_STOPPED_RE.match(nxt_s)
+                or _CMAKE_ERROR_RE.match(nxt_s)
+            ):
+                break
+            block.append(lines[j])
+            j += 1
+        block_text = "\n".join(block)
+        missing = list(missing_objects_in_text(block_text))
+        if missing:
+            obj_sources = [s for s in (object_source_name(o) for o in missing) if s]
+            tu_errors = [
+                (ln, line)
+                for ln, line in compiler_errors_all
+                if ln - 1 < idx
+                and any(_tu_matches_error(src, _GCC_DIAG_RE.match(line.strip()).group("file"))
+                        if _GCC_DIAG_RE.match(line.strip()) else False
+                        for src in obj_sources)
+            ]
+            if not tu_errors:
+                tu_errors = [(ln, line) for ln, line in compiler_errors_all if ln - 1 < idx][:20]
+            return ArchiveMissingContext(
+                target=failed_match.group("target").strip(),
+                failed_block_line=idx + 1,
+                failed_block=tuple(block),
+                missing_objects=tuple(missing),
+                compiler_errors=tuple(tu_errors),
+                object_sources=tuple(obj_sources),
+            )
+        idx = j if j > idx else idx + 1
+    return None
 
 
 @dataclass(frozen=True)
@@ -293,7 +429,9 @@ def parse_diagnostics(log_text: str, include_notes: bool = False) -> list[Diagno
             continue
 
         # 6. Linker missing library (`cannot find -lsocket`, `cannot find -ldl`, etc.)
-        cannot_find_match = _LD_CANNOT_FIND_RE.search(stripped)
+        cannot_find_match = _LD_CANNOT_FIND_RE.search(stripped) or _LD_CANNOT_FIND_BARE_RE.match(
+            stripped
+        )
         if cannot_find_match:
             lib = cannot_find_match.group("lib")
             _add(

@@ -192,7 +192,7 @@ def test_context_includes_cmake_beyond_80_lines_mentioned_files_and_configure_lo
         "CMake Error: The following variables are used in this project, but they are set to NOTFOUND.\n"
         "Please set them:\n"
         "EXECINFO_LIBRARY (ADVANCED)\n"
-        "    linked by target \"g3log\"\n",
+        "    linked by target \"demolog\"\n",
         encoding="utf-8",
     )
 
@@ -278,13 +278,13 @@ def test_context_includes_cmake_included_subfiles_without_keyword_match(
 
 
 def test_cmake_referenced_files_keeps_fourth_include_and_sorts_by_keywords(tmp_path: Path) -> None:
-    # g3log 2.6 CMakeLists.txt의 실제 include 순서(raw 98/103/116/121행) 재현:
+    # 프로젝트 CMakeLists.txt의 include 순서(4개) 재현:
     # 4번째 include(Build.cmake)가 상한 컷으로 누락됐던 회귀를 잡는다.
     (tmp_path / "CMakeLists.txt").write_text(
-        "include(${g3log_SOURCE_DIR}/Options.cmake)\n"
-        "include(${g3log_SOURCE_DIR}/iOSBuild.cmake)\n"
-        "include(${g3log_SOURCE_DIR}/GenerateMacroDefinitionsFile.cmake)\n"
-        "include(${g3log_SOURCE_DIR}/Build.cmake)\n",
+        "include(${demolog_SOURCE_DIR}/Options.cmake)\n"
+        "include(${demolog_SOURCE_DIR}/iOSBuild.cmake)\n"
+        "include(${demolog_SOURCE_DIR}/GenerateMacroDefinitionsFile.cmake)\n"
+        "include(${demolog_SOURCE_DIR}/Build.cmake)\n",
         encoding="utf-8",
     )
     (tmp_path / "Options.cmake").write_text(
@@ -296,7 +296,7 @@ def test_cmake_referenced_files_keeps_fourth_include_and_sorts_by_keywords(tmp_p
         encoding="utf-8",
     )
     (tmp_path / "GenerateMacroDefinitionsFile.cmake").write_text(
-        "set(G3LOG_MACROS_FILE macros.h)\n",
+        "set(DEMOLOG_MACROS_FILE macros.h)\n",
         encoding="utf-8",
     )
     (tmp_path / "Build.cmake").write_text(
@@ -568,7 +568,7 @@ def test_autoport_collect_diagnostics_merges_configure_log_and_never_zero_on_fai
         "CMake Error: The following variables are used in this project, but they are set to NOTFOUND.\n"
         "Please set them:\n"
         "EXECINFO_LIBRARY (ADVANCED)\n"
-        "    linked by target \"g3log\"\n",
+        "    linked by target \"demolog\"\n",
         encoding="utf-8",
     )
     truncated_stdout = (
@@ -583,3 +583,129 @@ def test_autoport_collect_diagnostics_merges_configure_log_and_never_zero_on_fai
     fallback_diags = autoport._collect_diagnostics(empty_dir, 1, "weird custom tool failed silently\n")
     assert len(fallback_diags) == 1
     assert fallback_diags[0].tool == "build"
+
+
+def test_prompt_forces_call_stack_sub_cmake_files_and_options_for_notfound(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # Observed upstream shape: the Backtrace detection lives in Build.cmake,
+    # guarded by an option in Options.cmake; the log names Build.cmake:107.
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.5)\nproject(demo CXX)\n"
+        "include(${demo_SOURCE_DIR}/Options.cmake)\n"
+        "include(${demo_SOURCE_DIR}/Build.cmake)\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Options.cmake").write_text(
+        "option(ENABLE_BACKTRACE \"capture stack traces\" ON)\n"
+        "option(USE_DYNAMIC_LOGGING_LEVELS \"dynamic levels\" OFF)\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Build.cmake").write_text(
+        "# build configuration\n"
+        "if(ENABLE_BACKTRACE)\n"
+        "  find_package(Backtrace)\n"
+        "endif()\n"
+    )
+    captured_prompts: list[str] = []
+
+    def fake_urlopen(req, timeout: int = 120):  # noqa: ANN001
+        body = json.loads(req.data.decode("utf-8"))
+        captured_prompts.append(body["messages"][1]["content"])
+        return _chat_response({"diagnosis": "guard backtrace for QNX", "edits": []})
+
+    monkeypatch.setenv("PORTWRIGHT_LLM", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-dummy")
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    diags = [
+        Diagnostic(
+            severity="error",
+            message="Could NOT find Backtrace (missing: Backtrace_INCLUDE_DIR)",
+            tool="cmake",
+            raw="CMake Error at /usr/local/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:233 (message):\n"
+            "  Could NOT find Backtrace (missing: Backtrace_INCLUDE_DIR)\n"
+            "Call Stack (most recent call first):\n"
+            "  /usr/local/share/cmake-3.31/Modules/FindBacktrace.cmake:101 (find_package_handle_standard_args)\n"
+            "  Build.cmake:107 (FIND_PACKAGE)\n"
+            "  CMakeLists.txt:131 (include)\n",
+        ),
+    ]
+    llmfix.propose_and_apply(tmp_path, diags)
+    assert captured_prompts
+    prompt = captured_prompts[0]
+    assert "Build.cmake" in prompt
+    assert "NOTFOUND detection logic" in prompt
+    assert "### ### " not in prompt
+    assert "\n### Build.cmake (NOTFOUND detection logic" in prompt
+    assert "find_package(Backtrace)" in prompt
+    assert "Backtrace_INCLUDE_DIR" in prompt
+    assert "Failure classification: external-dependency" in prompt
+    assert "guarded QNX branch" in prompt
+
+
+def test_prompt_negative_control_no_notfound_section_for_code_port_errors(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.5)\nproject(demo CXX)\n", encoding="utf-8"
+    )
+    captured_prompts: list[str] = []
+
+    def fake_urlopen(req, timeout: int = 120):  # noqa: ANN001
+        body = json.loads(req.data.decode("utf-8"))
+        captured_prompts.append(body["messages"][1]["content"])
+        return _chat_response({"diagnosis": "none", "edits": []})
+
+    monkeypatch.setenv("PORTWRIGHT_LLM", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-dummy")
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    diags = [
+        Diagnostic(
+            severity="error",
+            message="sys/epoll.h: No such file or directory",
+            file="/project/src/net.cpp",
+            line=14,
+            tool="compiler",
+        ),
+    ]
+    llmfix.propose_and_apply(tmp_path, diags)
+    assert captured_prompts
+    assert "NOTFOUND detection logic" not in captured_prompts[0]
+    assert "never-produced objects" not in captured_prompts[0]
+
+
+def test_prompt_includes_missing_object_archive_context(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.5)\nproject(demo CXX)\n", encoding="utf-8"
+    )
+    captured_prompts: list[str] = []
+
+    def fake_urlopen(req, timeout: int = 120):  # noqa: ANN001
+        body = json.loads(req.data.decode("utf-8"))
+        captured_prompts.append(body["messages"][1]["content"])
+        return _chat_response({"diagnosis": "none", "edits": []})
+
+    monkeypatch.setenv("PORTWRIGHT_LLM", "openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-dummy")
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    diags = [
+        Diagnostic(
+            severity="error",
+            message="src/core/CMakeFiles/core.dir/array.cc.o: No such file or directory",
+            tool="archiver",
+            raw="FAILED: [code=1] src/core/libcore.a \n"
+            "ar: src/core/CMakeFiles/core.dir/array.cc.o: No such file or directory\n",
+        ),
+    ]
+    llmfix.propose_and_apply(tmp_path, diags)
+    assert captured_prompts
+    prompt = captured_prompts[0]
+    assert "Archive step failed on never-produced objects" in prompt
+    assert "src/core/CMakeFiles/core.dir/array.cc.o" in prompt
+    assert "(source: array.cc)" in prompt
+    assert "never scheduled for compilation" in prompt

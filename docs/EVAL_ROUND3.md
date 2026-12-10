@@ -21,7 +21,7 @@ In-scope denominator used below: 15 projects minus the two outside automation (z
 | Setting | Builds with no human edit |
 | --- | --- |
 | Rules only (round 2) | 7 of 15 (7 of 13 in scope) |
-| Rules + free model (Groq `openai/gpt-oss-120b`, edits kept only if the next build has fewer errors) | **9 of 15** (9 of 13 in scope): glog and dlt-daemon now build |
+| Rules + free model (Groq `openai/gpt-oss-120b`, edits kept only if the next build has fewer errors) | **9 of 15** (9 of 13 in scope) in this round (2026-12-05): glog and dlt-daemon now build. Superseded by Round 4 (2026-12-10): **11 of 15**, see [EVAL_ROUND4.md](EVAL_ROUND4.md) |
 The model step was throttled by the free tier (HTTP 429 on several projects), so this is a lower bound for the model step. No paid model was used.
 
 ## 3. New held-out set (5 projects not run before, rules frozen)
@@ -35,7 +35,7 @@ The model step was throttled by the free tier (HTTP 429 on several projects), so
 Result on the fresh set: **2 of 5** with rules only (2 of 3 if the two that need human design are set aside). Together with the 4 held-out projects of round 2 (libxml2 builds): **3 of 9** never-seen projects build with rules only.
 
 ## 4. Effort baseline
-qnx-ports engineers' own ports of the 15 evaluated projects (same upstream tag, `docs/qnx_ports_ground_truth.json`): median **2 commits, 39 changed lines, 2 non-test files** per project (all 56 recorded projects: 2 commits, 57 lines). portwright's automatic run: median **12 seconds** per project (maximum 75 s, 27 runs in round 3, build iterations included). Build-only; a human port also includes testing, which we did not measure here.
+qnx-ports engineers' own ports of the 15 evaluated projects (same upstream tag, `docs/qnx_ports_ground_truth.json`): median **2 commits, 39 changed lines, 2 non-test files** per project (all 56 recorded projects: 2 commits, 57 lines). portwright's automatic run in this round: median **12 seconds** per project (maximum 75 s, 27 rule-path runs in round 3, build iterations included; `logs/eval-round3/`). Model-assisted runs take longer: in Round 4 the 11 model-assisted runs took a median of 522 s (167 to 1200 s, `logs/eval-round4/results.tsv`). Build-only; a human port also includes testing, which we did not measure here.
 
 ## Honest limits
 Build success is not port success: tests were not run in this evaluation. The 13-project denominator is our own classification, shown in section 1 so that it can be challenged. Round-2 11 projects were used to write rules, so only sections 3 and the round-2 held-out four are unseen data.

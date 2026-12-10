@@ -1,0 +1,6 @@
+[ 54/96] Building CXX object src/core/CMakeFiles/core.dir/exception.cc.o
+/src/core/array.cc:41:10: fatal error: sys/epoll.h: No such file or directory
+compilation terminated.
+FAILED: [code=1] src/core/libcore.a 
+ar: src/core/CMakeFiles/core.dir/array.cc.o: No such file or directory
+ninja: build stopped: cannot make progress due to previous errors.

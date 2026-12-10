@@ -252,21 +252,118 @@ class Patcher:
     def sys_errno_h(self, _d=None) -> bool:
         return self._header_swap("sys/errno.h", "errno.h", "qnx-sys-errno-h")
 
+    def _cmake_files_for_libc_rules(self) -> list[Path]:
+        cands: list[Path] = []
+        for pat in ("CMakeLists.txt", "*.cmake"):
+            for p in sorted(self.root.rglob(pat)):
+                if p.is_file() and not any(s in p.parts for s in SKIP_DIRS):
+                    cands.append(p)
+        seen: set[Path] = set()
+        unique: list[Path] = []
+        for p in cands:
+            rp = p.resolve()
+            if rp not in seen:
+                seen.add(rp)
+                unique.append(p)
+        return unique
+
     def dl_pthread_in_libc(self, _d=None) -> bool:
-        top = self._top_cmake()
-        if not top:
-            return False
-        def fix(t: str) -> str:
-            if "portwright: qnx-dl-pthread-in-libc" in t:
-                return t
-            pat = re.compile(r"^([ \t]*)(target_link_libraries[ \t]*\([^)\n]*\b(?:pthread|dl)\b[^)\n]*\))([^\n]*)$", re.M)
-            def sub(m):
-                indent, call, rest = m.group(1), m.group(2), m.group(3)
-                qnx_call = re.sub(r"\b(?:pthread|dl)\b", "c", call)
-                return (f"{indent}# portwright: qnx-dl-pthread-in-libc - pthread/dl are built into libc on QNX\n"
-                        f"{indent}if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n{indent}  {qnx_call}\n{indent}else()\n{indent}  {call}\n{indent}endif(){rest}")
-            return pat.sub(sub, t)
-        return self._rw(top, fix, "qnx-dl-pthread-in-libc", f"omit -lpthread/-ldl on QNX ({top.relative_to(self.root)})")
+        # Generic across the whole tree (library and TEST subdirectories alike):
+        # condition link_libraries/target_link_libraries entries and bare
+        # -lpthread/-ldl/-lrt linker flags on NOT QNX; pthread, dl and rt live
+        # inside libc on QNX, so the flags must simply not be passed there.
+        # Token boundaries are whitespace, parentheses or quotes only, so a path
+        # component (/opt/pthread, -I/x/dl) or hyphenated flag (-pthread, foo-dl)
+        # is never treated as a library name and stays untouched.
+        tok_l, tok_r = r"(?<=[\s(\"])", r"(?=[\s)\"])"
+        flag_re = re.compile(tok_l + r"-(?:lpthread|ldl|lrt)" + tok_r + r"[ \t]?")
+        # Bare library names are only meaningful as link_libraries() items.
+        bare_re = re.compile(tok_l + r"(?:pthread|dl)" + tok_r + r"[ \t]?")
+        call_re = re.compile(
+            r"^([ \t]*)((?:target_)?link_libraries[ \t]*\([^)\n]*\))([^\n]*)$", re.M
+        )
+        flag_cmd_re = re.compile(
+            r"^([ \t]*)(\w*(?:compile|link)_options[ \t]*\([^)\n]*\)|set[ \t]*\(\s*CMAKE_\w*FLAGS[^)\n]*\))([^\n]*)$", re.M | re.I
+        )
+
+        scope_kw = {"PRIVATE", "PUBLIC", "INTERFACE", "LINK_PRIVATE", "LINK_PUBLIC", "BEFORE"}
+        arg_call_re = re.compile(r"^(\w+)([ \t]*)\(([^)]*)\)(.*)$", re.S)
+        tok_re = re.compile(r'"[^"]*"|\S+')
+        # Calls whose arguments are a plain item list (optionally with scope keywords).
+        list_call_re = re.compile(r"(?:target_)?(?:link_libraries|link_options|compile_options)$|add_(?:link|compile)_options$", re.I)
+
+        def is_link_call(call: str) -> bool:
+            return bool(re.match(r"(?:target_)?link_libraries\b", call))
+
+        def split_call(call: str):
+            m = arg_call_re.match(call)
+            if not m or not list_call_re.match(m.group(1)):
+                return None
+            name = m.group(1)
+            toks = tok_re.findall(m.group(3))
+            head = toks[:1] if name.lower().startswith("target_") else []
+            return name, m.group(2), head, toks[len(head):], m.group(4)
+
+        def tidy_items(call: str) -> str:
+            # After removal: drop empty "" items and scope keywords (PRIVATE/PUBLIC/...)
+            # that no longer have any item behind them.
+            parts = split_call(call)
+            if not parts:
+                return call
+            name, sp, head, items, tail = parts
+            items = [i for i in items if i != '""']
+            kept = [
+                it for n, it in enumerate(items)
+                if not (it in scope_kw and (n + 1 == len(items) or items[n + 1] in scope_kw))
+            ]
+            return f"{name}{sp}({' '.join(head + kept)}){tail}"
+
+        def strip_flags(call: str) -> str:
+            stripped = flag_re.sub("", call)
+            if is_link_call(stripped):
+                stripped = bare_re.sub("", stripped)
+            stripped = re.sub(r"[ \t]+", " ", stripped).replace("( ", "(").replace(" )", ")")
+            stripped = stripped.replace(' ")', '")').replace(' " ', '" ')
+            stripped = stripped.strip()
+            if not stripped:
+                return call
+            return tidy_items(stripped) if stripped != call else call
+
+        def empty_link_call(call: str) -> bool:
+            # link_libraries()/target_link_libraries(t [PRIVATE])/add_link_options()/
+            # target_link_options(t PRIVATE)/add_compile_options()/set(CMAKE_*_FLAGS "")
+            # with nothing left: drop the call on QNX instead of emitting it.
+            parts = split_call(call)
+            if parts:
+                return all(i in scope_kw or i == '""' for i in parts[3])
+            m = re.match(r"set[ \t]*\(\s*CMAKE_\w*FLAGS\s+((?:\"\"\s*)*)\)", call, re.I)
+            return bool(m)
+
+        changed = False
+        for path in self._cmake_files_for_libc_rules():
+            def fix(t: str) -> str:
+                if "portwright: qnx-dl-pthread-in-libc" in t:
+                    return t
+
+                def sub(m: re.Match) -> str:
+                    indent, call, rest = m.group(1), m.group(2), m.group(3)
+                    qnx_call = strip_flags(call)
+                    if qnx_call == call:
+                        return m.group(0)
+                    header = f"{indent}# portwright: qnx-dl-pthread-in-libc - pthread/dl/rt are built into libc on QNX\n"
+                    if empty_link_call(qnx_call):
+                        return f"{header}{indent}if(NOT CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n{indent}  {call}\n{indent}endif(){rest}"
+                    return (
+                        f"{header}{indent}if(CMAKE_SYSTEM_NAME STREQUAL \"QNX\")\n{indent}  {qnx_call}\n"
+                        f"{indent}else()\n{indent}  {call}\n{indent}endif(){rest}"
+                    )
+
+                new = call_re.sub(sub, t)
+                new = flag_cmd_re.sub(sub, new)
+                return new
+
+            changed |= self._rw(path, fix, "qnx-dl-pthread-in-libc", f"omit -lpthread/-ldl/-lrt on QNX ({path.relative_to(self.root)})")
+        return changed
 
     def termios_crtscts(self, diag=None) -> bool:
         guard = (

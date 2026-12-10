@@ -223,3 +223,80 @@ def test_qnx_libc_builtins_pthread_dl_are_not_blocked(tmp_path: Path) -> None:
     assert v.category == envcheck.CATEGORY_CODE_PORT
     assert v.blocked is False
     assert not v.missing
+
+
+def test_notfound_call_stack_names_sub_cmake_files(tmp_path: Path) -> None:
+    # Sub-CMake call stack shape: the find_package lives in a sub-CMake file,
+    # not the top-level CMakeLists.txt, so the verdict must name that file.
+    diags = [
+        Diagnostic(
+            severity="error",
+            message="Could NOT find Backtrace (missing: Backtrace_INCLUDE_DIR)",
+            tool="cmake",
+            raw="CMake Error at /usr/local/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:233 (message):\n"
+            "  Could NOT find Backtrace (missing: Backtrace_INCLUDE_DIR)\n"
+            "Call Stack (most recent call first):\n"
+            "  /usr/local/share/cmake-3.31/Modules/FindBacktrace.cmake:101 (find_package_handle_standard_args)\n"
+            "  Build.cmake:107 (FIND_PACKAGE)\n"
+            "  CMakeLists.txt:131 (include)\n",
+        ),
+    ]
+    v = envcheck.classify_failure(diags, tmp_path)
+    assert v.notfound_vars == ("Backtrace_INCLUDE_DIR",)
+    assert ("Build.cmake", 107) in v.cmake_refs
+    # CMake-shipped module paths are excluded: they are not project files.
+    assert all("FindPackageHandleStandardArgs" not in f for f, _ in v.cmake_refs)
+    assert all("FindBacktrace" not in f for f, _ in v.cmake_refs)
+    assert "Build.cmake" in v.hint()
+
+
+def test_notfound_include_dir_usage_lists_sub_cmake_files_by_variable(tmp_path: Path) -> None:
+    (tmp_path / "Options.cmake").write_text(
+        "option(WITH_TESTS \"unit tests\" ON)\n", encoding="utf-8"
+    )
+    (tmp_path / "Build.cmake").write_text(
+        "find_path(Backtrace_INCLUDE_DIR NAMES execinfo.h)\n", encoding="utf-8"
+    )
+    (tmp_path / "iOSBuild.cmake").write_text(
+        "if(APPLE)\n  set(CMAKE_OSX_ARCHITECTURES arm64)\nendif()\n", encoding="utf-8"
+    )
+    diags = [
+        Diagnostic(
+            severity="error",
+            message="CMake Error: The following variables are used in this project, but they are set to NOTFOUND.",
+            tool="cmake",
+            raw="Backtrace_INCLUDE_DIR\n"
+            "   used as include directory in directory /project/sample-logger\n",
+        ),
+    ]
+    v = envcheck.classify_failure(diags, tmp_path)
+    # The usage line points at a directory outside the root: no in-root files.
+    assert v.cmake_refs == ()
+    diags[0] = Diagnostic(
+        severity="error",
+        message=diags[0].message,
+        tool="cmake",
+        raw=f"Backtrace_INCLUDE_DIR\n   used as include directory in directory {tmp_path}\n",
+    )
+    v = envcheck.classify_failure(diags, tmp_path)
+    assert v.cmake_refs, "files in the used-as-include directory must be listed"
+    assert v.cmake_refs[0][0] == "Build.cmake"
+    assert all(f in {"Build.cmake", "iOSBuild.cmake", "Options.cmake"} for f, _ in v.cmake_refs)
+
+
+def test_code_port_failure_has_no_cmake_refs(tmp_path: Path) -> None:
+    # Negative control: ordinary in-tree compiler diagnostics must not invent
+    # sub-CMake references.
+    diags = [
+        Diagnostic(
+            severity="error",
+            message="sys/epoll.h: No such file or directory",
+            file="/project/src/net.cpp",
+            line=14,
+            tool="compiler",
+        ),
+    ]
+    v = envcheck.classify_failure(diags, tmp_path)
+    assert v.category == envcheck.CATEGORY_CODE_PORT
+    assert v.cmake_refs == ()
+    assert v.notfound_vars == ()

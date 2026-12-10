@@ -57,9 +57,26 @@ _CMAKE_FIND_MODULE_RE = re.compile(r"Find([A-Za-z][\w-]*)\.cmake")
 
 # "The following variables are used in this project, but they are set to NOTFOUND."
 # followed by variable names such as EXECINFO_LIBRARY / ZLIB_INCLUDE_DIR.
+# Mixed-case module variables (e.g. Foo_INCLUDE_DIR from CMake's own
+# FindBacktrace.cmake) must be caught too.
 _CMAKE_NOTFOUND_RE = re.compile(r"set to NOTFOUND")
 _CMAKE_NOTFOUND_VAR_RE = re.compile(
-    r"\b([A-Z][A-Z0-9_]*(?:_LIBRARY|_LIBRARIES|_LIB|_INCLUDE_DIR|_INCLUDE_DIRS|_INCLUDE|_EXE))\b"
+    r"\b([A-Za-z][A-Za-z0-9_]*(?:_LIBRARY|_LIBRARIES|_LIB|_INCLUDE_DIR|_INCLUDE_DIRS|_INCLUDE|_EXE))\b"
+)
+
+# Call-stack line naming the sub-CMake file that ran the failing detection:
+#   Build.cmake:107 (FIND_PACKAGE)
+# CMake-shipped module paths (/usr/share/cmake-*/Modules/FindBacktrace.cmake)
+# are excluded: they are not part of the project tree.
+_CMAKE_CALL_STACK_FILE_RE = re.compile(
+    r"^\s*(?P<file>[A-Za-z0-9_./-]+\.(?:cmake|txt)):(?P<line>\d+)\s*\(", re.M
+)
+
+# "used as include directory in directory <dir>" lines from the NOTFOUND summary;
+# <dir> is usually the project root, so the detection logic hides in the .cmake
+# files included from there.
+_CMAKE_INCLUDE_DIR_USAGE_RE = re.compile(
+    r"used as include directory in directory (?P<dir>.+)"
 )
 
 # Project build logic refuses the platform outright.
@@ -93,6 +110,7 @@ class DependencyVerdict:
     evidence: tuple[str, ...] = ()
     blocked: bool = False  # True: editing project source cannot fix it
     notfound_vars: tuple[str, ...] = ()  # CMake variables set to NOTFOUND (fixable in-tree)
+    cmake_refs: tuple[tuple[str, int | None], ...] = ()  # sub-CMake files (and lines) named by the failure
     notes: tuple[str, ...] = field(default_factory=tuple)
 
     def hint(self) -> str:
@@ -108,13 +126,15 @@ class DependencyVerdict:
             )
         if self.category == CATEGORY_EXTERNAL and self.notfound_vars and not self.blocked:
             vars_ = ", ".join(self.notfound_vars)
+            files = ", ".join(f"{f}" + (f" line {ln}" if ln else "") for f, ln in self.cmake_refs)
+            location = f" The failing detection logic lives in: {files}." if files else ""
             return (
                 f"The CMake variables {vars_} are set to NOTFOUND by the project's own detection"
                 " logic (find_library/find_path calls in its CMakeLists.txt or included .cmake /"
-                " Find modules). This is not a hard blocker: add a guarded QNX branch in that"
-                " CMake logic (map the variable to a QNX system library, point it at a vendored"
-                " copy, or relax the check) instead of hunting for an external package or"
-                " reporting the port as blocked."
+                f" Find modules).{location} This is not a hard blocker: add a guarded QNX branch in"
+                " that CMake logic (map the variable to a QNX system library, point it at a vendored"
+                " copy, or relax the check, and adjust the related option(...) declarations) instead"
+                " of hunting for an external package or reporting the port as blocked."
             )
         if self.category == CATEGORY_EXTERNAL:
             deps = ", ".join(self.missing) or "an external dependency"
@@ -143,6 +163,72 @@ def _find_header_in_tree(source_root: Path | None, name: str) -> bool:
             if target in filenames:
                 return True
     return False
+
+
+def _notfound_var_base(var: str) -> str:
+    stem = var
+    for suffix in ("_INCLUDE_DIRS", "_INCLUDE_DIR", "_INCLUDE", "_LIBRARIES", "_LIBRARY", "_LIB", "_EXE"):
+        if stem.endswith(suffix):
+            return stem[: -len(suffix)]
+    return stem
+
+
+def _collect_cmake_refs(
+    diagnostics: list[Diagnostic], source_root: Path | None, notfound_vars: list[str]
+) -> tuple[tuple[str, int | None], ...]:
+    """Name the sub-CMake files the failure points at.
+
+    Two evidence sources, both generic: CMake call-stack lines
+    (`Build.cmake:107 (FIND_PACKAGE)`) and `used as include directory in
+    directory <dir>` summaries, for which the .cmake files in <dir> that
+    mention the NOTFOUND variable's base name are listed first.
+    """
+    refs: list[tuple[str, int | None]] = []
+    seen: set[tuple[str, int | None]] = set()
+    dirs: list[str] = []
+    for d in diagnostics:
+        blob = f"{d.file or ''}\n{d.message or ''}\n{d.raw or ''}"
+        for m in _CMAKE_CALL_STACK_FILE_RE.finditer(blob):
+            path = m.group("file")
+            if "/Modules/" in path or path.startswith(("/usr/", "/opt/")):
+                continue
+            entry = (path, int(m.group("line")))
+            if entry not in seen:
+                seen.add(entry)
+                refs.append(entry)
+        for m in _CMAKE_INCLUDE_DIR_USAGE_RE.finditer(blob):
+            dirs.append(m.group("dir").strip())
+
+    if dirs and source_root is not None:
+        root_res = source_root.resolve()
+        bases = [_notfound_var_base(v).lower() for v in notfound_vars if _notfound_var_base(v)]
+        for dir_str in dirs[:4]:
+            cand = Path(dir_str)
+            if not cand.is_absolute():
+                cand = root_res / cand
+            try:
+                cand = cand.resolve()
+                cand.relative_to(root_res)
+            except (ValueError, OSError):
+                continue
+            if not cand.is_dir():
+                continue
+
+            def _hits(p: Path) -> int:
+                try:
+                    text = p.read_text(errors="replace").lower()
+                except OSError:
+                    return 0
+                return sum(text.count(b) for b in bases)
+
+            files = sorted(p for p in cand.iterdir() if p.suffix == ".cmake" and p.is_file())
+            files.sort(key=lambda p: (-_hits(p), p.name))
+            for p in files[:4]:
+                entry = (str(p.relative_to(root_res)), None)
+                if entry not in seen:
+                    seen.add(entry)
+                    refs.append(entry)
+    return tuple(refs[:8])
 
 
 def classify_failure(
@@ -183,6 +269,16 @@ def classify_failure(
             if dep not in missing:
                 missing.append(dep)
                 evidence.append(f"[{loc}] CMake could not find dependency '{dep}'")
+            # "Could NOT find Foo (missing: Foo_INCLUDE_DIR)" names
+            # the in-tree variable that holds the failure: the project's own
+            # detection logic (sub-CMake files) can guard it for QNX, so this
+            # stays a fixable notfound signal, not a hard block.
+            for vm in _CMAKE_NOTFOUND_VAR_RE.finditer(f"{d.message or ''} {d.raw or ''}"):
+                var = vm.group(1)
+                notfound_hits += 1
+                if var not in notfound_vars:
+                    notfound_vars.append(var)
+                    evidence.append(f"[{loc}] variable {var} named by a failed find (in-tree detection logic, editable)")
 
         if _CMAKE_NOTFOUND_RE.search(d.message or ""):
             var_matches = list(_CMAKE_NOTFOUND_VAR_RE.finditer(d.raw or d.message or ""))
@@ -220,6 +316,8 @@ def classify_failure(
         if d.tool in ("meson", "make", "configure") and d.file:
             code_hits += 1
 
+    cmake_refs = _collect_cmake_refs(diagnostics, source_root, notfound_vars)
+
     # Vendored check flips some external hits into "path problem" (fixable by code).
     for dep in list(missing):
         candidate = dep.lower().lstrip("_")
@@ -243,14 +341,17 @@ def classify_failure(
     if (external_hits or notfound_hits) and not code_hits:
         # NOTFOUND variables come from the project's own find_library/find_path
         # logic in included .cmake files, so they alone never mark the attempt
-        # blocked: the fixer may still add a guarded QNX branch there.
-        blocked = external_hits > 0 and not vendored_found
+        # blocked: the fixer may still add a guarded QNX branch there. A failed
+        # find that names its NOTFOUND variable is the same fixable case even
+        # when it also trips a "Could NOT find <dep>" external signal.
+        blocked = external_hits > 0 and notfound_hits == 0 and not vendored_found
         return DependencyVerdict(
             category=CATEGORY_EXTERNAL,
             missing=tuple(missing),
             evidence=tuple(evidence),
             blocked=blocked,
             notfound_vars=tuple(notfound_vars),
+            cmake_refs=cmake_refs,
             notes=tuple(notes),
         )
 
@@ -261,6 +362,7 @@ def classify_failure(
             evidence=tuple(evidence),
             blocked=False,
             notfound_vars=tuple(notfound_vars),
+            cmake_refs=cmake_refs,
             notes=tuple(notes) + ("mixed failure: in-tree code errors dominate; external signals recorded as context",),
         )
 

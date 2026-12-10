@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from portwright.diagnostics import parse_diagnostics
+from portwright.diagnostics import (
+    archive_missing_context,
+    missing_objects_in_text,
+    object_source_name,
+    parse_diagnostics,
+)
 
 SAMPLE_QCC_LOG = """
 [ 12%] Building CXX object CMakeFiles/demo.dir/src/net.cpp.o
@@ -107,7 +112,7 @@ def test_parse_cmake_notfound_preserves_variable_and_target() -> None:
 CMake Error: The following variables are used in this project, but they are set to NOTFOUND.
 Please set them or make sure they are set and tested correctly in the CMake files:
 EXECINFO_LIBRARY (ADVANCED)
-    linked by target "g3log" in directory /home/runner/work/g3log-llm-auto
+    linked by target "demolog" in directory /home/runner/work/demo-llm-auto
 
 -- Configuring incomplete, errors occurred!
 ninja: error: loading 'build.ninja': No such file or directory
@@ -117,24 +122,24 @@ ninja: error: loading 'build.ninja': No such file or directory
     assert len(cmake_diags) == 1
     assert "NOTFOUND" in cmake_diags[0].message
     assert "EXECINFO_LIBRARY" in cmake_diags[0].message
-    assert "g3log" in cmake_diags[0].message
+    assert "demolog" in cmake_diags[0].message
     assert any(d.tool == "ninja" and "build.ninja" in d.message for d in diags)
 
 
 def test_parse_ninja_failed_without_gcc_error_is_not_zero() -> None:
     log = """
-[82/96] Linking CXX static library c++/src/kj/libkj.a
-FAILED: [code=1] c++/src/kj/libkj.a
-: && /opt/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar qc c++/src/kj/libkj.a foo.o && :
+[82/96] Linking CXX static library src/core/libcore.a
+FAILED: [code=1] src/core/libcore.a
+: && /opt/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar qc src/core/libcore.a foo.o && :
 cc: warning: ignoring '-pthread' as it is unnecessary for qnx
-[83/96] Building CXX object c++/src/capnp/CMakeFiles/capnpc_capnp.dir/compiler/capnpc-capnp.c++.o
+[83/96] Building CXX object src/tool/CMakeFiles/tool_gen.dir/tool_gen.cc.o
 ninja: build stopped: cannot make progress due to previous errors.
 """
     diags = parse_diagnostics(log)
     errors = [d for d in diags if d.severity in ("error", "fatal")]
     assert len(errors) == 1
     assert errors[0].tool == "ninja"
-    assert "c++/src/kj/libkj.a" in errors[0].message
+    assert "src/core/libcore.a" in errors[0].message
 
 
 def test_parse_ninja_failed_with_gcc_error_does_not_duplicate() -> None:
@@ -154,9 +159,9 @@ ninja: build stopped: cannot make progress due to previous errors.
 
 def test_parse_ninja_failed_preserves_unparsed_body_in_raw() -> None:
     log = """
-[40/96] Building CXX object c++/src/kj/CMakeFiles/kj.dir/async-io-unix.c++.o
-FAILED: [code=1] c++/src/kj/CMakeFiles/kj.dir/async-io-unix.c++.o
-: && /opt/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar qc c++/src/kj/libkj.a
+[40/96] Building CXX object src/core/CMakeFiles/core.dir/async-io-unix.c++.o
+FAILED: [code=1] src/core/CMakeFiles/core.dir/async-io-unix.c++.o
+: && /opt/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar qc src/core/libcore.a
 cc: warning - lang-c++ is deprecated
 custom-frontend: fatal: cannot open source file "sys/eventfd.h"
 line A of unparsed output
@@ -218,3 +223,82 @@ Call Stack (most recent call first):
     assert "CMakeLists.txt:45" in diags[0].message
     assert "TCPCTL_KEEPCNT" in diags[1].message
     assert "ETHER_ADDR_LEN" in diags[2].message
+
+
+ARCHIVE_MISSING_LOG = """
+[ 54/96] Building CXX object src/core/CMakeFiles/core.dir/exception.cc.o
+/src/core/array.cc:41:10: fatal error: sys/epoll.h: No such file or directory
+   41 | #include <sys/epoll.h>
+compilation terminated.
+FAILED: [code=1] src/core/libcore.a 
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+ar: src/core/CMakeFiles/core.dir/array.cc.o: No such file or directory
+ninja: build stopped: cannot make progress due to previous errors.
+"""
+
+
+def test_archive_missing_context_preserves_earlier_compiler_errors() -> None:
+    ctx = archive_missing_context(ARCHIVE_MISSING_LOG)
+    assert ctx is not None
+    assert ctx.target == "src/core/libcore.a"
+    assert ctx.missing_objects == ("src/core/CMakeFiles/core.dir/array.cc.o",)
+    assert ctx.object_sources == ("array.cc",)
+    assert ctx.failed_block_line == 6
+    assert ctx.compiler_errors == (
+        (3, "/src/core/array.cc:41:10: fatal error: sys/epoll.h: No such file or directory"),
+    )
+    assert ctx.has_compiler_error
+
+
+def test_archive_missing_context_without_compiler_errors_reports_missing_objects() -> None:
+    # Ninja archived before the object existed and the log holds no compiler
+    # diagnostics at all: the context must still name the missing objects.
+    log = (
+        "[ 55/96] Building CXX object src/tool/CMakeFiles/tool_bin.dir/main.cc.o\n"
+        "FAILED: [code=1] src/core/libcore.a \n"
+        "ar: src/core/CMakeFiles/core.dir/array.cc.o: No such file or directory\n"
+        "ninja: build stopped: cannot make progress due to previous errors.\n"
+    )
+    ctx = archive_missing_context(log)
+    assert ctx is not None
+    assert ctx.missing_objects == ("src/core/CMakeFiles/core.dir/array.cc.o",)
+    assert ctx.compiler_errors == ()
+    assert not ctx.has_compiler_error
+
+
+def test_archive_missing_context_negative_controls() -> None:
+    # Plain compiler failure: no archive step, nothing to preserve.
+    compile_only = "/src/net.cpp:14:10: fatal error: sys/epoll.h: No such file or directory\n"
+    assert archive_missing_context(compile_only) is None
+    # Failed link step without missing objects: not an archive-missing case.
+    link_fail = (
+        "FAILED: [code=1] app\n"
+        "/opt/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ld: cannot find -lnotalib\n"
+        "ninja: build stopped: subcommand failed.\n"
+    )
+    assert archive_missing_context(link_fail) is None
+    # Archive failure after the compiler error line is not attributed backwards.
+    log_after = (
+        "FAILED: [code=1] libdemo.a \n"
+        "ar: CMakeFiles/demo.dir/late.c.o: No such file or directory\n"
+        "/src/late.c:3:1: error: expected ';' before '}' token\n"
+    )
+    ctx = archive_missing_context(log_after)
+    assert ctx is not None
+    assert ctx.compiler_errors == ()
+
+
+def test_object_source_name_cmake_variants() -> None:
+    assert object_source_name("src/core/CMakeFiles/core.dir/array.cc.o") == "array.cc"
+    assert object_source_name("CMakeFiles/demo.dir/src/net.cpp.o") == "src/net.cpp"
+    assert object_source_name("build/foo.o") == "foo"
+    assert object_source_name("notanobject.txt") is None
+
+
+def test_missing_objects_in_text_deduplicates() -> None:
+    text = (
+        "ar: a.o: No such file or directory\n"
+        "ar: a.o: No such file or directory\n"
+        "ar: b.o: No such file or directory\n"
+    )
+    assert missing_objects_in_text(text) == ("a.o", "b.o")

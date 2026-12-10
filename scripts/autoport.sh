@@ -11,6 +11,9 @@ PY=${PY:-$HOME/.venv-pw/bin/python}; [ -x "$PY" ] || PY=python3
 (cd "$REPO" && PYTHONPATH=src $PY -m portwright.autoport --src $W --build "$BUILD" --out "$OUT" --max-iter ${MAX_ITER:-8}) | tee "$OUT/summary.txt"
 for f in "$OUT"/build-*.log; do
   grep -nE "fatal error|error:|^FAILED:|CMake Error|Could NOT find|Could not find|set to NOTFOUND|ninja: error|ninja: build stopped|undefined reference|Configuring incomplete|FATAL_ERROR" "$f" | head -80 > "$f.errors" || true
+  # Preserve the archiver's missing-object message and the earlier compiler
+  # errors when ninja stops on an archive step (the grep above cannot see them).
+  PYTHONPATH="$REPO/src" "$PY" -m portwright.diaglog "$f" >> "$f.errors" 2>/dev/null || true
   echo "--- last 10 lines ---" >> "$f.errors"
   tail -10 "$f" >> "$f.errors"
 done

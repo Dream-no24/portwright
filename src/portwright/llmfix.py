@@ -29,6 +29,7 @@ import urllib.request
 from pathlib import Path
 
 from portwright import envcheck
+from portwright.diagnostics import missing_objects_in_text, object_source_name
 
 DEFAULT_CHAIN = "nvidia,openrouter,gemini,groq,kilo,gemini-lite"
 
@@ -393,9 +394,9 @@ def _resolve_cmake_ref(root: Path, ref: str, module_dirs: set[str]) -> list[Path
 
 
 # Upper bound on collected sub-CMake files. Real include()-split projects chain
-# many includes (g3log 2.6's CMakeLists.txt alone pulls in 7 .cmake files, with
-# the load-bearing Build.cmake as the 4th include), so the cap must cover the
-# whole reachable list, not just the first few.
+# many includes (one upstream project's CMakeLists.txt alone pulls in 7 .cmake
+# files, with the load-bearing Build.cmake as the 4th include), so the cap must
+# cover the whole reachable list, not just the first few.
 _MAX_CMAKE_REFS = 8
 
 
@@ -498,10 +499,79 @@ def _configure_log_excerpt(root: Path) -> str:
     return "\n".join(lines[lo:hi][:50])
 
 
+def _notfound_var_bases(notfound_vars: tuple[str, ...]) -> list[str]:
+    bases: list[str] = []
+    for var in notfound_vars:
+        stem = var
+        for suffix in ("_INCLUDE_DIRS", "_INCLUDE_DIR", "_INCLUDE", "_LIBRARIES", "_LIBRARY", "_LIB", "_EXE"):
+            if stem.endswith(suffix):
+                stem = stem[: -len(suffix)]
+                break
+        if stem and stem not in bases:
+            bases.append(stem)
+    return bases
+
+
+def _archive_missing_section(diags) -> str | None:
+    missing: list[str] = []
+    for d in diags:
+        for obj in missing_objects_in_text(f"{d.message or ''}\n{d.raw or ''}"):
+            if obj not in missing:
+                missing.append(obj)
+    if not missing:
+        return None
+    lines = ["### Archive step failed on never-produced objects"]
+    for obj in missing:
+        src = object_source_name(obj)
+        lines.append(f"- {obj}" + (f"  (source: {src})" if src else ""))
+    lines.append(
+        "NOTE: the archive step failed because these objects were never built. If no compiler"
+        " error for these sources appears above, they were never scheduled for compilation"
+        " (excluded by a build option or missing from the build graph); find why the source is"
+        " absent from the build instead of fixing the archive command."
+    )
+    return "\n".join(lines)
+
+
+def _forced_cmake_ref_section(root: Path, rel: str, line: int | None, center_terms: list[str]) -> str | None:
+    rp = _resolve_in_root(root, rel)
+    if rp is None:
+        return None
+    lines = rp.read_text(errors="replace").split("\n")
+    low_terms = [t.lower() for t in center_terms if t]
+    centers: list[int] = []
+    if line:
+        centers.append(max(1, line))
+    if low_terms:
+        centers.extend(
+            i + 1
+            for i, ln in enumerate(lines)
+            if any(t in ln.lower() for t in low_terms)
+            and re.search(r"\b(?:option|find_path|find_library|find_package|set)\s*\(", ln, re.I)
+        )
+    if not centers:
+        centers = [1]
+    seen_centers: list[int] = []
+    for c in centers:
+        if c not in seen_centers:
+            seen_centers.append(c)
+    snippet = _format_line_windows(lines, seen_centers[:3], radius=18, include_head=20 if len(lines) > 30 else 0)
+    at = f", line {line}" if line else ""
+    return f"### {rp.relative_to(root.resolve())} (NOTFOUND detection logic{at})\n```\n{snippet}\n```"
+
+
 def _append_build_context(
-    root: Path, diags, ctx: str, nfiles: int, link_only: bool, already_included: set[Path] | None = None
+    root: Path,
+    diags,
+    ctx: str,
+    nfiles: int,
+    link_only: bool,
+    already_included: set[Path] | None = None,
+    verdict: envcheck.DependencyVerdict | None = None,
 ) -> str:
     keywords = _extract_keywords(diags)
+    notfound_bases = _notfound_var_bases(verdict.notfound_vars) if verdict else []
+    keywords = keywords + [v for v in (verdict.notfound_vars if verdict else ()) if v not in keywords]
     has_build_diag = any(d.tool in ("cmake", "ninja", "linker", "make", "configure", "build") for d in diags)
     has_external_diag = any(_resolve_in_root(root, d.file or "") is None for d in diags)
 
@@ -552,6 +622,18 @@ def _append_build_context(
         snippet = _format_line_windows(lines, kw_centers[:3], radius=18, include_head=20 if len(lines) > 30 else 0)
         ctx += f"\n\n### {rel} (referenced via include()/find_package())\n```\n{snippet}\n```"
 
+    if verdict is not None and verdict.notfound_vars and verdict.cmake_refs:
+        center_terms = list(verdict.notfound_vars) + notfound_bases
+        for ref, ref_line in verdict.cmake_refs:
+            section = _forced_cmake_ref_section(root, ref, ref_line, center_terms)
+            if section is None:
+                continue
+            ctx += f"\n\n{section}"
+
+    archive_section = _archive_missing_section(diags)
+    if archive_section:
+        ctx += f"\n\n{archive_section}"
+
     if nfiles >= 3 or link_only or has_external_diag:
         ctx += (
             f"\n\nNOTE: {len(diags)} errors across {nfiles} in-tree file(s) may share a root cause. "
@@ -578,15 +660,15 @@ def _build_chain() -> list[str]:
 def propose_and_apply(root: Path, diags, history: list[str] | None = None) -> dict | None:
     """Ask the provider chain for a fix and apply its edits. Returns a record (with file backups for revert) or None."""
     chain = _build_chain()
+    verdict = envcheck.classify_failure(diags, root)
     ctx, included = _context(root, diags)
     nfiles = len({p for d in diags if d.file and (p := _resolve_in_root(root, d.file)) is not None})
     link_only = not ctx
     if link_only:
         ctx = "### Linker / Build errors (no source location)\n" + "\n".join(sorted({d.message for d in diags})[:20])
-    ctx = _append_build_context(root, diags, ctx, nfiles, link_only, included)
+    ctx = _append_build_context(root, diags, ctx, nfiles, link_only, included, verdict=verdict)
 
     user = f"Unresolved QNX 8.0 build errors and the surrounding code:\n\n{ctx}\n\n"
-    verdict = envcheck.classify_failure(diags, root)
     verdict_hint = verdict.hint()
     if verdict_hint:
         classification = f"Failure classification: {verdict.category}"
