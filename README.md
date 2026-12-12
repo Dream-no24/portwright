@@ -26,7 +26,7 @@ CMake logic reached through include() sub-files joins the LLM context. When no r
 proposals are reverted and recorded so the next attempt sees that history, and the loop stops after two
 consecutive unproductive proposals. Accepted fixes become new rules.
 
-Demo video (about 3 minutes): https://youtu.be/xZn2WSgm6Ic
+Demo video (about 3 minutes): https://youtu.be/HnNq22Gur2o
 
 Why: developers keep opening "does it build on QNX?" issues (e.g. cpptrace #235, spdlog #2162, paho.mqtt.c #1558),
 and the QNX open-source ecosystem grows one hand-made port at a time.
