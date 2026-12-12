@@ -32,7 +32,7 @@ To check runtime behavior beyond build-only verification, upstream test suites w
 
 - **`glog` (`v0.6.0`, `logs/eval-round4-qemu/glog/qemu-tests.log`):** **5 / 9 test binaries passed** (`cleanup_immediately_unittest`, `cleanup_with_absolute_prefix_unittest`, `cleanup_with_relative_prefix_unittest`, `stl_logging_unittest`, `utilities_unittest`); `demangle_unittest` failed opening its test data file, and `logging_unittest`, `logging_custom_prefix_unittest`, `symbolize_unittest` aborted (`rc=134`).
 - **`check` (`0.15.2`, `logs/eval-round4-qemu/check/qemu-tests.log`):** `check_nofork` exited `0`, and `check_check_fork` passed `test_inc`, `test_nofork_sideeffects`, and `test_nofork_pid`, while `check_check` / `check_check_export` hit `check_run.c:528: Error in call to timer_settime: Invalid argument` — an honest runtime difference surfaced by testing on QNX 8.0.
-- **`aws-c-common` (`v0.12.4`, test-enabled check):** Enabling `-DBUILD_TESTING=ON -DALLOW_CROSS_COMPILED_TESTS=ON` revealed that `src/portwright/envcheck.py` previously treated `cannot find -lpthread` on test executables as a blocked external dependency; fixed in commit `c1c1135` (`_QNX_LIBC_BUILTINS`, now 59/59 unit tests passing).
+- **`aws-c-common` (`v0.12.4`, test-enabled check):** Enabling `-DBUILD_TESTING=ON -DALLOW_CROSS_COMPILED_TESTS=ON` revealed that `src/portwright/envcheck.py` previously treated `cannot find -lpthread` on test executables as a blocked external dependency; fixed in commit `c1c1135` (`_QNX_LIBC_BUILTINS`, now 91/91 unit tests passing).
 
 ## 3. `qnx-ports/build-files#366` Linux SDP 8.0 `make install` Verification (`logs/pr366-verify/`)
 
